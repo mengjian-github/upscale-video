@@ -545,6 +545,17 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
                 </svg>}
                 {fileName ? t.chooseAnother : t.chooseFile}
               </label>
+              {!fileName && <button type="button" className="ss-secondary" onClick={async event => {
+                const button = event.currentTarget;
+                button.disabled = true;
+                try {
+                  const response = await fetch('/test-pattern.webm');
+                  if (!response.ok) throw new Error();
+                  const blob = await response.blob();
+                  if (button.isConnected) await loadFile(new File([blob], 'test-pattern.webm', {type:'video/webm'}));
+                } catch { say('Sample unavailable. Choose a video from your device instead.'); }
+                finally { button.disabled = false; }
+              }}>Try a sample · 360p, 4s</button>}
             </div>
             <div className="uv-preview" hidden={!fileOk}>
               <div className="uv-stage">
@@ -572,6 +583,9 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
               </div>
             </div>
           </div>
+          {!fileOk && phase === "error" && (
+            <button type="button" className="ss-secondary" data-jtbd-action="start" onClick={() => document.getElementById("uv-video-input")?.click()}>Choose a different video</button>
+          )}
           <div className="uv-bench-set" hidden={!fileOk}>
             <div className="ss-field uv-field">
               <label htmlFor="uv-size">{t.outputSize}</label>
@@ -636,6 +650,7 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
             <a href={result.url} download={`upscaled-${result.w}x${result.h}.${result.ext}`} className="ss-secondary uv-download">
               {formatMessage(t.resultDownload, { format: result.label, mb: result.mb })}
             </a>
+            <a href="/contact/">How did it look? Share feedback</a>
           </div>
         )}
         <p className="uv-smallprint">

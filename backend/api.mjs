@@ -73,77 +73,93 @@ async function rateLimited(env, email) {
   return (row?.n ?? 0) >= 3;
 }
 
+function hintCookie(maxAgeSeconds) {
+  return ["shipsite_session_hint=1", "Path=/", "Secure", "SameSite=Lax", `Max-Age=${maxAgeSeconds}`].join("; ");
+}
+const callbackPath = '/api/auth/google/callback';
+const flowName = '__Host-uv_flow';
+function loginReady(request, env) {
+  return Boolean(env.SHIPSITE_ENVIRONMENT === 'production' && new URL(request.url).protocol === 'https:' && new URL(request.url).host === 'upscalevideo.org' &&
+    env.NEXT_PUBLIC_SITE_URL === new URL(request.url).origin && env.DB && env.GOOGLE_CLIENT_ID?.trim() && env.GOOGLE_CLIENT_SECRET?.trim());
+}
+function unavailable(request) {
+  return wantsHtml(request) ? redirect(302, new URL('/?sign_in=google_auth_not_configured', request.url).href) : j(409, {error:'google_auth_not_configured'});
+}
+function localPath(path) {
+  return /^\/(?:[a-zA-Z0-9_-]+\/)*$/.test(path) && !path.startsWith('/api/') && path.length < 240 ? path : '/';
+}
+const utf = new TextEncoder();
+const b64 = bytes => btoa(String.fromCharCode(...new Uint8Array(bytes))).replaceAll('+','-').replaceAll('/','_').replace(/=+$/, '');
+const unpack = s => Uint8Array.from(atob(s.replaceAll('-','+').replaceAll('_','/')), c=>c.charCodeAt(0));
+const randomKey = () => b64(crypto.getRandomValues(new Uint8Array(32)));
+const flowCookie = value => `${flowName}=${value}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${value ? 600 : 0}`;
 async function googleStart(request, env) {
-  const configured = Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
-  if (!configured) {
-    if (wantsHtml(request)) {
-      return redirect(302, `${siteOrigin(env, request.url)}/?sign_in=google_auth_not_configured`);
+  if (!loginReady(request, env)) return unavailable(request);
+  const state = randomKey(), nonce = randomKey(), verifier = randomKey();
+  const target = localPath(new URL(request.url).searchParams.get('returnTo') || '/');
+  const auth = new URL('https://accounts.google.com/o/oauth2/v2/auth');
+  auth.search = new URLSearchParams({client_id:env.GOOGLE_CLIENT_ID, redirect_uri:env.NEXT_PUBLIC_SITE_URL + callbackPath, response_type:'code',
+    scope:'openid email profile', state, nonce, code_challenge_method:'S256',
+    code_challenge:b64(await crypto.subtle.digest('SHA-256',utf.encode(verifier)))});
+  return new Response(null,{status:302,headers:{Location:auth.href,'Cache-Control':'no-store','Set-Cookie':flowCookie([state,nonce,verifier,Date.now(),target].join('.'))}});
+}
+async function verifiedClaims(token, client, nonce) {
+  const parts = token.split('.');
+  const decode = v => JSON.parse(new TextDecoder().decode(unpack(v)));
+  const header = decode(parts[0]);
+  if (parts.length !== 3 || header.alg !== 'RS256' || !header.kid) throw Error('header');
+  const discovery = await fetch('https://accounts.google.com/.well-known/openid-configuration',{redirect:'error'});
+  if (!discovery.ok) throw Error('Discovery failed');
+  const metadata = await discovery.json();
+  const keysUrl = new URL(metadata.jwks_uri);
+  if (metadata.issuer !== 'https://accounts.google.com' || keysUrl.protocol !== 'https:' || keysUrl.host !== 'www.googleapis.com' || keysUrl.pathname !== '/oauth2/v3/certs') throw Error('Unexpected key source');
+  const response = await fetch(keysUrl.href,{redirect:'error'});
+  if (!response.ok) throw Error('keys');
+  const jwk = (await response.json()).keys.find(k=>k.kid === header.kid && k.kty === 'RSA' && k.use === 'sig' && k.alg === 'RS256');
+  const key = await crypto.subtle.importKey('jwk',jwk,{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['verify']);
+  if (!await crypto.subtle.verify('RSASSA-PKCS1-v1_5',key,unpack(parts[2]),utf.encode(parts.slice(0,2).join('.')))) throw Error('signature');
+  const c = decode(parts[1]);
+  const now = Date.now()/1000;
+  if (!['https://accounts.google.com','accounts.google.com'].includes(c.iss) || c.aud !== client ||
+      (c.azp !== undefined && c.azp !== client) || c.nonce !== nonce || !Number.isFinite(c.exp) || c.exp <= now ||
+      !Number.isFinite(c.iat) || c.iat > now+60 || typeof c.sub !== 'string' || !c.sub ||
+      typeof c.email !== 'string' || !c.email || c.email_verified !== true) throw Error('claims');
+  return c;
+}
+async function googleCallback(request, env) {
+  if (!loginReady(request, env)) return unavailable(request);
+  const url = new URL(request.url), q = url.searchParams;
+  const headers = new Headers({'Set-Cookie':flowCookie(''), 'Cache-Control':'no-store','Referrer-Policy':'no-referrer'});
+  try {
+    const [state,nonce,verifier,time,target] = (cookieValue(request,flowName)||'').split('.');
+    if (url.pathname !== callbackPath || !state || !nonce || !verifier || q.has('error') ||
+        q.getAll('state').length !== 1 || state !== q.get('state') || !q.get('code') || q.getAll('code').length !== 1 ||
+        !(Number(time) <= Date.now() && Date.now()-Number(time)<600000)) throw Error('flow');
+    const token = await fetch('https://oauth2.googleapis.com/token',{method:'POST',redirect:'error',
+      body:new URLSearchParams({code:q.get('code'),client_id:env.GOOGLE_CLIENT_ID,client_secret:env.GOOGLE_CLIENT_SECRET,
+        redirect_uri:env.NEXT_PUBLIC_SITE_URL + callbackPath,grant_type:'authorization_code',code_verifier:verifier})});
+    if (!token.ok) throw Error('exchange');
+    const {sub,email} = await verifiedClaims((await token.json()).id_token,env.GOOGLE_CLIENT_ID,nonce);
+    let user = await env.DB.prepare("SELECT id FROM users WHERE google_sub = ?").bind(sub).first();
+    if (!user) {
+      const id = crypto.randomUUID();
+      await env.DB.prepare("INSERT INTO users (id, google_sub, email, tier, credits_remaining, created_at) VALUES (?, ?, ?, 'free', NULL, ?)")
+        .bind(id, sub, email, new Date().toISOString()).run();
+      user = { id };
     }
-    return j(409, { error: "google_auth_not_configured" });
+    const sid = crypto.randomUUID();
+    const expires = new Date(Date.now() + SESSION_DAYS * 86400_000).toISOString();
+    await env.DB.prepare("INSERT INTO sessions (id, user_id, expires_at) VALUES (?, ?, ?)").bind(sid, user.id, expires).run();
+    headers.set('Location',env.NEXT_PUBLIC_SITE_URL+localPath(target));
+    headers.append('Set-Cookie',sessionCookie(sid, SESSION_DAYS*86400));
+    headers.append('Set-Cookie',hintCookie(SESSION_DAYS*86400));
+  } catch {
+    headers.set('Location',env.NEXT_PUBLIC_SITE_URL+'/?sign_in=oauth_failed');
   }
-  const origin = siteOrigin(env, request.url);
-  const state = crypto.randomUUID();
-  const auth = new URL("https://accounts.google.com/o/oauth2/v2/auth");
-  auth.searchParams.set("client_id", env.GOOGLE_CLIENT_ID);
-  auth.searchParams.set("redirect_uri", `${origin}/api/auth/google/callback`);
-  auth.searchParams.set("response_type", "code");
-  auth.searchParams.set("scope", "openid email profile");
-  auth.searchParams.set("state", state);
-  auth.searchParams.set("prompt", "select_account");
-  const headers = new Headers({ Location: auth.toString(), "Cache-Control": "no-store" });
-  headers.append("Set-Cookie", sessionCookie(`oauth_state:${state}`, 600));
-  return new Response(null, { status: 302, headers });
+  return new Response(null,{status:302,headers});
 }
 
-async function googleCallback(request, env) {
-  const url = new URL(request.url);
-  const code = url.searchParams.get("code");
-  const state = url.searchParams.get("state");
-  const origin = siteOrigin(env, request.url);
-  if (!code || !state || !env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET || !env.DB) {
-    return redirect(302, `${origin}/?sign_in=oauth_failed`);
-  }
-  if (cookieValue(request, SESSION_COOKIE) !== `oauth_state:${state}`) {
-    return redirect(302, `${origin}/?sign_in=oauth_failed`);
-  }
-  let tokenRes;
-  try {
-    tokenRes = await fetch("https://oauth2.googleapis.com/token", {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams({
-        code, client_id: env.GOOGLE_CLIENT_ID, client_secret: env.GOOGLE_CLIENT_SECRET,
-        redirect_uri: `${origin}/api/auth/google/callback`, grant_type: "authorization_code",
-      }),
-    });
-  } catch {
-    return redirect(302, `${origin}/?sign_in=oauth_failed`);
-  }
-  if (!tokenRes.ok) return redirect(302, `${origin}/?sign_in=oauth_failed`);
-  const tokens = await tokenRes.json();
-  const infoRes = await fetch("https://openidconnect.googleapis.com/v1/userinfo", {
-    headers: { Authorization: `Bearer ${tokens.access_token}` },
-  });
-  if (!infoRes.ok) return redirect(302, `${origin}/?sign_in=oauth_failed`);
-  const info = await infoRes.json();
-  const sub = String(info.sub ?? "");
-  const email = String(info.email ?? "");
-  if (!sub) return redirect(302, `${origin}/?sign_in=oauth_failed`);
-  let user = await env.DB.prepare("SELECT id FROM users WHERE google_sub = ?").bind(sub).first();
-  if (!user) {
-    const id = crypto.randomUUID();
-    await env.DB.prepare("INSERT INTO users (id, google_sub, email, tier, credits_remaining, created_at) VALUES (?, ?, ?, 'free', NULL, ?)")
-      .bind(id, sub, email, new Date().toISOString()).run();
-    user = { id };
-  }
-  const sid = crypto.randomUUID();
-  const expires = new Date(Date.now() + SESSION_DAYS * 86400_000).toISOString();
-  await env.DB.prepare("INSERT INTO sessions (id, user_id, expires_at) VALUES (?, ?, ?)").bind(sid, user.id, expires).run();
-  const headers = new Headers({ Location: `${origin}/?signed_in=1`, "Cache-Control": "no-store" });
-  headers.append("Set-Cookie", sessionCookie(sid, SESSION_DAYS * 86400));
-  headers.append("Set-Cookie", sessionCookie(`oauth_state:${state}`, 0));
-  return new Response(null, { status: 302, headers });
-}
+
 
 async function eventPost(request, env) {
   let body;
@@ -155,6 +171,9 @@ async function eventPost(request, env) {
     await env.DB.prepare(
       "INSERT INTO shipsite_event_counts (name, path, n) VALUES (?, ?, 1) ON CONFLICT(name, path) DO UPDATE SET n = n + 1"
     ).bind(name, path).run();
+    if (name === 'page_view' && body.props?.entrance === true && !body.props.probe) {
+      await env.DB.prepare("INSERT INTO shipsite_event_counts (name,path,n) VALUES ('visit',?,1) ON CONFLICT(name,path) DO UPDATE SET n=n+1").bind(path).run();
+    }
   } catch (err) {
     console.warn(`event-store-failed:${err?.message ?? err}`);
   }
@@ -220,7 +239,7 @@ export async function handleApi(request, env) {
     return j(200, { ok: true });
   }
   if (path === "/api/auth/config" && method === "GET") {
-    return j(200, { sign_in_ready: Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET) });
+    return j(200, { sign_in_ready: loginReady(request, env) });
   }
   if (path === "/api/auth/me" && method === "GET") {
     const user = await sessionUser(env, request);
@@ -232,6 +251,7 @@ export async function handleApi(request, env) {
     if (sid && env.DB) await env.DB.prepare("DELETE FROM sessions WHERE id = ?").bind(sid).run();
     const headers = new Headers({ ...JSON_HEADERS });
     headers.append("Set-Cookie", sessionCookie("deleted", 0));
+    headers.append("Set-Cookie", hintCookie(0));
     return new Response(JSON.stringify({ ok: true }), { status: 200, headers });
   }
   if (path === "/api/auth/google/start" && method === "GET") return withNoStore(await googleStart(request, env));

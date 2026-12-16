@@ -1,11 +1,6 @@
 "use client";
 
-// This site launches free first: the free tool needs no account, so there is no
-// sign-in entry anywhere in the chrome. When the owner connects Google sign-in,
-// the platform's change adds the account entry back; until then this file only
-// carries the fallback text for a sign-in that landed back with a problem, shown
-// always on the same host the visitor is on.
-
+import config from "../../lib/site-config.json";
 import { useEffect, useState } from "react";
 
 const MESSAGES: Record<string, string> = {
@@ -19,7 +14,7 @@ export function SignInNotice() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const kind = params.get("sign_in");
-    if (kind && MESSAGES[kind]) setNote(MESSAGES[kind]);
+    if (kind && Object.hasOwn(MESSAGES, kind)) setNote(MESSAGES[kind]);
     if (kind || params.get("signed_in")) {
       params.delete("sign_in");
       params.delete("signed_in");
@@ -27,6 +22,40 @@ export function SignInNotice() {
       window.history.replaceState(null, "", `${window.location.pathname}${rest ? `?${rest}` : ""}`);
     }
   }, []);
-  if (!note) return null;
+  if (!note) return "freeFirstLaunch" in config ? null : <VisitorAccount />;
   return <p className="site-signin-note" role="status">{note}</p>;
+}
+
+// Mounted only after the platform ends free-first launch.
+function VisitorAccount() {
+  const [signedIn, setSignedIn] = useState<boolean | null>(null);
+  const [error, setError] = useState(false);
+  useEffect(() => {
+    async function load() {
+      const status = await fetch("/api/auth/config", { cache: "no-store" });
+      if (!status.ok || !(await status.json()).sign_in_ready) return;
+      const session = await fetch("/api/auth/me", { cache: "no-store" });
+      if (session.status === 401) setSignedIn(false);
+      else if (session.ok && (await session.json()).signed_in) setSignedIn(true);
+    }
+    void load().catch(() => setSignedIn(null));
+  }, []);
+  async function logout() {
+    try {
+      const result = await fetch("/api/auth/logout", { method: "POST" });
+      if (!result.ok || !(await result.json()).ok) throw new Error();
+      setSignedIn(false);
+      setError(false);
+    } catch { setError(true); }
+  }
+  if (signedIn === null) return null;
+  return signedIn ? <div>
+    <button type="button" onClick={logout}>Sign out of Upscale Video</button>
+    {error && <p role="alert">Could not sign out. Please try again.</p>}
+  </div> : <details>
+    <summary>Sign in to Upscale Video</summary>
+    <p>ShipSite provides your account. We use your Google ID and verified email to recognize you and manage your session. Google also shares your name and picture, which we don’t save. You can remove access under Connections in your Google Account.</p>
+    <a href="/privacy/">Privacy policy</a>{" · "}
+    <button type="button" onClick={() => location.assign("/api/auth/google/start?returnTo=" + encodeURIComponent(location.pathname))}>Continue with Google</button>
+  </details>;
 }
