@@ -121,6 +121,26 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
           </div>
         )}
 
+        {(["before-after-480p-1080p", "what-1080p-can-do", "set-the-1080p-preset", "export-and-check"] as const).map((id) => {
+          const s = c.sections.find((x) => x.id === id);
+          if (!s) return null;
+          return (
+            <section key={id} className="uv-section uv-content" id={s.id} aria-labelledby={`h-${s.id}`}>
+              <h2 id={`h-${s.id}`}>{inline(s.title)}</h2>
+              <p className="uv-sectionlede">{inline(s.body)}</p>
+              <ul className="uv-points">
+                {(s.items ?? []).map((it) => (
+                  <li key={it.title}>
+                    <strong>{inline(it.title)}</strong>
+                    <span>{inline(it.body)}</span>
+                  </li>
+                ))}
+              </ul>
+              {s.handoff && <p className="uv-handoff">{inline(s.handoff)}</p>}
+            </section>
+          );
+        })}
+
         <section className="uv-section uv-content" id="section-faq" aria-labelledby="h-faq">
           <h2 id="h-faq">Questions people ask</h2>
           <div className="uv-faq">

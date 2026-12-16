@@ -124,6 +124,82 @@
       ]
     },
     {
+      "id": "before-after-480p-1080p",
+      "title": "480p to 1080p: a real before/after comparison",
+      "body": "Spec-sheet numbers cannot show you what resampling does to your footage, so this page shows it on your own clip instead. Load a 480p video, keep the 1080p output selected, and drag the split handle: one side is your original frame, the other is the resampled and lightly sharpened result at the same display size. Judge edges, text and faces on your own material — no invented benchmark scores.",
+      "items": [
+        {
+          "title": "What to look at",
+          "body": "Edges of objects, on-screen text and fine texture. Where the stretched 480p side looks soft or blocky, the upscaled side should read cleaner and more defined."
+        },
+        {
+          "title": "What you are comparing",
+          "body": "Both sides show the same frame at the same size. The difference comes from the resampling filter and the sharpening pass, not from added detail."
+        },
+        {
+          "title": "Your clip, your verdict",
+          "body": "The preview runs on the file you chose, on your device. Nothing is uploaded, and no stock sample stands in for your footage."
+        }
+      ],
+      "handoff": "See it on your own clip: [upscale a video to 1080p](#tool) in the tool at the top of this page — local resize in your browser, sharpening you adjust, before/after preview and local export."
+    },
+    {
+      "id": "what-1080p-can-do",
+      "title": "What 1080p upscaling can and cannot improve",
+      "body": "Upscaling is resampling, not reconstruction. It is worth being precise about what that means before you run a file through.",
+      "items": [
+        {
+          "title": "What it improves",
+          "body": "A 480p or 720p clip resampled to 1920 × 1080 fits a Full-HD screen or timeline cleanly, and the sharpening pass makes edges read crisper at full screen. Titles, screen recordings and clean camera footage benefit most."
+        },
+        {
+          "title": "What it cannot do",
+          "body": "It cannot rebuild detail the source never had. A soft, noisy or heavily compressed 480p clip stays soft at 1080p, and sharpening pushed too far can make it look worse. This is not an AI detail-rebuild tool and makes no such claim."
+        }
+      ],
+      "handoff": "Try it and judge for yourself: [choose 1080p output and preview the result](#tool) at the top of the page. Everything runs locally in your browser."
+    },
+    {
+      "id": "set-the-1080p-preset",
+      "title": "How to set the 1080p preset on this page",
+      "body": "The tool at the top of this page already starts on the 1080p preset; here is how to check and tune it.",
+      "items": [
+        {
+          "title": "Pick the output size",
+          "body": "In Output size, choose 1080p (1920 × 1080). It is the default; 720p (1280 × 720) is the other option when you want a smaller file."
+        },
+        {
+          "title": "Set sharpening around 40%",
+          "body": "The sharpening slider starts at 40%, a light unsharp mask that suits most clips. Lower it for noisy or compressed footage, raise it gently for clean sources, and watch the preview as you move it."
+        },
+        {
+          "title": "Use the before/after split",
+          "body": "Play the preview, then drag the split handle across the frame. One side is your original, the other the upscaled result, so you can compare the same moment side by side."
+        }
+      ],
+      "handoff": "Ready? [Set your clip up in the tool above](#tool): choose 1080p, adjust sharpening, compare the split preview, then export locally."
+    },
+    {
+      "id": "export-and-check",
+      "title": "How to export and check the result",
+      "body": "Export happens in your browser too: the file is written on your device and never uploaded.",
+      "items": [
+        {
+          "title": "Choose the export route",
+          "body": "Start the job and your browser takes the best route it supports: MP4 where it can, otherwise WebM, with a silent GIF as the last-resort fallback. The result line tells you which one you got."
+        },
+        {
+          "title": "Audio is kept where supported",
+          "body": "MP4 and WebM exports keep your original audio track. The GIF fallback carries no sound, and the tool says so when it applies."
+        },
+        {
+          "title": "Verify the saved file",
+          "body": "Download the result, then play the saved file full screen in your own player. Check that the resolution reads 1920 × 1080, the picture looks the way the preview promised, and the sound is there."
+        }
+      ],
+      "handoff": "Run the whole loop now: [upscale your video to 1080p](#tool) at the top of this page — preview, export and check without leaving your browser."
+    },
+    {
       "id": "get-started",
       "title": "Try it on a clip now",
       "body": "The tool is at the top of this page, free to use right now."
@@ -149,6 +225,10 @@
     {
       "question": "Why do other paid upscalers exist if resizing is free?",
       "answer": "Because they sell a different result. Cloud AI services rebuild detail that resizing cannot, and they charge subscription prices for it — Topaz, for example, lists its web video plan at $29 a month ([Topaz pricing](https://www.topazlabs.com/pricing), as of 18 Dec 2026). This site's free tool covers the resizing job; the paid plan is only for when you want that AI rebuild."
+    },
+    {
+      "question": "Will upscaling to 1080p look blurry?",
+      "answer": "It will not look like native 1080p footage, and no honest tool can promise that. Resampling to 1920 × 1080 with light sharpening reads sharper full-screen than simply stretching 480p, because the scaler interpolates cleaner edges instead of enlarging blocks. But it cannot invent detail the source never captured: a soft 480p clip stays soft. Use the before/after split preview on your own clip to judge the difference before you export."
     }
   ],
   "schema": {
@@ -191,6 +271,14 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Yes. Local processing costs this site nothing to run, so the free tier is the full local tool with no sign-up and no daily count."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will upscaling to 1080p look blurry?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Resampling to 1920 × 1080 with light sharpening reads sharper full-screen than simply stretching 480p, but it cannot invent detail the source never captured: a soft 480p clip stays soft. Use the before/after split preview on your own clip to judge the difference before you export."
             }
           }
         ]

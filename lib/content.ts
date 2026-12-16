@@ -63,6 +63,8 @@ export type PageSection = {
   video?: PageVideo;
   table?: PageTable;
   steps?: { title: string; body: string; image?: PageImage }[];
+  /** Closing line handing the visitor to the tool; markdown links allowed. */
+  handoff?: string;
 };
 
 export type PageContent = {
