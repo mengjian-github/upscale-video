@@ -23,11 +23,16 @@ function wantsHtml(request) {
   return /\btext\/html\b/i.test(request.headers.get("Accept") ?? "");
 }
 function siteOrigin(env, requestUrl) {
-  try {
-    const configured = env.NEXT_PUBLIC_SITE_URL;
-    if (configured) return new URL(configured).origin;
-  } catch { /* fall through to the request's own origin */ }
-  return new URL(requestUrl).origin;
+  // Sign-in, callback and checkout never leave the host the visitor used: the
+  // request's own origin always (never a configured NEXT_PUBLIC_SITE_URL — that
+  // would redirect across hosts). In production the www twin folds to its apex
+  // before any state is set; a workers.dev or preview host is left untouched.
+  // (Kept in sync with the copy inlined in worker.mjs.)
+  const url = new URL(requestUrl);
+  if (env.SHIPSITE_ENVIRONMENT === "production" && url.protocol === "https:" && /^www\./.test(url.hostname)) {
+    url.hostname = url.hostname.slice(4);
+  }
+  return url.origin;
 }
 
 function cookieValue(request, name) {

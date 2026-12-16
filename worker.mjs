@@ -297,11 +297,16 @@ function wantsHtml(request) {
   return /\btext\/html\b/i.test(request.headers.get("Accept") ?? "");
 }
 function siteOrigin(env, requestUrl) {
-  try {
-    const configured = env.NEXT_PUBLIC_SITE_URL;
-    if (configured) return new URL(configured).origin;
-  } catch { /* fall through to the request's own origin */ }
-  return new URL(requestUrl).origin;
+  // Sign-in start, callback and checkout never leave the host the visitor used:
+  // the request's own origin always (a configured NEXT_PUBLIC_SITE_URL must never
+  // send a redirect across hosts). In production the www twin of the host serving
+  // the request is folded to its apex before any state is set — same site, so it
+  // is safe to canonicalize; a workers.dev or preview host is left untouched.
+  const url = new URL(requestUrl);
+  if (env.SHIPSITE_ENVIRONMENT === "production" && url.protocol === "https:" && /^www\./.test(url.hostname)) {
+    url.hostname = url.hostname.slice(4);
+  }
+  return url.origin;
 }
 
 function cookieValue(request, name) {
@@ -330,6 +335,12 @@ async function sessionUser(env, request) {
 
 function sessionCookie(sid, maxAgeSeconds) {
   return [`${SESSION_COOKIE}=${sid}`, "Path=/", "HttpOnly", "Secure", "SameSite=Lax", `Max-Age=${maxAgeSeconds}`].join("; ");
+}
+
+// Readable (not HttpOnly) hint so the page's account area knows a session may be
+// stored and only then asks /api/auth/me — a signed-out visit logs no 401.
+function hintCookie(maxAgeSeconds) {
+  return ["shipsite_session_hint=1", "Path=/", "Secure", "SameSite=Lax", `Max-Age=${maxAgeSeconds}`].join("; ");
 }
 
 async function rateLimited(env, email) {
@@ -411,6 +422,7 @@ async function googleCallback(request, env) {
   const headers = new Headers({ Location: `${origin}/?signed_in=1`, "Cache-Control": "no-store" });
   headers.append("Set-Cookie", sessionCookie(sid, SESSION_DAYS * 86400));
   headers.append("Set-Cookie", sessionCookie(`oauth_state:${state}`, 0));
+  headers.append("Set-Cookie", hintCookie(SESSION_DAYS * 86400));
   return new Response(null, { status: 302, headers });
 }
 
@@ -501,6 +513,7 @@ export async function handleApi(request, env) {
     if (sid && env.DB) await env.DB.prepare("DELETE FROM sessions WHERE id = ?").bind(sid).run();
     const headers = new Headers({ ...JSON_HEADERS });
     headers.append("Set-Cookie", sessionCookie("deleted", 0));
+    headers.append("Set-Cookie", hintCookie(0));
     return new Response(JSON.stringify({ ok: true }), { status: 200, headers });
   }
   if (path === "/api/auth/google/start" && method === "GET") return withNoStore(await googleStart(request, env));

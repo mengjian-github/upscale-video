@@ -109,9 +109,20 @@ body { margin: 0; }
 }
 .site-mobilelink[aria-current="page"] { color: var(--site-accent); font-weight: 600; }
 
+/* header account area (sign-in entry; rendered only when Google sign-in is ready) */
+.site-account { margin-left: auto; flex: none; }
+.site-account ~ .site-menubtn { margin-left: 0; }
+.site-account-list { padding: 10px 20px; border-top: 1px solid #e3e6ec; }
+.site-signin-note {
+  max-width: 1080px; margin: 0 auto; padding: 10px 20px;
+  font-size: 14px; color: var(--site-ink-soft);
+}
+
 @media (max-width: 760px) {
   .site-menubtn { display: inline-flex; }
   .site-nav { display: none; }
+  .site-account { display: none; }
+  .site-menubtn { margin-left: auto; }
   .site-mobilemenu { display: block; background: var(--site-surface); border-bottom: 1px solid #e3e6ec; }
 }
 

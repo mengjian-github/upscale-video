@@ -6,6 +6,7 @@ import { useState } from "react";
 import type { SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { SiteEvents } from "../SiteEvents";
+import { SignInNotice, SiteAccount } from "./SiteAccount";
 
 const t = uiStringsFor("en");
 
@@ -40,6 +41,7 @@ export function SiteHeader({ config, route, currentPath }: { config: SiteConfig;
             </Link>
           ))}
         </nav>
+        <SiteAccount />
         <button
           type="button"
           className="site-menubtn"
@@ -52,6 +54,8 @@ export function SiteHeader({ config, route, currentPath }: { config: SiteConfig;
       </div>
       {open && (
         <nav id="site-mobile-menu" className="site-mobilemenu" aria-label="Main menu">
+          <SignInNotice />
+          <SiteAccount layout="list" />
           {nav.map((item) => (
             <Link
               key={item.href}

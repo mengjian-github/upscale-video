@@ -69,5 +69,5 @@ database_name = "upscale-video-db"
 database_id = "1b045fbf-61c2-4b73-8781-5b8020acd1a7"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-e949b7c4-d34-upscale-video.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://upscalevideo.org"
 SHIPSITE_ENVIRONMENT = "production"
