@@ -58,9 +58,6 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
                     ))}
                   </tbody>
                 </table>
-                <figcaption className="uv-tabledate">
-                  Checked <time dateTime={tool.table.lastCheckedAt}>{tool.table.lastCheckedAt}</time>
-                </figcaption>
               </figure>
             )}
           </section>

@@ -2,7 +2,7 @@
   "title": "Upscale Video – Free Browser Video Upscaler, No Upload",
   "description": "Upscale video to 720p or 1080p right in your browser. Free local resizing with adjustable sharpening, before/after preview and sound kept — no video uploads, no sign-up.",
   "h1": "Upscale video in your browser",
-  "heroText": "Drop in a low-resolution clip and this page resamples it to 720p or 1080p with adjustable sharpening, entirely on your own device. There are no video uploads and no account: the file never leaves your browser, and you download a playable MP4 or WebM with the original audio kept where the export route supports it.",
+  "heroText": "Drop in a low-resolution clip and this page resamples it to 720p or 1080p with adjustable sharpening, entirely on your own device — no uploads, no account.",
   "ctas": [
     {
       "label": "Upscale a video now",
@@ -23,15 +23,15 @@
       "items": [
         {
           "title": "720p or 1080p output",
-          "body": "Choose the target size; the tool resamples every frame to it with high-quality scaling, not a stretched image."
+          "body": "Pick the target size; every frame is resampled to it with high-quality scaling, not a stretched image."
         },
         {
           "title": "Adjustable sharpening",
-          "body": "A single sharpness control, applied as the frames are resampled, so soft sources read cleaner on a modern screen."
+          "body": "One sharpness control, applied as the frames are resampled."
         },
         {
           "title": "Before/after split preview",
-          "body": "Watch the same frame with the original on one side and the upscaled result on the other before you commit to an export."
+          "body": "Compare the original and the upscaled frame side by side before you commit to an export."
         },
         {
           "title": "Sound stays",
@@ -77,30 +77,29 @@
             "status": "working",
             "recordKey": "free-no-upload"
           }
-        ],
-        "lastCheckedAt": "2026-12-18"
+        ]
       }
     },
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "Four steps, all of them on your machine. Nothing is sent to a server at any point in the free path.",
+      "body": "Four steps, all of them on your machine.",
       "steps": [
         {
           "title": "Pick your video",
-          "body": "Choose a file from your device. The tool reads its codec support before it starts and tells you plainly if it cannot decode the file in your browser, so you never wait on a job that was doomed."
+          "body": "Choose a file from your device. The tool checks codec support first and tells you plainly if this browser cannot decode the file."
         },
         {
           "title": "Choose size and sharpness",
-          "body": "Set 720p or 1080p and adjust the sharpening to taste. The resampling happens frame by frame as the video plays through."
+          "body": "Set 720p or 1080p and adjust the sharpening; resampling happens frame by frame as the video plays through."
         },
         {
           "title": "Compare before and after",
-          "body": "A split preview shows the original and the upscaled frame side by side at the same spot, so you can judge the difference before spending time on a full export."
+          "body": "A split preview shows the original and the upscaled frame side by side before you spend time on a full export."
         },
         {
           "title": "Export and keep the file",
-          "body": "The tool writes a playable MP4 or WebM straight to your downloads, with the original audio kept where the route supports it. You can cancel mid-job; everything is released when you do."
+          "body": "The tool writes a playable MP4 or WebM straight to your downloads. You can cancel mid-job; everything is released when you do."
         }
       ]
     },
@@ -111,15 +110,15 @@
       "items": [
         {
           "title": "Old 480p clips for a modern screen",
-          "body": "A clip recorded years ago at 480p looks soft on a 1080p display. Resampling it to 1080p with light sharpening makes it watchable full-screen without artifacts from plain stretching."
+          "body": "A 480p clip looks soft on a 1080p display; resampling it with light sharpening makes it watchable full-screen."
         },
         {
           "title": "Platform uploads that came back blurry",
-          "body": "A social platform recompressed your video into a fuzzy mess. Upscaling the file before you re-upload gives the platform's encoder a larger, cleaner source to work from."
+          "body": "Upscaling the file before you re-upload gives the platform's encoder a larger, cleaner source."
         },
         {
           "title": "Client footage that needs to be presentable",
-          "body": "You were handed a small, soft clip for a deck or a site. A 1080p export with modest sharpening is usually enough for a screen that is not judged frame by frame."
+          "body": "A 1080p export with modest sharpening is usually enough for a screen that is not judged frame by frame."
         }
       ]
     },
@@ -130,19 +129,15 @@
       "items": [
         {
           "title": "No AI detail rebuild",
-          "body": "Sharpening cannot recreate detail the original frames never contained. If a clip is genuinely blurry, the 1080p output is a cleaner, larger version of the same information, not new detail. That rebuild is what the paid cloud plan sells."
+          "body": "Sharpening cannot recreate detail the original frames never contained; that AI rebuild is what the paid cloud plan sells."
         },
         {
           "title": "Memory limits on long files",
-          "body": "Everything runs in your browser's memory, so very long or very high-resolution files can hit your device's memory limits before an export finishes. Shorter clips are safest; the tool warns you when a file looks risky instead of failing silently."
-        },
-        {
-          "title": "Codec support is detected, not assumed",
-          "body": "Browsers decode a known set of codecs. The tool checks your file's codec before starting and tells you if this browser cannot handle it, rather than starting a job it cannot finish."
+          "body": "Long or high-resolution files can hit your browser's memory limits; the tool warns you when a file looks risky instead of failing silently."
         },
         {
           "title": "Audio depends on the export route",
-          "body": "Most exports keep the original soundtrack. Where a route cannot carry audio, the tool says so before you start, so you are never surprised by a silent file."
+          "body": "Most exports keep the original soundtrack. Where a route cannot carry audio, the tool says so before you start."
         }
       ]
     },
@@ -166,12 +161,8 @@
       "answer": "Yes. Local processing costs this site nothing to run, so the free tier is the full local tool with no sign-up and no daily count. The paid plan on the pricing page sells cloud AI detail enhancement, which is separate and optional."
     },
     {
-      "question": "Which formats can I use?",
-      "answer": "The tool checks your file's codec support in your own browser before it starts and supports the common MP4 and WebM containers for export. If your browser cannot decode a file, you are told before processing, not after a failed job."
-    },
-    {
       "question": "Why did a long video fail or run slowly?",
-      "answer": "Everything happens in your browser's memory, so very long or high-resolution files can hit your device's memory limits. Try a shorter clip, close other tabs, or split the video. The tool warns you up front when a file looks risky."
+      "answer": "Everything happens in your browser's memory, so very long or high-resolution files can hit your device's memory limits. Try a shorter clip, close other tabs, or split the video."
     },
     {
       "question": "Why do other paid upscalers exist if resizing is free?",

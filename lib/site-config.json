@@ -1502,6 +1502,10 @@
   "analyticsTags": {
     "ga4": "G-HFSKGYRBT7",
     "clarity": "ztpubxg0ox",
-    "gtm": "GTM-K8WD38CG"
+    "gtm": "GTM-K8WD38CG",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "upscalevideo.org"
+    }
   }
 }

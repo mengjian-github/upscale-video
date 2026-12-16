@@ -1,5 +1,5 @@
 {
-  "title": "Upscale Video Pricing – Free Local Upscaling, Paid AI",
+  "title": "AI video upscaler pricing – Upscale Video: free local upscaling, paid AI",
   "description": "The local upscaler is free with no sign-up. Paid plans add cloud AI detail enhancement from $12 a month, a $12 one-time credit pack, yearly options — cancel anytime.",
   "h1": "Upscale Video pricing",
   "heroText": "Upscaling a video locally is free on this site, always, with no account. The plans below sell one extra thing: cloud AI detail enhancement that rebuilds sharpness local resizing cannot. Pick the plan that matches how many clips you have.",
@@ -27,11 +27,11 @@
         },
         {
           "title": "AI Pro — $5 for your first month, then $12/mo",
-          "body": "For creators who process a few clips every week and want visibly cleaner results before publishing. 30 AI credits a month (1 credit = 1 minute of AI-enhanced video), 1080p AI output with audio kept, batch of up to 3 clips, standard queue. Runs on our cloud, so no GPU is needed on your machine. New customers pay $5 for the first month."
+          "body": "For creators who process a few clips every week and want visibly cleaner results before publishing. 30 AI credits a month (1 credit = 1 minute of AI-enhanced video), 1080p AI output with audio kept, batch of up to 3 clips, standard queue. Runs on our cloud, so no GPU is needed on your machine. The intro price is for first-time customers only."
         },
         {
           "title": "AI Pro yearly — $8.25/mo, billed $99 yearly",
-          "body": "Same plan, same 30 credits a month, about two months free against paying monthly. Suited to anyone who knows they will keep sending clips to the cloud past a couple of months."
+          "body": "The AI Pro plan on a yearly bill — about two months free against paying monthly. Suited to anyone who knows they will keep sending clips to the cloud past a couple of months."
         },
         {
           "title": "AI Studio — $29/mo",
@@ -39,7 +39,7 @@
         },
         {
           "title": "AI Studio yearly — $24.17/mo, billed $290 yearly",
-          "body": "The same 100 credits a month and 4K output at roughly a sixth less than paying monthly, for teams settled into a weekly rhythm."
+          "body": "The AI Studio plan on a yearly bill, at roughly a sixth less than paying monthly, for teams settled into a weekly rhythm."
         },
         {
           "title": "Starter Pack — $12 once",
@@ -140,8 +140,7 @@
             "status": "working",
             "recordKey": "cmp-expiry"
           }
-        ],
-        "lastCheckedAt": "2026-12-18"
+        ]
       }
     },
     {

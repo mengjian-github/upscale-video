@@ -1,33 +1,12 @@
 "use client";
 
-// The header's sign-in entry for this site. It renders the account area only when
-// GET /api/auth/config says Google sign-in is connected on the Worker
-// (sign_in_ready): until then there is no sign-in control at all — the site's free
-// tier needs no account — and the moment the owner saves GOOGLE_CLIENT_ID and
-// GOOGLE_CLIENT_SECRET the entry appears by itself, with no new build.
-// The fallback text for a sign-in that came back with a problem (?sign_in=…) is
-// shown by SignInNotice, always on the same host the visitor is on.
+// This site launches free first: the free tool needs no account, so there is no
+// sign-in entry anywhere in the chrome. When the owner connects Google sign-in,
+// the platform's change adds the account entry back; until then this file only
+// carries the fallback text for a sign-in that landed back with a problem, shown
+// always on the same host the visitor is on.
 
 import { useEffect, useState } from "react";
-import { AccountArea } from "../AccountArea";
-
-export function SiteAccount({ layout = "menu" }: { layout?: "menu" | "list" }) {
-  const [ready, setReady] = useState(false);
-  useEffect(() => {
-    let mounted = true;
-    fetch("/api/auth/config", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store" })
-      .then((response) => (response.ok ? response.json() : null))
-      .then((body) => { if (mounted) setReady(Boolean(body?.sign_in_ready)); })
-      .catch(() => { /* stays hidden */ });
-    return () => { mounted = false; };
-  }, []);
-  if (!ready) return null;
-  return (
-    <div className={layout === "list" ? "site-account site-account-list" : "site-account"}>
-      <AccountArea layout={layout} />
-    </div>
-  );
-}
 
 const MESSAGES: Record<string, string> = {
   google_auth_not_configured: "Google sign-in isn't connected on this site yet. The free tool still works without an account.",

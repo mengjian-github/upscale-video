@@ -87,9 +87,6 @@ export default function PricingPage({ route, content, config }: Props) {
                 </tbody>
               </table>
             </div>
-            <p className="table-note">
-              <time dateTime={comparison.table.lastCheckedAt}>Checked {comparison.table.lastCheckedAt}</time>
-            </p>
           </Section>
         ) : null}
 
@@ -101,7 +98,7 @@ export default function PricingPage({ route, content, config }: Props) {
           <section className="page-faq" aria-labelledby="faq-title">
             <h2 id="faq-title">Questions about the plans</h2>
             {content.faq.map((f) => (
-              <details key={f.question} className="faq-item">
+              <details key={f.question}>
                 <summary>{f.question}</summary>
                 <p>{inline(f.answer)}</p>
               </details>
