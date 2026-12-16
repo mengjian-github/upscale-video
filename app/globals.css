@@ -276,7 +276,6 @@ button.primary:active, .ss-primary:active, .ss-secondary:active, .uv-choosebtn:a
 .uv-table th:first-child, .uv-table td:first-child { white-space: nowrap; }
 .uv-tabledate { font-size: 13px; color: var(--site-ink-soft); margin-top: 8px; }
 /* pricing plan cards (shared with /pricing/) */
-.plan-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 24px 0 8px; }
 .plan-card {
   border: 1px solid #dfe3ee; border-radius: 14px; padding: 20px;
   background: var(--site-surface, #fff);
@@ -285,7 +284,6 @@ button.primary:active, .ss-primary:active, .ss-secondary:active, .uv-choosebtn:a
 .plan-card h3 { margin: 0 0 4px; font-size: 17px; }
 .plan-price { font-size: 22px; font-weight: 700; margin: 0 0 10px; color: var(--site-accent); }
 .plan-body { margin: 0; max-width: 80ch; color: var(--site-ink-soft); line-height: 1.55; }
-@media (max-width: 900px) { .plan-grid { grid-template-columns: 1fr; } }
 .uv-faq details { padding: 7px 0; }
 
 /* ---------- inner-page head: display title + one reading measure ---------- */

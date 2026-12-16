@@ -42,7 +42,8 @@ export default function PricingPage({ route, content, config }: Props) {
 
         {plans ? (
           <Section id={plans.id} title={plans.title} lead={inline(plans.body)}>
-            <div className="plan-grid">
+            <div className="ss-set">
+            <div className="ss-cards" data-columns="2">
               {planItems.map((item, i) => {
                 const { name, price } = splitPlan(item);
                 return (
@@ -59,6 +60,7 @@ export default function PricingPage({ route, content, config }: Props) {
                   </article>
                 );
               })}
+            </div>
             </div>
           </Section>
         ) : null}

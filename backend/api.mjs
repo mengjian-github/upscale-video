@@ -172,7 +172,7 @@ async function contactPost(request, env) {
   }
   if (!env.DB) return j(503, { error: "storage_unavailable" });
   if (await rateLimited(env, email)) return j(429, { error: "rate_limited" });
-  await env.DB.prepare("INSERT INTO shipsite_contact_messages (name, email, message, created_at) VALUES (?, ?, ?, ?)")
+  await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, path, payload, name, email, message, created_at) VALUES ('msg_' || lower(hex(randomblob(8))), '/contact/', json_object('name', ?1, 'email', ?2, 'message', ?3), ?1, ?2, ?3, ?4)")
     .bind(name, email, message, new Date().toISOString()).run();
   return j(200, { ok: true });
 }

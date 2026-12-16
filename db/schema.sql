@@ -32,7 +32,9 @@ CREATE TABLE IF NOT EXISTS cloud_jobs (
 );
 CREATE INDEX IF NOT EXISTS idx_cloud_jobs_user ON cloud_jobs(user_id);
 CREATE TABLE IF NOT EXISTS shipsite_contact_messages (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  id TEXT PRIMARY KEY NOT NULL DEFAULT ('msg_' || lower(hex(randomblob(8)))),
+  path TEXT NOT NULL DEFAULT '/contact/',
+  payload TEXT,
   name TEXT,
   email TEXT NOT NULL,
   message TEXT NOT NULL,
