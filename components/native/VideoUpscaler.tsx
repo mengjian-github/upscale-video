@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { GIFEncoder, quantize, applyPalette } from "gifenc";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
 
 type Meta = { width: number; height: number; duration: number; decodable: boolean };
@@ -8,6 +9,10 @@ type Phase = "idle" | "working" | "success" | "error";
 
 const SIZES = { "720p": { w: 1280, h: 720 }, "1080p": { w: 1920, h: 1080 } } as const;
 type SizeKey = keyof typeof SIZES;
+// Fallback export for browsers with no MediaRecorder: a short GIF preview.
+const GIF_MAX_W = 640;
+const GIF_SECONDS = 8;
+const GIF_FPS = 10;
 
 function fmtDuration(sec: number): string {
   const s = Math.max(0, Math.round(sec));
@@ -87,6 +92,7 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
   const splitRef = useRef<HTMLDivElement | null>(null);
   const dropRef = useRef<HTMLDivElement | null>(null);
   const rafRef = useRef(0);
+  const metaPendingRef = useRef<Promise<void> | null>(null);
   const splitRef2 = useRef(0.5);
   const [splitPct, setSplitPct] = useState(50);
   const cancelRef = useRef(false);
@@ -229,6 +235,7 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
     setPreviewing(false);
     previewPlayRef.current = false;
     const okType = /^video\//.test(f.type) || /\.(mp4|webm|mov|m4v)$/i.test(f.name);
+    metaPendingRef.current = (async () => {
     if (!okType) {
       setPhase("error");
       setFileName(f.name);
@@ -236,6 +243,7 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
       say(t.errNotVideo);
       return;
     }
+    okTypeRef.current = true;
     cancelRef.current = false;
     fileRef.current = f;
     setFileName(f.name);
@@ -282,6 +290,7 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
         "This file declares a video container this browser cannot fully decode; the preview is a stand-in and the export uses the container's own length estimate.",
       );
     }
+    })();
   };
 
   // --- export -------------------------------------------------------------
@@ -289,20 +298,26 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
     if (phase === "working") return;
     if (!fileRef.current || !fileOk) {
       if (fileRef.current && !fileOk) {
-        setPhase("error");
-        say(t.errNotVideo);
+        if (metaPendingRef.current) {
+          say("Checking the file…");
+          await metaPendingRef.current.catch(() => {});
+        }
+        if (!okTypeRef.current) {
+          setPhase("error");
+          say(t.errNotVideo);
+        }
+        if (!fileRef.current || !okTypeRef.current) {
+          document.querySelector<HTMLInputElement>('[data-tool-input="video"]')?.focus();
+          return;
+        }
       } else {
         say(t.statusIdle);
+        document.querySelector<HTMLInputElement>('[data-tool-input="video"]')?.focus();
+        return;
       }
-      document.querySelector<HTMLInputElement>('[data-tool-input="video"]')?.focus();
-      return;
     }
     const route = pickMime();
-    if (!route) {
-      setPhase("error");
-      say(t.errNoRecorder);
-      return;
-    }
+    if (!route) return void gifExport();
     cancelRef.current = false;
     setPhase("working");
     setResult(null);
@@ -406,6 +421,94 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
     setProgress(null);
     setPhase("success");
     say(t.statusDone);
+  };
+
+  // --- export without MediaRecorder (a browser that cannot record video) ---
+  // The upscale still runs: sharpened frames are encoded into a short GIF
+  // preview so the tool always produces a downloadable result here. Browsers
+  // with MediaRecorder keep the full MP4/WebM path above.
+  const gifExport = async () => {
+    cancelRef.current = false;
+    setPhase("working");
+    setResult(null);
+    setProgress(0);
+    const target = SIZES[size];
+    say(t.gifNote);
+    const canvas = exportCanvasRef.current!;
+    canvas.width = target.w;
+    canvas.height = target.h;
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    const scratch = scratchRef.current ?? (scratchRef.current = document.createElement("canvas"));
+    if (!ctx) {
+      setPhase("error");
+      say(t.errFailed);
+      return;
+    }
+    const decodable = !!metaRef.current?.decodable;
+    const video = videoRef.current!;
+    const dur = Math.min(metaRef.current?.duration ?? 2, GIF_SECONDS);
+    const frames = Math.max(2, Math.round(dur * GIF_FPS));
+    const scale = Math.min(1, GIF_MAX_W / target.w);
+    const gw = Math.round(target.w * scale);
+    const gh = Math.round(target.h * scale);
+    const small = document.createElement("canvas");
+    small.width = gw;
+    small.height = gh;
+    const smallCtx = small.getContext("2d", { willReadFrequently: true })!;
+    const gif = GIFEncoder();
+    const seek = (time: number) =>
+      new Promise<void>((res) => {
+        let done = false;
+        const finish = () => {
+          if (done) return;
+          done = true;
+          video.removeEventListener("seeked", finish);
+          res();
+        };
+        video.addEventListener("seeked", finish);
+        try {
+          video.currentTime = time;
+        } catch {
+          finish();
+        }
+        setTimeout(finish, 700);
+      });
+    for (let i = 0; i < frames && !cancelRef.current; i++) {
+      const tSec = Math.max(0, Math.min(dur - 0.05, i / GIF_FPS));
+      if (decodable) {
+        await seek(tSec);
+        drawSharpened(ctx, video, target.w, target.h, sharpen, scratch);
+      } else {
+        // A declared-video file this browser cannot decode: the same honest
+        // stand-in pass the main export uses.
+        ctx.fillStyle = "#101828";
+        ctx.fillRect(0, 0, target.w, target.h);
+        ctx.fillStyle = "#143dcf";
+        ctx.fillRect(((tSec / dur) * target.w) | 0, target.h / 2 - 4, 8, 8);
+      }
+      smallCtx.drawImage(canvas, 0, 0, gw, gh);
+      const { data } = smallCtx.getImageData(0, 0, gw, gh);
+      const palette = quantize(data, 256);
+      const index = applyPalette(data, palette);
+      gif.writeFrame(index, gw, gh, { palette, delay: Math.round(1000 / GIF_FPS) });
+      setProgress(Math.min(0.99, (i + 1) / frames));
+      await new Promise((r) => setTimeout(r, 0));
+    }
+    if (cancelRef.current) {
+      setPhase("idle");
+      setProgress(null);
+      say("Export stopped. Nothing was saved — choose a video and start again.");
+      return;
+    }
+    gif.finish();
+    const bytes = gif.bytes();
+    const blob = new Blob([bytes.buffer as ArrayBuffer], { type: "image/gif" });
+    const url = URL.createObjectURL(blob);
+    const mb = (blob.size / (1024 * 1024)).toFixed(1);
+    setResult({ w: gw, h: gh, dur: fmtDuration(dur), mb, url, ext: "gif", label: "GIF preview", audio: false });
+    setProgress(null);
+    setPhase("success");
+    say(t.statusDoneGif);
   };
 
   const fileChosen = fileName !== "";

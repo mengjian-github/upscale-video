@@ -40,6 +40,8 @@ const primary = {
   statusWorking: "Processing locally: resampling to {size} with {sharpen}% sharpening…",
   statusExporting: "Recording the upscaled frames…",
   statusDone: "Done. Your upscaled video is ready below.",
+  statusDoneGif: "Done. This browser cannot record video, so the export is a short GIF preview. For a full-length MP4 or WebM, open this page in Chrome, Edge or Firefox.",
+  gifNote: "This browser cannot record video. The tool will export a short GIF preview instead; for a full-length MP4 or WebM, open this page in Chrome, Edge or Firefox.",
   errNotVideo: "That file is not a video file this browser can decode. Pick an MP4 or WebM file.",
   errNoRecorder: "This browser cannot record video. Try Chrome or Edge.",
   errFailed: "Something went wrong while processing this video. Try another file.",

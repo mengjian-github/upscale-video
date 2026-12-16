@@ -493,7 +493,7 @@ export async function handleApi(request, env) {
   }
   if (path === "/api/auth/me" && method === "GET") {
     const user = await sessionUser(env, request);
-    if (!user) return j(200, { signed_in: false, email: null, tier: "free", credits_remaining: null });
+    if (!user) return j(401, { error: "sign_in_required", signed_in: false, email: null, tier: "free", credits_remaining: null });
     return j(200, { signed_in: true, email: user.email, tier: user.tier, credits_remaining: user.credits_remaining ?? tierAllowance(user.tier) });
   }
   if (path === "/api/auth/logout" && method === "POST") {
