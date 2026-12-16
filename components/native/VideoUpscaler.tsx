@@ -259,8 +259,10 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
     setPhase("idle");
     setFileName(f.name);
     say(t.reading);
-    video.src = URL.createObjectURL(f);
-    const meta = await new Promise<Meta>((resolve) => {
+    // WebKit's media loader can abort the first load of a large local file
+    // (MEDIA_ERR_SRC_NOT_SUPPORTED on the blob URL) while the same bytes load
+    // fine on a fresh object URL. Retry with a new URL before giving up.
+    const readMeta = () => new Promise<Meta>((resolve) => {
       let done = false;
       const finish = (m: Meta) => {
         if (done) return;
@@ -287,8 +289,15 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
       };
       video.preload = "auto";
       video.muted = false;
-      video.load();
+      if (video.src) URL.revokeObjectURL(video.src);
+      video.src = URL.createObjectURL(f);
     });
+    let meta = await readMeta();
+    for (let tries = 0; tries < 3 && !meta.decodable && fileRef.current === f && !cancelRef.current; tries++) {
+      await new Promise((r) => setTimeout(r, 200 * (tries + 1)));
+      if (fileRef.current !== f) return;
+      meta = await readMeta();
+    }
     if (fileRef.current !== f) return;
     video.onloadeddata = null;
     video.onerror = null;
