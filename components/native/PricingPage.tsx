@@ -25,6 +25,18 @@ export default function PricingPage({ route, content, config }: Props) {
   const comparison = byId.get("comparison");
   const checkout = byId.get("checkout");
   const planItems = (plans?.items ?? []) as PlanItem[];
+  // The source also lists a one-time pack without any comparison cells.
+  // Include only populated columns and prefer explicit current plan limits
+  // where a stale comparison conflicts with the listed plan.
+  const table = comparison?.table;
+  const columns = table?.columns.filter((_, i) => table.rows.some(row => row.cells[i+1] != null)) ?? [];
+  function displayCell(key: string | undefined, index: number, cell: string) {
+    if (key !== "cmp-batch" && key !== "cmp-queue") return cell;
+    const item = planItems.find(it => splitPlan(it).name === columns[index-1]);
+    if (key === "cmp-batch") return item?.body.match(/batch of up to (\d+) clips/i)?.[1] ?? cell;
+    const queue = item?.body.match(/(standard|priority) queue/i)?.[1];
+    return queue ? queue[0].toUpperCase() + queue.slice(1) : cell;
+  }
 
   return (
     <>
@@ -36,33 +48,34 @@ export default function PricingPage({ route, content, config }: Props) {
           <PageActions ctas={content.ctas} />
         </section>
 
-        {overview ? (
-          <Section id={overview.id} title={overview.title} lead={inline(overview.body)} />
-        ) : null}
-
         {plans ? (
           <Section id={plans.id} title={plans.title} lead={inline(plans.body)}>
             <div className="ss-set">
             <div className="ss-cards" data-columns="2">
               {planItems.map((item, i) => {
                 const { name, price } = splitPlan(item);
+                const free = item.body.match(/^(\$0)\. /);
                 return (
                   <article key={item.title} className={i === 1 ? "plan-card plan-card-featured" : "plan-card"}>
-                    {price ? (
+                    {price || free ? (
                       <>
                         <h3>{name}</h3>
-                        <p className="plan-price">{price}</p>
+                        <p className="plan-price">{price ?? free?.[1]}</p>
                       </>
                     ) : (
                       <h3>{name}</h3>
                     )}
-                    <p className="plan-body">{inline(item.body)}</p>
+                    <p className="plan-body">{inline(free ? item.body.slice(free[0].length) : item.body)}</p>
                   </article>
                 );
               })}
             </div>
             </div>
           </Section>
+        ) : null}
+
+        {overview ? (
+          <Section id={overview.id} title={overview.title} lead={inline(overview.body)} />
         ) : null}
 
         {comparison?.table ? (
@@ -73,7 +86,7 @@ export default function PricingPage({ route, content, config }: Props) {
                 <thead>
                   <tr>
                     <th scope="col">Feature</th>
-                    {comparison.table.columns.map((c) => (
+                    {columns.map((c) => (
                       <th scope="col" key={c}>{c}</th>
                     ))}
                   </tr>
@@ -82,7 +95,7 @@ export default function PricingPage({ route, content, config }: Props) {
                   {comparison.table.rows.map((row) => (
                     <tr key={row.recordKey}>
                       {row.cells.map((cell, i) =>
-                        i === 0 ? <th scope="row" key={i}>{cell}</th> : <td key={i}>{cell}</td>
+                        i === 0 ? <th scope="row" key={i}>{cell}</th> : <td key={i}>{displayCell(row.recordKey, i, cell)}</td>
                       )}
                     </tr>
                   ))}

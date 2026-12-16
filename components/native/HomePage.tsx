@@ -17,17 +17,18 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
     <>
       <SiteHeader route={route} config={config} />
       <main id="main">
-        <div className="ss-hero uv-hero">
+        <div className="ss-hero uv-hero" id="tool">
           <div className="uv-content uv-hero-inner">
             <h1 className="uv-h1">{inline(c.h1)}</h1>
+            <p className="uv-lede">{t.subtitle}</p>
             <VideoUpscaler strings={t} />
-            <p className="uv-lede">{inline(c.heroText)}</p>
           </div>
         </div>
 
         {tool && (
-          <section className="uv-section uv-content" id={tool.id} aria-labelledby="h-tool">
+          <section className="uv-section uv-content" id="local-tool" aria-labelledby="h-tool">
             <h2 id="h-tool">{inline(tool.title)}</h2>
+            <p className="uv-sectionlede">{inline(c.heroText)}</p>
             <p className="uv-sectionlede">{inline(tool.body)}</p>
             <ul className="uv-points">
               {(tool.items ?? []).map((it) => (

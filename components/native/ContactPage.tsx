@@ -15,14 +15,14 @@ export default function ContactPage({ route, content, config }: Props) {
   return (
     <>
       <SiteHeader config={config} />
-      <main id="main">
+      <main id="main" className="uv-support">
         <section className="page-head" aria-labelledby="page-title">
           <h1 id="page-title">{inline(content.h1)}</h1>
           <p className="page-lede">{inline(content.heroText)}</p>
-          <PageActions ctas={content.ctas} />
+          <PageActions ctas={content.ctas?.map(cta => cta.href === "/contact/" ? {...cta, href: "#cf-name"} : cta)} />
         </section>
 
-        <Section id="write" title="Write to the owner" lead="One form, one place. Whatever the subject — an export that failed, a charge you did not expect, a file you want deleted — it lands in the same inbox and gets the same attention.">
+        <Section id="write" title="Write to the owner">
           <div className="contact-grid">
             <ContactForm />
             {first ? (
