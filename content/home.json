@@ -19,25 +19,7 @@
     {
       "id": "tool",
       "title": "The tool",
-      "body": "This is the whole free product: local video upscaling that runs on your device. Pick a file, choose the output size and sharpening, compare the result against the original, and export.",
-      "items": [
-        {
-          "title": "720p or 1080p output",
-          "body": "Pick the target size; every frame is resampled to it with high-quality scaling, not a stretched image."
-        },
-        {
-          "title": "Adjustable sharpening",
-          "body": "One sharpness control, applied as the frames are resampled."
-        },
-        {
-          "title": "Before/after split preview",
-          "body": "Compare the original and the upscaled frame side by side before you commit to an export."
-        },
-        {
-          "title": "Sound stays",
-          "body": "Where the export route supports it, the original audio track is carried into the saved file; the tool tells you before processing if a route cannot."
-        }
-      ],
+      "body": "This is the whole free product: pick a file, choose the output size and sharpening, compare the result, export — all on your device.",
       "table": {
         "caption": "What the free tool gives you",
         "columns": [
@@ -87,19 +69,19 @@
       "steps": [
         {
           "title": "Pick your video",
-          "body": "Choose a file from your device. The tool checks codec support first and tells you plainly if this browser cannot decode the file."
+          "body": "Choose a file from your device; the tool tells you plainly if this browser cannot decode it."
         },
         {
           "title": "Choose size and sharpness",
-          "body": "Set 720p or 1080p and adjust the sharpening; resampling happens frame by frame as the video plays through."
+          "body": "Set 720p or 1080p and adjust the sharpening; frames resample as the video plays through."
         },
         {
           "title": "Compare before and after",
-          "body": "A split preview shows the original and the upscaled frame side by side before you spend time on a full export."
+          "body": "A split preview shows both frames before you commit to a full export."
         },
         {
           "title": "Export and keep the file",
-          "body": "You can cancel mid-job; nothing keeps running and everything the job used is released when you do."
+          "body": "Cancel mid-job and everything the job used is released."
         }
       ]
     },
@@ -110,15 +92,15 @@
       "items": [
         {
           "title": "Old 480p clips for a modern screen",
-          "body": "A 480p clip looks soft on a 1080p display; resampling it with light sharpening makes it watchable full-screen."
+          "body": "Resampled with light sharpening, a soft 480p clip becomes watchable full-screen."
         },
         {
           "title": "Platform uploads that came back blurry",
-          "body": "Upscaling the file before you re-upload gives the platform's encoder a larger, cleaner source."
+          "body": "A larger, cleaner source gives the platform's encoder more to work with."
         },
         {
           "title": "Client footage that needs to be presentable",
-          "body": "A 1080p export with modest sharpening is usually enough for a screen that is not judged frame by frame."
+          "body": "A 1080p export with modest sharpening is usually enough."
         }
       ]
     },
@@ -129,15 +111,15 @@
       "items": [
         {
           "title": "No AI detail rebuild",
-          "body": "Sharpening cannot recreate detail the original frames never contained; that AI rebuild is what the paid cloud plan sells."
+          "body": "Sharpening cannot recreate detail the original frames never contained — that AI rebuild is the paid plan's job ([pricing](/pricing/))."
         },
         {
           "title": "Memory limits on long files",
-          "body": "Long or high-resolution files can hit your browser's memory limits; the tool warns you when a file looks risky instead of failing silently."
+          "body": "Very long files can hit your browser's memory; the tool warns you instead of failing silently."
         },
         {
           "title": "Audio depends on the export route",
-          "body": "Most exports keep the original soundtrack. Where a route cannot carry audio, the tool says so before you start."
+          "body": "Where a route cannot carry audio, the tool says so before you start."
         }
       ]
     },
@@ -154,11 +136,11 @@
     },
     {
       "question": "Does upscaling really improve the quality?",
-      "answer": "It makes a low-resolution clip fit a modern screen cleanly: 480p or 720p source material is resampled to 1080p with adjustable sharpening, so it reads sharper full-screen. It does not invent detail the original never had — that kind of AI rebuild is what the paid cloud plan does."
+      "answer": "It makes a low-resolution clip fit a modern screen cleanly: 480p or 720p source material is resampled to 1080p with adjustable sharpening, so it reads sharper full-screen. See \u201cHonest limits\u201d above for what it will not do."
     },
     {
       "question": "Is the free tool actually free?",
-      "answer": "Yes. Local processing costs this site nothing to run, so the free tier is the full local tool with no sign-up and no daily count. The paid plan on the pricing page sells cloud AI detail enhancement, which is separate and optional."
+      "answer": "Yes. Local processing costs this site nothing to run, so the free tier is the full local tool with no sign-up and no daily count."
     },
     {
       "question": "Why did a long video fail or run slowly?",
