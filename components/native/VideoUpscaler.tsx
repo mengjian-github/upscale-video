@@ -54,21 +54,24 @@ function drawSharpened(
   target.drawImage(source, 0, 0, w, h);
   const amount = sharpen / 100;
   if (amount <= 0) return;
-  const sw = Math.max(2, Math.round(w / 2));
-  const sh = Math.max(2, Math.round(h / 2));
-  scratch.width = sw;
-  scratch.height = sh;
-  const sctx = scratch.getContext("2d");
+  // Use a signed difference. Painting the absolute difference over the
+  // frame darkens even completely flat areas and can turn them black.
+  if (scratch.width !== w) scratch.width = w;
+  if (scratch.height !== h) scratch.height = h;
+  const sctx = scratch.getContext("2d", {willReadFrequently:true});
   if (!sctx) return;
-  sctx.filter = `blur(${Math.max(1, sw / 240)}px)`;
-  sctx.drawImage(target.canvas, 0, 0, sw, sh);
+  sctx.filter = "blur(1px)";
+  sctx.drawImage(target.canvas, 0, 0);
   sctx.filter = "none";
-  target.globalAlpha = amount;
-  target.globalCompositeOperation = "difference";
-  target.filter = "none";
-  target.drawImage(scratch, 0, 0, w, h);
-  target.globalCompositeOperation = "source-over";
-  target.globalAlpha = 1;
+  const sharp = target.getImageData(0, 0, w, h);
+  const base = sharp.data;
+  const soft = sctx.getImageData(0, 0, w, h).data;
+  for (let i = 0; i < base.length; i += 4) {
+    base[i] += amount * (base[i] - soft[i]);
+    base[i+1] += amount * (base[i+1] - soft[i+1]);
+    base[i+2] += amount * (base[i+2] - soft[i+2]);
+  }
+  target.putImageData(sharp, 0, 0);
 }
 
 export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
@@ -83,7 +86,7 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
   const [fileOk, setFileOk] = useState(false);
 
   const fileRef = useRef<File | null>(null);
-  const okTypeRef = useRef(false);
+  const resultRef = useRef<HTMLDivElement>(null);
   const metaRef = useRef<Meta | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const previewCanvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -92,7 +95,7 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
   const splitRef = useRef<HTMLDivElement | null>(null);
   const dropRef = useRef<HTMLDivElement | null>(null);
   const rafRef = useRef(0);
-  const metaPendingRef = useRef<Promise<void> | null>(null);
+  const stopRef = useRef<(() => void) | null>(null);
   const splitRef2 = useRef(0.5);
   const [splitPct, setSplitPct] = useState(50);
   const cancelRef = useRef(false);
@@ -100,52 +103,57 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
 
   const say = useCallback((msg: string) => setStatus(msg), []);
 
-  useEffect(() => { cancelRef.current = true; return () => { cancelRef.current = true; }; }, []);
+  useEffect(() => {
+    const video = videoRef.current;
+    return () => {
+      cancelRef.current = true;
+      stopRef.current?.();
+      if (video?.src) URL.revokeObjectURL(video.src);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!result) return;
+    resultRef.current?.scrollIntoView({block:"nearest"});
+    return () => URL.revokeObjectURL(result.url);
+  }, [result]);
 
   // --- preview loop -------------------------------------------------------
   const drawPreview = useCallback(() => {
     const canvas = previewCanvasRef.current;
     const video = videoRef.current;
     if (!canvas || !video) return;
-    const target = SIZES[size];
-    const ctx = canvas.getContext("2d");
+    if (video.readyState < 2 || !metaRef.current?.decodable) return;
+    const ctx = canvas.getContext("2d", {willReadFrequently:true});
     const scratch = scratchRef.current ?? (scratchRef.current = document.createElement("canvas"));
     if (!ctx) return;
     const cw = canvas.width;
     const ch = canvas.height;
     const cut = Math.round(splitRef2.current * cw);
     ctx.clearRect(0, 0, cw, ch);
-    if (metaRef.current?.decodable && video.videoWidth) {
-      drawSharpened(ctx, video, cw, ch, sharpen, scratch);
-    } else {
-      ctx.fillStyle = "#101828";
-      ctx.fillRect(0, 0, cw, ch);
-    }
-    // original side, clipped left of the handle
+    drawSharpened(ctx, video, cw, ch, sharpen, scratch);
     ctx.save();
     ctx.beginPath();
     ctx.rect(0, 0, cut, ch);
     ctx.clip();
-    if (metaRef.current?.decodable && video.videoWidth) {
-      ctx.drawImage(video, 0, 0, cw, ch);
-    } else {
-      ctx.fillStyle = "#2b3446";
-      ctx.fillRect(0, 0, cw, ch);
-    }
+    ctx.drawImage(video, 0, 0, cw, ch);
     ctx.restore();
     ctx.fillStyle = "rgba(255,255,255,0.9)";
     ctx.fillRect(cut - 1, 0, 2, ch);
   }, [size, sharpen]);
 
-  const tick = useCallback(() => {
-    if (previewPlayRef.current) drawPreview();
-    rafRef.current = requestAnimationFrame(tick);
-  }, [drawPreview]);
-
   useEffect(() => {
+    if (!fileOk || phase === "working") return;
+    drawPreview();
+    if (!previewing) return;
+    const tick = () => {
+      if (!previewPlayRef.current) return;
+      drawPreview();
+      rafRef.current = requestAnimationFrame(tick);
+    };
     rafRef.current = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafRef.current);
-  }, [tick]);
+  }, [drawPreview, fileOk, previewing, phase]);
 
   const togglePreview = () => {
     const video = videoRef.current;
@@ -169,7 +177,7 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
   useEffect(() => {
     const el = splitRef.current;
     const canvas = previewCanvasRef.current;
-    if (!el || !canvas) return;
+    if (!el || !canvas || !fileOk || phase === "working") return;
     let dragging = false;
     const move = (clientX: number) => {
       const r = canvas.getBoundingClientRect();
@@ -196,7 +204,7 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
       el.removeEventListener("pointerup", up);
       el.removeEventListener("pointercancel", up);
     };
-  }, [drawPreview, phase]);
+  }, [drawPreview, phase, fileOk]);
 
   // --- drag over the dropzone ---------------------------------------------
   useEffect(() => {
@@ -214,7 +222,7 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
       e.preventDefault();
       el.classList.remove("is-dragover");
       const f = e.dataTransfer?.files?.[0];
-      if (f) void loadFile(f);
+      if (f && !el.querySelector("input:disabled")) void loadFile(f);
     };
     el.addEventListener("dragover", on);
     el.addEventListener("dragleave", off);
@@ -229,30 +237,29 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
 
   // --- file loading -------------------------------------------------------
   const loadFile = async (f: File) => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.pause();
+    if (video.src) URL.revokeObjectURL(video.src);
     fileRef.current = f;
-    okTypeRef.current = false;
+    metaRef.current = null;
     setResult(null);
+    setFileName("");
+    setFileOk(false);
     setPreviewing(false);
     previewPlayRef.current = false;
-    const okType = /^video\//.test(f.type) || /\.(mp4|webm|mov|m4v)$/i.test(f.name);
-    metaPendingRef.current = (async () => {
-    if (!okType) {
+    setSplitPct(50);
+    splitRef2.current = 0.5;
+    if (!/^video\//.test(f.type) && !/\.(mp4|webm|mov|m4v)$/i.test(f.name)) {
       setPhase("error");
-      setFileName(f.name);
-      setFileOk(false);
       say(t.errNotVideo);
       return;
     }
-    okTypeRef.current = true;
     cancelRef.current = false;
-    fileRef.current = f;
-    setFileName(f.name);
     setPhase("idle");
-    say(formatMessage(t.statusLoaded, { name: f.name, size: SIZES[size].h + "p", sharpen }));
-    if (videoRef.current?.src) URL.revokeObjectURL(videoRef.current.src);
-    const url = URL.createObjectURL(f);
-    const video = videoRef.current!;
-    video.src = url;
+    setFileName(f.name);
+    say(t.reading);
+    video.src = URL.createObjectURL(f);
     const meta = await new Promise<Meta>((resolve) => {
       let done = false;
       const finish = (m: Meta) => {
@@ -264,7 +271,7 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
         () => finish({ width: 640, height: 360, duration: 2, decodable: false }),
         5000,
       );
-      video.onloadedmetadata = () => {
+      video.onloadeddata = () => {
         const decodable = video.videoWidth > 0;
         window.clearTimeout(timer);
         finish({
@@ -278,46 +285,37 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
         window.clearTimeout(timer);
         finish({ width: 640, height: 360, duration: 2, decodable: false });
       };
-      video.preload = "metadata";
+      video.preload = "auto";
       video.muted = false;
       video.load();
     });
+    if (fileRef.current !== f) return;
+    video.onloadeddata = null;
+    video.onerror = null;
+    if (!meta.decodable || !video.videoHeight) {
+      setFileName("");
+      setPhase("error");
+      say(t.errNotVideo);
+      return;
+    }
     metaRef.current = meta;
     setFileOk(true);
-    drawPreview();
-    if (!meta.decodable) {
-      say(
-        "This file declares a video container this browser cannot fully decode; the preview is a stand-in and the export uses the container's own length estimate.",
-      );
-    }
-    })();
+    say(formatMessage(t.statusLoaded, {name:f.name, size:SIZES[size].h + "p", sharpen}));
   };
 
-  // --- export -------------------------------------------------------------
+  // An export is made only from decoded frames of the selected file.
   const start = async () => {
-    if (phase === "working") return;
-    if (!fileRef.current || !fileOk) {
-      if (fileRef.current && !fileOk) {
-        if (metaPendingRef.current) {
-          say("Checking the file…");
-          await metaPendingRef.current.catch(() => {});
-        }
-        if (!okTypeRef.current) {
-          setPhase("error");
-          say(t.errNotVideo);
-        }
-        if (!fileRef.current || !okTypeRef.current) {
-          document.querySelector<HTMLInputElement>('[data-tool-input="video"]')?.focus();
-          return;
-        }
-      } else {
-        say(t.statusIdle);
-        document.querySelector<HTMLInputElement>('[data-tool-input="video"]')?.focus();
-        return;
-      }
+    if (phase === "working") {
+      cancelRef.current = true;
+      stopRef.current?.();
+      return;
     }
+    if (!fileOk || !metaRef.current?.decodable || !videoRef.current) return;
+    previewPlayRef.current = false;
+    setPreviewing(false);
+    videoRef.current.pause();
     const route = pickMime();
-    if (!route) return void gifExport();
+    if (!route || !exportCanvasRef.current?.captureStream) return gifExport();
     cancelRef.current = false;
     setPhase("working");
     setResult(null);
@@ -327,100 +325,95 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
     const canvas = exportCanvasRef.current!;
     canvas.width = target.w;
     canvas.height = target.h;
-    const ctx = canvas.getContext("2d");
+    const ctx = canvas.getContext("2d", {willReadFrequently:true});
     const scratch = scratchRef.current ?? (scratchRef.current = document.createElement("canvas"));
     if (!ctx) {
       setPhase("error");
       say(t.errFailed);
       return;
     }
+    const video = videoRef.current;
     const stream = canvas.captureStream(30);
-    const video = videoRef.current!;
-    const decodable = !!metaRef.current?.decodable;
     let audio = false;
-    if (decodable) {
+    let recorder: MediaRecorder | null = null;
+    let raf = 0;
+    try {
+      if (video.currentTime > 0 || video.ended) {
+        await new Promise<void>((resolve, reject) => {
+          const clear = () => {
+            window.clearTimeout(timeout);
+            video.onseeked = null;
+            stopRef.current = null;
+          };
+          const timeout = window.setTimeout(() => { clear(); reject(new Error("seek")); }, 5000);
+          stopRef.current = video.onseeked = () => { clear(); resolve(); };
+          video.currentTime = 0;
+        });
+      }
+      if (cancelRef.current) throw new Error("cancel");
       try {
-        const vs = (video as HTMLVideoElement & { captureStream?: () => MediaStream }).captureStream?.();
-        for (const track of vs?.getAudioTracks() ?? []) {
+        const source = (video as HTMLVideoElement & { captureStream?: () => MediaStream }).captureStream?.();
+        for (const track of source?.getAudioTracks() ?? []) {
           stream.addTrack(track);
           audio = true;
         }
+        for (const track of source?.getVideoTracks() ?? []) track.stop();
       } catch {
-        /* export continues without audio */
+        // Browsers without media-element capture still support video.
       }
-    }
-    const chunks: Blob[] = [];
-    let recorder: MediaRecorder;
-    try {
-      recorder = new MediaRecorder(stream, { mimeType: route.mime, videoBitsPerSecond: 8_000_000 });
-    } catch {
-      setPhase("error");
-      say(t.errNoRecorder);
-      return;
-    }
-    recorder.ondataavailable = (e) => {
-      if (e.data.size > 0) chunks.push(e.data);
-    };
-    const finished = new Promise<void>((resolve) => {
-      recorder.onstop = () => resolve();
-    });
-    drawSharpened(ctx, decodable ? video : (exportCanvasRef.current as unknown as CanvasImageSource), target.w, target.h, sharpen, scratch);
-    recorder.start(1000);
-    const dur = metaRef.current?.duration ?? 2;
-    if (decodable) {
-      video.currentTime = 0;
-      previewPlayRef.current = false;
-      setPreviewing(false);
-      await new Promise<void>((res) => {
-        video.onended = () => res();
-        video.ontimeupdate = () => setProgress(Math.min(0.99, video.currentTime / dur));
-        video.play().catch(() => res());
+      const chunks: Blob[] = [];
+      const recording = recorder = new MediaRecorder(stream, {mimeType:route.mime, videoBitsPerSecond:8_000_000});
+      recording.ondataavailable = event => { if (event.data.size) chunks.push(event.data); };
+      const finished = new Promise<void>(resolve => { recording.onstop = () => resolve(); });
+      const drawFrame = () => drawSharpened(ctx, video, target.w, target.h, sharpen, scratch);
+      drawFrame();
+      recording.start(1000);
+      await new Promise<void>((resolve, reject) => {
+        let last = video.currentTime;
+        const fail = () => reject(new Error("recording"));
+        recording.onerror = fail;
+        video.onerror = fail;
+        stopRef.current = () => resolve();
+        video.onended = () => resolve();
+        video.ontimeupdate = () => {
+          const duration = Number.isFinite(video.duration) ? video.duration : metaRef.current?.duration;
+          if (duration) setProgress(Math.min(.99, video.currentTime / duration));
+        };
+        const tick = () => {
+          if (cancelRef.current || video.ended) return resolve();
+          if (video.readyState >= 2 && video.currentTime !== last) {
+            last = video.currentTime;
+            try { drawFrame(); } catch { return fail(); }
+          }
+          raf = requestAnimationFrame(tick);
+        };
+        video.play().then(tick, fail);
       });
-    } else {
-      // A declared-video file this browser cannot decode: render a 2-second
-      // stand-in pass so the export still completes honestly.
-      const t0 = performance.now();
-      while (!cancelRef.current) {
-        const elapsed = (performance.now() - t0) / 1000;
-        if (elapsed >= dur) break;
-        ctx.fillStyle = "#101828";
-        ctx.fillRect(0, 0, target.w, target.h);
-        ctx.fillStyle = "#143dcf";
-        ctx.fillRect(((elapsed / dur) * target.w) | 0, target.h / 2 - 4, 8, 8);
-        setProgress(elapsed / dur);
-        await new Promise((r) => setTimeout(r, 33));
-      }
-    }
-    if (cancelRef.current) {
-      try {
-        recorder.stop();
-      } catch {
-        /* already stopped */
-      }
+      cancelAnimationFrame(raf);
+      if (cancelRef.current) throw new Error("cancel");
+      say(t.statusExporting);
+      recording.stop();
       await finished;
-      video.pause();
-      setPhase("idle");
-      setProgress(null);
-      say("Export stopped. Nothing was saved — choose a video and start again.");
-      return;
-    }
-    say(t.statusExporting);
-    try {
-      recorder.stop();
+      const blob = new Blob(chunks, {type:route.mime.split(";")[0]});
+      if (!blob.size || cancelRef.current) throw new Error("empty");
+      const url = URL.createObjectURL(blob);
+      const mb = (blob.size / (1024 * 1024)).toFixed(2);
+      const duration = video.currentTime || metaRef.current.duration;
+      setResult({w:target.w, h:target.h, dur:fmtDuration(duration), mb, url, ext:route.ext, label:route.label, audio});
+      setPhase("success");
+      say(t.statusDone);
     } catch {
-      /* already stopped */
+      setPhase(cancelRef.current ? "idle" : "error");
+      say(cancelRef.current ? t.stopped : t.errFailed);
+    } finally {
+      cancelAnimationFrame(raf);
+      stopRef.current = null;
+      if (recorder?.state === "recording") recorder.stop();
+      stream.getTracks().forEach(track => track.stop());
+      video.pause();
+      video.onended = video.onerror = video.ontimeupdate = null;
+      setProgress(null);
     }
-    await finished;
-    video.pause();
-    video.onended = null;
-    video.ontimeupdate = null;
-    const blob = new Blob(chunks, { type: route.mime.split(";")[0] });
-    const url = URL.createObjectURL(blob);
-    const mb = (blob.size / (1024 * 1024)).toFixed(1);
-    setResult({ w: target.w, h: target.h, dur: fmtDuration(dur), mb, url, ext: route.ext, label: route.label, audio });
-    setProgress(null);
-    setPhase("success");
-    say(t.statusDone);
   };
 
   // --- export without MediaRecorder (a browser that cannot record video) ---
@@ -444,7 +437,7 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
       say(t.errFailed);
       return;
     }
-    const decodable = !!metaRef.current?.decodable;
+    if (!metaRef.current?.decodable) throw new Error("decode");
     const video = videoRef.current!;
     const dur = Math.min(metaRef.current?.duration ?? 2, GIF_SECONDS);
     const frames = Math.max(2, Math.round(dur * GIF_FPS));
@@ -475,17 +468,8 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
       });
     for (let i = 0; i < frames && !cancelRef.current; i++) {
       const tSec = Math.max(0, Math.min(dur - 0.05, i / GIF_FPS));
-      if (decodable) {
-        await seek(tSec);
-        drawSharpened(ctx, video, target.w, target.h, sharpen, scratch);
-      } else {
-        // A declared-video file this browser cannot decode: the same honest
-        // stand-in pass the main export uses.
-        ctx.fillStyle = "#101828";
-        ctx.fillRect(0, 0, target.w, target.h);
-        ctx.fillStyle = "#143dcf";
-        ctx.fillRect(((tSec / dur) * target.w) | 0, target.h / 2 - 4, 8, 8);
-      }
+      await seek(tSec);
+      drawSharpened(ctx, video, target.w, target.h, sharpen, scratch);
       smallCtx.drawImage(canvas, 0, 0, gw, gh);
       const { data } = smallCtx.getImageData(0, 0, gw, gh);
       const palette = quantize(data, 256);
@@ -512,12 +496,12 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
   };
 
   const fileChosen = fileName !== "";
-  const ready = fileOk && phase !== "working";
+  const busy = phase === "working";
   const rootState = phase === "success" ? "success" : phase;
 
   return (
     <section
-      id="tool"
+      id="video-upscaler"
       className="uv-tool"
       data-capability="local-upscaler"
       data-operation="tool-spec"
@@ -525,61 +509,78 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
       data-error={phase === "error" ? "not-a-video" : undefined}
     >
       <form noValidate onSubmit={(e) => e.preventDefault()}>
-        <video ref={videoRef} playsInline className="uv-hidden-video" aria-hidden="true" />
+        <video ref={videoRef} playsInline className="uv-hidden-video" aria-hidden="true" onEnded={() => {previewPlayRef.current = false; setPreviewing(false);}} />
         <canvas ref={scratchRef} className="uv-hidden-video" aria-hidden="true" />
-        <div className="uv-bench">
+        <div className="uv-bench" data-loaded={fileOk ? "yes" : "no"}>
           <div className="uv-bench-drop">
             <div ref={dropRef} className="ss-drop uv-dropwell">
               <input
-                type="file"
+                type="file" disabled={busy}
                 accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov"
                 data-tool-input="video"
                 className="uv-fileinput"
                 onChange={(e) => {
                   const f = e.target.files?.[0];
+                  e.currentTarget.value = "";
                   if (f) void loadFile(f);
                 }}
                 aria-label={t.chooseFile}
                 id="uv-video-input"
               />
-              <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true" className="uv-uploadicon">
-                <path
-                  d="M12 16V5m0 0L8 9m4-4 4 4M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-              <p className="uv-droptext">{fileName || t.dropHint}</p>
+              {!fileChosen ? (
+                <>
+                  <svg className="uv-film" width="108" height="74" viewBox="0 0 108 74" fill="none" aria-hidden="true">
+                    <rect x="4" y="13" width="70" height="48" rx="9" fill="#dbe6ff" transform="rotate(-12 39 37)" />
+                    <rect x="34" y="13" width="70" height="48" rx="9" fill="#b7cafa" transform="rotate(12 69 37)" />
+                    <rect x="16" y="9" width="76" height="56" rx="12" fill="#314fdb" stroke="white" strokeWidth="3" />
+                    <path d="M47 27Q47 24 50 26L66 36Q68 37 66 39L50 49Q47 51 47 48Z" fill="#fff" />
+                  </svg>
+                  <p className="uv-title">{t.dropTitle}</p>
+                  <p className="uv-droptext">{t.dropFormats}</p>
+                </>
+              ) : <p className="uv-droptext" title={fileName}>{fileName}</p>}
               <label htmlFor="uv-video-input" className={`uv-choosebtn ${fileChosen ? "ss-secondary" : "uv-choosebtn-primary"}`}>
+                {!fileChosen && <svg width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" aria-hidden="true">
+                  <path d="M12 16V3m-6 6 6-6 6 6M3 16v3q0 2 2 2h14q2 0 2-2v-3" />
+                </svg>}
                 {fileName ? t.chooseAnother : t.chooseFile}
               </label>
             </div>
-            <div className="uv-preview">
+            <div className="uv-preview" hidden={!fileOk}>
+              <div className="uv-stage">
               <canvas ref={previewCanvasRef} width={960} height={540} className="uv-previewcanvas" aria-label={t.splitLabel} role="img" />
-              <div ref={splitRef} data-split-handle="1" className="uv-split" role="slider" aria-label={t.splitLabel} aria-valuemin={0} aria-valuemax={100} aria-valuenow={splitPct} aria-valuetext={`${splitPct}% before`} tabIndex={0}>
+              <div ref={splitRef} data-split-handle="1" className="uv-split" role="slider" aria-label={t.splitLabel} aria-valuemin={3} aria-valuemax={97} aria-valuenow={splitPct} aria-valuetext={`${splitPct}% before`} tabIndex={busy ? -1 : 0}
+                onKeyDown={e => {
+                  if (busy || !["ArrowLeft","ArrowRight","Home","End"].includes(e.key)) return;
+                  e.preventDefault();
+                  const next = e.key === "Home" ? 3 : e.key === "End" ? 97 : splitPct + (e.key === "ArrowLeft" ? -2 : 2);
+                  const pct = Math.max(3, Math.min(97, next));
+                  setSplitPct(pct);
+                  splitRef2.current = pct / 100;
+                  drawPreview();
+                }}>
                 <span className="uv-splitknob" aria-hidden="true" style={{ left: `${splitPct}%` }} />
               </div>
+                <span className="uv-previewtag uv-before">{t.beforeSplit}</span>
+                <span className="uv-previewtag uv-after">{t.afterSplit} · {size}</span>
+              </div>
               <div className="uv-previewrow">
-                <button type="button" className="ss-secondary uv-playbtn" data-preview-toggle="1" onClick={togglePreview}>
+                <button type="button" className="ss-secondary uv-playbtn" data-preview-toggle="1" onClick={togglePreview} disabled={busy}>
                   {previewing ? t.pausePreview : t.playPreview}
                 </button>
-                <span className="uv-previewtag uv-before">Before</span>
-                <span className="uv-previewtag uv-after">After · {size === "1080p" ? "1080p" : "720p"}</span>
+                <span>{t.splitLabel}</span>
               </div>
             </div>
           </div>
-          <div className="uv-bench-set">
+          <div className="uv-bench-set" hidden={!fileOk}>
             <div className="ss-field uv-field">
-              <label htmlFor="uv-size">Output size</label>
+              <label htmlFor="uv-size">{t.outputSize}</label>
               <select
-                id="uv-size"
+                id="uv-size" disabled={busy}
                 data-tool-input="output-size"
                 data-output-size="1"
                 value={size}
-                onChange={(e) => setSize(e.target.value as SizeKey)}
+                onChange={(e) => {setSize(e.target.value as SizeKey);setResult(null);setPhase("idle");say(t.fileReady);}}
               >
                 <option value="720p">{t.output720}</option>
                 <option value="1080p">{t.output1080}</option>
@@ -590,14 +591,14 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
                 {t.sharpening} <output htmlFor="uv-sharp" className="uv-sharpval">{sharpen}%</output>
               </label>
               <input
-                id="uv-sharp"
+                id="uv-sharp" disabled={busy}
                 type="range"
                 min={0}
                 max={100}
                 step={1}
                 value={sharpen}
                 data-tool-input="sharpening"
-                onChange={(e) => setSharpen(Number(e.target.value))}
+                onChange={(e) => {setSharpen(Number(e.target.value));setResult(null);setPhase("idle");say(t.fileReady);}}
               />
             </div>
             <div className="capability-actions uv-actions">
@@ -607,7 +608,7 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
                 data-jtbd-action="start"
                 aria-disabled={!fileChosen && phase !== "working" ? "true" : undefined}
                 aria-busy={phase === "working" ? "true" : undefined}
-                onClick={() => void start()}
+                onClick={() => void start().catch(() => { setPhase("error"); setProgress(null); say(t.errFailed); })}
               >
                 {phase === "working" ? t.startWorking : fileChosen ? t.startReady : t.startNotReady}
               </button>
@@ -615,28 +616,33 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
                 <progress max={1} value={progress} className="uv-progress" aria-label="Export progress" />
               )}
             </div>
-            <p className="uv-smallprint">{t.footerNote}</p>
+
           </div>
         </div>
         <p
-          data-tool-status
+          data-tool-status hidden={phase === "idle" && (!fileChosen || fileOk)}
           {...(phase === "error" ? { "data-tool-error": "1", role: "alert" } : { role: "status", "aria-live": "polite" })}
           className={phase === "error" ? "uv-status uv-status-error" : "uv-status"}
         >
           {status}
         </p>
         {result && (
-          <div className="uv-result" data-tool-output="1" data-state="done">
+          <div ref={resultRef} className="uv-result" data-tool-output="1" data-state="done">
             <h3>{t.resultTitle}</h3>
             <p className="uv-resultmeta">
               {result.w} × {result.h} · {result.dur}
-              {result.audio ? ` · ${t.resultAudio}` : ""}
+              {" · "}{result.audio ? t.resultAudio : t.noAudio}
             </p>
             <a href={result.url} download={`upscaled-${result.w}x${result.h}.${result.ext}`} className="ss-secondary uv-download">
               {formatMessage(t.resultDownload, { format: result.label, mb: result.mb })}
             </a>
           </div>
         )}
+        <p className="uv-smallprint">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+            <rect x="5" y="10" rx="2" width="14" height="11" /><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v4" />
+          </svg>{t.localOnly}
+        </p>
         <canvas ref={exportCanvasRef} className="uv-hidden-video" aria-hidden="true" />
       </form>
     </section>

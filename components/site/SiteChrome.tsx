@@ -19,7 +19,7 @@ export function SiteHeader({ config, route, currentPath }: { config: SiteConfig;
   const path = currentPath ?? usePathname() ?? "/";
   const [open, setOpen] = useState(false);
   const nav = config.nav ?? [];
-  const brand = config.brandLogo ?? config.brandName;
+  const brand = config.brandName;
   return (
     <header className="site-header">
       <div className="site-header-inner">

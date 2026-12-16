@@ -15,30 +15,32 @@ export default function RefundPage({ route, content, config }: Props) {
   return (
     <>
       <SiteHeader config={config} />
-      <main id="main">
+      <main id="main" className="uv-support">
         <section className="page-head" aria-labelledby="page-title">
           <h1 id="page-title">{inline(content.h1)}</h1>
           <p className="page-lede">{inline(content.heroText)}</p>
-          <PageActions ctas={content.ctas} />
+          <PageActions ctas={content.ctas?.map(cta => cta.href === "/contact/" ? {...cta, href: "#cf-name"} : cta)} />
         </section>
 
-        {first ? (
-          <Section id={first.id} title={first.title} lead={inline(first.body)}>
-            {first.items?.length ? (
-              <div className="info-list">
-                {first.items.map((item) => (
-                  <div key={item.title} className="info-item">
-                    <h3>{item.title}</h3>
+        <Section id="send" title="Send the request">
+          <div className="contact-grid">
+            <div className="uv-request">
+              <p>Name it a refund request in the first line of your message.</p>
+              <ContactForm heading="Request a refund" />
+            </div>
+            {first ? (
+              <aside className="contact-aside" id={first.id}>
+                <h3>{first.title}</h3>
+                <p>{inline(first.body)}</p>
+                {first.items?.map((item) => (
+                  <div key={item.title} className="contact-aside-item">
+                    <h4>{item.title}</h4>
                     <p>{inline(item.body)}</p>
                   </div>
                 ))}
-              </div>
+              </aside>
             ) : null}
-          </Section>
-        ) : null}
-
-        <Section id="send" title="Send the request" lead="The same form the contact page uses; name it a refund request in the first line and it reaches the same owner, read against the refund policy.">
-          <ContactForm heading="Request a refund" />
+          </div>
         </Section>
 
         {rest.map((section) => (
