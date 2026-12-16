@@ -553,7 +553,7 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
                 />
               </svg>
               <p className="uv-droptext">{fileName || t.dropHint}</p>
-              <label htmlFor="uv-video-input" className="ss-secondary uv-choosebtn">
+              <label htmlFor="uv-video-input" className={`uv-choosebtn ${fileChosen ? "ss-secondary" : "uv-choosebtn-primary"}`}>
                 {fileName ? t.chooseAnother : t.chooseFile}
               </label>
             </div>
@@ -603,7 +603,7 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
             <div className="capability-actions uv-actions">
               <button
                 type="button"
-                className="ss-primary primary uv-start"
+                className={`uv-start ${fileChosen || phase === "working" ? "ss-primary primary" : "ss-secondary"}`}
                 data-jtbd-action="start"
                 aria-disabled={!fileChosen && phase !== "working" ? "true" : undefined}
                 aria-busy={phase === "working" ? "true" : undefined}

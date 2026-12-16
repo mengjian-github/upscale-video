@@ -1493,13 +1493,13 @@
     }
   ],
   "footerNote": "Upscale Video is an independent site run by its owner; it is not affiliated with any video editor, codec owner or enhancement vendor. The free tool processes your video locally in your browser; a paid cloud job sends its input to our server for AI detail enhancement.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "accounts_missing",
     "deferred": [
       "google_sign_in"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-HFSKGYRBT7",
     "clarity": "ztpubxg0ox",

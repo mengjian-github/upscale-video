@@ -29,7 +29,7 @@ export default function PricingPage({ route, content, config }: Props) {
   return (
     <>
       <SiteHeader config={config} />
-      <main id="main">
+      <main id="main" className="pricing-page">
         <section className="page-head" aria-labelledby="page-title">
           <h1 id="page-title">{inline(content.h1)}</h1>
           <p className="page-lede">{inline(content.heroText)}</p>

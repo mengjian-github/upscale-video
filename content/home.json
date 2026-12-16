@@ -99,7 +99,7 @@
         },
         {
           "title": "Export and keep the file",
-          "body": "The tool writes a playable MP4 or WebM straight to your downloads. You can cancel mid-job; everything is released when you do."
+          "body": "You can cancel mid-job; nothing keeps running and everything the job used is released when you do."
         }
       ]
     },
@@ -144,7 +144,7 @@
     {
       "id": "get-started",
       "title": "Try it on a clip now",
-      "body": "The tool is at the top of this page, free, with no sign-up and no video uploads."
+      "body": "The tool is at the top of this page, free to use right now."
     }
   ],
   "faq": [
