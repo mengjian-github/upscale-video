@@ -186,7 +186,7 @@ button.primary:active, .ss-primary:active, .ss-secondary:active, .uv-choosebtn:a
 
 /* status + progress */
 .uv-progress { width: 100%; height: 8px; margin-top: 12px; accent-color: var(--site-accent); }
-[data-tool-status] { font-size: 14px; line-height: 1.5; margin-top: 12px; color: var(--site-ink-soft); }
+[data-tool-status] { font-size: 14px; line-height: 1.5; margin-top: 12px; color: var(--site-ink); background: #f3f5fa; border-radius: 10px; padding: 10px 14px; }
 [data-tool-status][data-error] { color: #a12622; }
 
 /* result */
@@ -208,7 +208,7 @@ button.primary:active, .ss-primary:active, .ss-secondary:active, .uv-choosebtn:a
   background: var(--site-surface); font-size: 15px; font-weight: 600; cursor: pointer;
 }
 .uv-playbtn:hover { border-color: var(--site-accent); color: var(--site-accent); }
-.uv-previewtag { font-size: 13px; color: var(--site-ink-soft); }
+.uv-previewtag { font-size: 13px; color: #fff; background: rgba(6, 10, 22, 0.6); border-radius: 6px; padding: 3px 8px; }
 .uv-split { position: relative; touch-action: none; cursor: ew-resize; }
 .uv-before, .uv-after { position: absolute; inset: 0; overflow: hidden; }
 .uv-splitknob {
@@ -250,7 +250,7 @@ button.primary:active, .ss-primary:active, .ss-secondary:active, .uv-choosebtn:a
 .uv-table th, .uv-table td { text-align: left; padding: 10px 14px; border-bottom: 1px solid #e3e6ec; }
 .uv-table th { font-size: 13px; color: var(--site-ink-soft); font-weight: 600; }
 .uv-tabledate { font-size: 13px; color: var(--site-ink-soft); margin-top: 8px; }
-.uv-faq details { border-bottom: 1px solid #e3e6ec; padding: 4px 0; }
+.uv-faq details { padding: 7px 0; }
 .uv-faq summary {
   cursor: pointer; padding: 12px 0; font-weight: 600; font-size: 16px;
   min-height: 24px; list-style: none;
@@ -275,6 +275,7 @@ button.primary:active, .ss-primary:active, .ss-secondary:active, .uv-choosebtn:a
   display: grid; grid-template-columns: 1.2fr repeat(auto-fit, minmax(160px, 1fr)); gap: 32px;
 }
 .site-footer-brand { font-family: var(--site-font-display); font-weight: 700; color: #fff; font-size: 17px; }
+.site-brand-footer, .site-brand-footer span { color: #fff; }
 .site-footernote { font-size: 14px; line-height: 1.55; margin: 8px 0 0; max-width: 32ch; }
 .site-footergroup h3 { font-size: 13px; color: #8f99b3; margin: 0 0 10px; font-weight: 600; }
 .site-footergroup a {

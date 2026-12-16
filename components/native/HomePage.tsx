@@ -26,7 +26,7 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
         </div>
 
         {tool && (
-          <section className="uv-section uv-content" id="section-tool" aria-labelledby="h-tool">
+          <section className="uv-section uv-content" id={tool.id} aria-labelledby="h-tool">
             <h2 id="h-tool">{inline(tool.title)}</h2>
             <p className="uv-sectionlede">{inline(tool.body)}</p>
             <ul className="uv-points">
@@ -67,7 +67,7 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
         )}
 
         {how && (
-          <section className="uv-section uv-content" id="section-how" aria-labelledby="h-how">
+          <section className="uv-section uv-content" id={how.id} aria-labelledby="h-how">
             <h2 id="h-how">{inline(how.title)}</h2>
             <p className="uv-sectionlede">{inline(how.body)}</p>
             <ol className="uv-steps">
@@ -87,7 +87,7 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
         {(examples || limits) && (
           <div className="uv-section uv-section-split uv-content">
             {examples && (
-              <section id="section-examples" aria-labelledby="h-examples" className="uv-split-main">
+              <section id={examples.id} aria-labelledby="h-examples" className="uv-split-main">
                 <h2 id="h-examples">{inline(examples.title)}</h2>
                 <p className="uv-sectionlede">{inline(examples.body)}</p>
                 <ul className="uv-registrations">
@@ -108,7 +108,7 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
               </section>
             )}
             {limits && (
-              <section id="section-limits" aria-labelledby="h-limits" className="uv-split-aside">
+              <section id={limits.id} aria-labelledby="h-limits" className="uv-split-aside">
                 <h2 id="h-limits">{inline(limits.title)}</h2>
                 <p className="uv-sectionlede">{inline(limits.body)}</p>
                 <ul className="uv-points uv-points-quiet">
@@ -130,16 +130,16 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
             {(c.faq ?? []).map((q) => (
               <details key={q.question}>
                 <summary>{q.question}</summary>
-                <p dangerouslySetInnerHTML={{ __html: q.answer.replace(/\[(.+?)\]\((.+?)\)/g, '<a href="$2">$1</a>') }} />
+                {inline(q.answer)}
               </details>
             ))}
           </div>
         </section>
 
         {getStarted && (
-          <section className="uv-section uv-content uv-closing" id="section-get-started" aria-labelledby="h-get-started">
-            <h2 id="h-get-started">{getStarted.title}</h2>
-            <p>{getStarted.body}</p>
+          <section className="uv-section uv-content uv-closing" id={getStarted.id} aria-labelledby="h-get-started">
+            <h2 id="h-get-started">{inline(getStarted.title)}</h2>
+            <p>{inline(getStarted.body)}</p>
             <p>
               <a className="ss-secondary uv-closinglink" href="#tool">
                 {c.ctas.find((x) => x.primary)?.label ?? "Upscale a video now"}
@@ -148,7 +148,6 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
           </section>
         )}
 
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(c.schema) }} />
       </main>
       <SiteFooter route={route} config={config} />
     </>

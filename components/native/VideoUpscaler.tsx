@@ -86,6 +86,7 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
   const dropRef = useRef<HTMLDivElement | null>(null);
   const rafRef = useRef(0);
   const splitRef2 = useRef(0.5);
+  const [splitPct, setSplitPct] = useState(50);
   const cancelRef = useRef(false);
   const previewPlayRef = useRef(false);
 
@@ -165,6 +166,7 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
     const move = (clientX: number) => {
       const r = canvas.getBoundingClientRect();
       splitRef2.current = Math.min(0.97, Math.max(0.03, (clientX - r.left) / r.width));
+      setSplitPct(Math.round(splitRef2.current * 100));
       drawPreview();
     };
     const down = (e: PointerEvent) => {
@@ -443,8 +445,8 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
             </div>
             <div className="uv-preview">
               <canvas ref={previewCanvasRef} width={960} height={540} className="uv-previewcanvas" aria-label={t.splitLabel} role="img" />
-              <div ref={splitRef} data-split-handle="1" className="uv-split" role="slider" aria-label={t.splitLabel} aria-valuemin={0} aria-valuemax={100} tabIndex={0}>
-                <span className="uv-splitknob" aria-hidden="true" />
+              <div ref={splitRef} data-split-handle="1" className="uv-split" role="slider" aria-label={t.splitLabel} aria-valuemin={0} aria-valuemax={100} aria-valuenow={splitPct} aria-valuetext={`${splitPct}% before`} tabIndex={0}>
+                <span className="uv-splitknob" aria-hidden="true" style={{ left: `${splitPct}%` }} />
               </div>
               <div className="uv-previewrow">
                 <button type="button" className="ss-secondary uv-playbtn" data-preview-toggle="1" onClick={togglePreview}>

@@ -14,8 +14,8 @@ function isActive(href: string, path: string): boolean {
   return norm(href) === norm(path);
 }
 
-export function SiteHeader({ config, route }: { config: SiteConfig; route?: unknown }) {
-  const path = usePathname() ?? "/";
+export function SiteHeader({ config, route, currentPath }: { config: SiteConfig; route?: unknown; currentPath?: string }) {
+  const path = currentPath ?? usePathname() ?? "/";
   const [open, setOpen] = useState(false);
   const nav = config.nav ?? [];
   const brand = config.brandLogo ?? config.brandName;
@@ -75,7 +75,7 @@ export function SiteFooter({ config, route }: { config: SiteConfig; route?: unkn
     <footer className="site-footer">
       <div className="site-footer-inner">
         <div className="site-footer-brand">
-          <p className="site-brand">
+          <p className="site-brand site-brand-footer">
             <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" className="site-brandmark">
               <path d="M4 15h4l2-6 2 9 2-6h6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
