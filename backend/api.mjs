@@ -16,6 +16,9 @@ function withNoStore(resp) {
   if (!resp.headers.has("Cache-Control")) resp.headers.set("Cache-Control", "no-store");
   return resp;
 }
+function redirect(status, url) {
+  return new Response(null, { status, headers: { Location: url, "Cache-Control": "no-store" } });
+}
 function wantsHtml(request) {
   return /\btext\/html\b/i.test(request.headers.get("Accept") ?? "");
 }
@@ -69,7 +72,7 @@ async function googleStart(request, env) {
   const configured = Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
   if (!configured) {
     if (wantsHtml(request)) {
-      return Response.redirect(`${siteOrigin(env, request.url)}/?sign_in=google_auth_not_configured`, 302);
+      return redirect(302, `${siteOrigin(env, request.url)}/?sign_in=google_auth_not_configured`);
     }
     return j(409, { error: "google_auth_not_configured" });
   }
@@ -93,10 +96,10 @@ async function googleCallback(request, env) {
   const state = url.searchParams.get("state");
   const origin = siteOrigin(env, request.url);
   if (!code || !state || !env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET || !env.DB) {
-    return Response.redirect(`${origin}/?sign_in=oauth_failed`, 302);
+    return redirect(302, `${origin}/?sign_in=oauth_failed`);
   }
   if (cookieValue(request, SESSION_COOKIE) !== `oauth_state:${state}`) {
-    return Response.redirect(`${origin}/?sign_in=oauth_failed`, 302);
+    return redirect(302, `${origin}/?sign_in=oauth_failed`);
   }
   let tokenRes;
   try {
@@ -109,18 +112,18 @@ async function googleCallback(request, env) {
       }),
     });
   } catch {
-    return Response.redirect(`${origin}/?sign_in=oauth_failed`, 302);
+    return redirect(302, `${origin}/?sign_in=oauth_failed`);
   }
-  if (!tokenRes.ok) return Response.redirect(`${origin}/?sign_in=oauth_failed`, 302);
+  if (!tokenRes.ok) return redirect(302, `${origin}/?sign_in=oauth_failed`);
   const tokens = await tokenRes.json();
   const infoRes = await fetch("https://openidconnect.googleapis.com/v1/userinfo", {
     headers: { Authorization: `Bearer ${tokens.access_token}` },
   });
-  if (!infoRes.ok) return Response.redirect(`${origin}/?sign_in=oauth_failed`, 302);
+  if (!infoRes.ok) return redirect(302, `${origin}/?sign_in=oauth_failed`);
   const info = await infoRes.json();
   const sub = String(info.sub ?? "");
   const email = String(info.email ?? "");
-  if (!sub) return Response.redirect(`${origin}/?sign_in=oauth_failed`, 302);
+  if (!sub) return redirect(302, `${origin}/?sign_in=oauth_failed`);
   let user = await env.DB.prepare("SELECT id FROM users WHERE google_sub = ?").bind(sub).first();
   if (!user) {
     const id = crypto.randomUUID();
@@ -135,6 +138,22 @@ async function googleCallback(request, env) {
   headers.append("Set-Cookie", sessionCookie(sid, SESSION_DAYS * 86400));
   headers.append("Set-Cookie", sessionCookie(`oauth_state:${state}`, 0));
   return new Response(null, { status: 302, headers });
+}
+
+async function eventPost(request, env) {
+  let body;
+  try { body = await request.json(); } catch { return j(400, { error: "invalid_input" }); }
+  const name = typeof body?.name === "string" ? body.name.slice(0, 64) : "";
+  const path = typeof body?.path === "string" ? body.path.slice(0, 256) : "";
+  if (!name || !path) return j(400, { error: "invalid_input" });
+  try {
+    await env.DB.prepare(
+      "INSERT INTO shipsite_event_counts (name, path, n) VALUES (?, ?, 1) ON CONFLICT(name, path) DO UPDATE SET n = n + 1"
+    ).bind(name, path).run();
+  } catch (err) {
+    console.warn(`event-store-failed:${err?.message ?? err}`);
+  }
+  return new Response(null, { status: 204, headers: { "cache-control": "no-store" } });
 }
 
 async function contactPost(request, env) {
@@ -192,6 +211,9 @@ export async function handleApi(request, env) {
   const method = request.method;
   const segments = path.split("/").filter(Boolean);
 
+  if (path === "/api/health" && method === "GET") {
+    return j(200, { ok: true });
+  }
   if (path === "/api/auth/config" && method === "GET") {
     return j(200, { sign_in_ready: Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET) });
   }
@@ -230,6 +252,7 @@ export async function handleApi(request, env) {
   }
 
   if (path === "/api/_site/contact" && method === "POST") return withNoStore(await contactPost(request, env));
+  if (path === "/api/_site/events" && method === "POST") return withNoStore(await eventPost(request, env));
 
   if (path === "/api/pay/plan" && method === "GET") {
     const user = await sessionUser(env, request);
@@ -247,7 +270,7 @@ export async function handleApi(request, env) {
   // is machine-to-machine.
   const payGate = (error, status) => {
     if (wantsHtml(request) && method === "GET") {
-      return Response.redirect(`${siteOrigin(env, request.url)}/pricing/?checkout=${encodeURIComponent(error)}`, 302);
+      return redirect(302, `${siteOrigin(env, request.url)}/pricing/?checkout=${encodeURIComponent(error)}`);
     }
     return j(status, { error });
   };
@@ -258,7 +281,7 @@ export async function handleApi(request, env) {
     return payGate("plan_not_available", 503);
   }
   if (path === "/api/pay/return" && method === "GET") {
-    return Response.redirect(`${siteOrigin(env, request.url)}/pricing/?returned=1`, 302);
+    return redirect(302, `${siteOrigin(env, request.url)}/pricing/?returned=1`);
   }
   if (path === "/api/pay/portal" && method === "GET") {
     const user = await sessionUser(env, request);

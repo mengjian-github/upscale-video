@@ -75,8 +75,10 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
   const [previewing, setPreviewing] = useState(false);
   const [progress, setProgress] = useState<number | null>(null);
   const [result, setResult] = useState<{ w: number; h: number; dur: string; mb: string; url: string; ext: string; label: string; audio: boolean } | null>(null);
+  const [fileOk, setFileOk] = useState(false);
 
   const fileRef = useRef<File | null>(null);
+  const okTypeRef = useRef(false);
   const metaRef = useRef<Meta | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const previewCanvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -221,6 +223,8 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
 
   // --- file loading -------------------------------------------------------
   const loadFile = async (f: File) => {
+    fileRef.current = f;
+    okTypeRef.current = false;
     setResult(null);
     setPreviewing(false);
     previewPlayRef.current = false;
@@ -228,6 +232,7 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
     if (!okType) {
       setPhase("error");
       setFileName(f.name);
+      setFileOk(false);
       say(t.errNotVideo);
       return;
     }
@@ -270,6 +275,7 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
       video.load();
     });
     metaRef.current = meta;
+    setFileOk(true);
     drawPreview();
     if (!meta.decodable) {
       say(
@@ -280,11 +286,15 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
 
   // --- export -------------------------------------------------------------
   const start = async () => {
-    if (!fileRef.current || phase === "working") {
-      if (!fileRef.current) {
+    if (phase === "working") return;
+    if (!fileRef.current || !fileOk) {
+      if (fileRef.current && !fileOk) {
+        setPhase("error");
+        say(t.errNotVideo);
+      } else {
         say(t.statusIdle);
-        document.querySelector<HTMLInputElement>('[data-tool-input="video"]')?.focus();
       }
+      document.querySelector<HTMLInputElement>('[data-tool-input="video"]')?.focus();
       return;
     }
     const route = pickMime();
@@ -398,7 +408,8 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
     say(t.statusDone);
   };
 
-  const ready = !!fileRef.current && phase !== "working";
+  const fileChosen = fileName !== "";
+  const ready = fileOk && phase !== "working";
   const rootState = phase === "success" ? "success" : phase;
 
   return (
@@ -491,11 +502,11 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
                 type="button"
                 className="ss-primary primary uv-start"
                 data-jtbd-action="start"
-                aria-disabled={!ready ? "true" : undefined}
+                aria-disabled={!fileChosen && phase !== "working" ? "true" : undefined}
                 aria-busy={phase === "working" ? "true" : undefined}
                 onClick={() => void start()}
               >
-                {phase === "working" ? t.startWorking : ready ? t.startReady : t.startNotReady}
+                {phase === "working" ? t.startWorking : fileChosen ? t.startReady : t.startNotReady}
               </button>
               {progress !== null && (
                 <progress max={1} value={progress} className="uv-progress" aria-label="Export progress" />
@@ -504,7 +515,11 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
             <p className="uv-smallprint">{t.footerNote}</p>
           </div>
         </div>
-        <p data-tool-status role="status" aria-live="polite" className={phase === "error" ? "uv-status uv-status-error" : "uv-status"}>
+        <p
+          data-tool-status
+          {...(phase === "error" ? { "data-tool-error": "1", role: "alert" } : { role: "status", "aria-live": "polite" })}
+          className={phase === "error" ? "uv-status uv-status-error" : "uv-status"}
+        >
           {status}
         </p>
         {result && (

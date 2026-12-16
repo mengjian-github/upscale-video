@@ -1,0 +1,187 @@
+{
+  "contract": "shipsite.backend-manifest.v1",
+  "authEnabled": true,
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/api/health",
+      "implementation": "handler",
+      "responseKeys": [
+        "ok"
+      ],
+      "samples": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/config",
+      "implementation": "handler",
+      "responseKeys": [
+        "sign_in_ready"
+      ],
+      "samples": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "implementation": "handler",
+      "responseKeys": [
+        "signed_in",
+        "email",
+        "tier",
+        "credits_remaining"
+      ],
+      "samples": []
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/logout",
+      "implementation": "handler",
+      "responseKeys": [
+        "ok"
+      ],
+      "samples": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/google/start",
+      "implementation": "handler",
+      "samples": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/google/callback",
+      "implementation": "handler",
+      "samples": []
+    },
+    {
+      "method": "POST",
+      "path": "/api/enhance",
+      "auth": true,
+      "implementation": "handler",
+      "samples": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/enhance/:id",
+      "auth": true,
+      "implementation": "handler",
+      "samples": [
+        {
+          "request": {
+            "params": {
+              "id": "job_1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/enhance/:id/result",
+      "auth": true,
+      "implementation": "handler",
+      "samples": [
+        {
+          "request": {
+            "params": {
+              "id": "job_1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/_site/contact",
+      "implementation": "handler",
+      "responseKeys": [
+        "ok"
+      ],
+      "samples": [
+        {
+          "request": {
+            "body": {
+              "name": "QA probe",
+              "email": "qa@example.com",
+              "message": "Contract probe message."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/_site/events",
+      "implementation": "handler",
+      "samples": [
+        {
+          "request": {
+            "body": {
+              "name": "task_start",
+              "path": "/"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/pay/plan",
+      "implementation": "handler",
+      "responseKeys": [
+        "tier",
+        "credits_remaining",
+        "monthly_allowance",
+        "max_output",
+        "local_tool_metered"
+      ],
+      "samples": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/pay/checkout",
+      "auth": true,
+      "implementation": "handler",
+      "samples": [
+        {
+          "request": {
+            "query": {
+              "plan": "ai_pro"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/pay/return",
+      "implementation": "handler",
+      "samples": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/pay/portal",
+      "auth": true,
+      "implementation": "handler",
+      "samples": []
+    },
+    {
+      "method": "POST",
+      "path": "/api/pay/webhook",
+      "implementation": "handler",
+      "responseKeys": [
+        "received"
+      ],
+      "samples": [
+        {
+          "request": {
+            "body": {
+              "type": "checkout.session.completed"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "backendMode": "WORKER_REQUIRED"
+}

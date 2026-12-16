@@ -14,6 +14,13 @@ export default function ContactForm({ heading = "Write us a message" }: { headin
     event.preventDefault();
     const form = event.currentTarget;
     const data = new FormData(form);
+    const email = String(data.get("email") ?? "").trim();
+    const text = String(data.get("message") ?? "").trim();
+    if (!email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || !text) {
+      setStatus("error");
+      setMessage("Add your email for the reply and a short message, then send again.");
+      return;
+    }
     setStatus("sending");
     try {
       const response = await fetch("/api/_site/contact", {
