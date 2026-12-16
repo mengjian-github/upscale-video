@@ -12,13 +12,50 @@
 // that does import it ships only these strings, never lib/site-config.json.
 // A new language is then a data change: add its entry below and its pages
 // under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  // Chrome
+  menu: "Menu",
+  menuClose: "Close menu",
+  skipToTool: "Skip to the tool",
+  footerNote: "Runs in your browser. Your video never leaves your device.",
+  // Tool
+  chooseFile: "Choose video file",
+  chooseAnother: "Choose another file",
+  dropHint: "Drop an MP4 or WebM here, or choose a file. It never leaves your device.",
+  fileReady: "Ready to upscale",
+  outputSize: "Output size",
+  output720: "720p (1280 × 720)",
+  output1080: "1080p (1920 × 1080)",
+  sharpening: "Sharpening",
+  playPreview: "Play preview",
+  pausePreview: "Pause preview",
+  splitLabel: "Before / after split",
+  startNotReady: "Choose a video to upscale",
+  startReady: "Upscale and export",
+  startWorking: "Upscaling… stop",
+  statusIdle: "Pick a video to begin. Processing runs on your device.",
+  statusLoaded: "{name} loaded. Adjust the size and sharpening, then upscale and export.",
+  statusWorking: "Processing locally: resampling to {size} with {sharpen}% sharpening…",
+  statusExporting: "Recording the upscaled frames…",
+  statusDone: "Done. Your upscaled video is ready below.",
+  errNotVideo: "That file is not a video file this browser can decode. Pick an MP4 or WebM file.",
+  errNoRecorder: "This browser cannot record video. Try Chrome or Edge.",
+  errFailed: "Something went wrong while processing this video. Try another file.",
+  resultTitle: "Upscaled result",
+  resultDownload: "Download result ({format}, {mb} MB)",
+  resultAudio: "Original audio kept",
+  replaceFile: "Replace video",
+  // Contact form
+  contactEmail: "Your email",
+  contactEmailHint: "We reply to this address.",
+  contactMessage: "Message",
+  contactMessageHint: "What happened, and what did you expect?",
+  contactSend: "Send message",
+  contactSending: "Sending…",
+  contactOk: "Thanks — your message was stored, and we will reply by email.",
+  contactFail: "That did not go through. Please try again in a moment.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

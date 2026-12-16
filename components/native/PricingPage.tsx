@@ -1,0 +1,115 @@
+import type { Route, SiteConfig } from "@/lib/content";
+import type { PageContent } from "@/lib/content";
+import { Section, inline } from "@/components/Layout";
+import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import PageActions from "@/components/site/PageActions";
+
+type Props = { route: Route; content: PageContent; config: SiteConfig };
+
+type PlanItem = { title: string; body: string };
+
+// Split "AI Pro — $5 for your first month, then $12/mo" into name and price
+// line so the price reads as its own element on the card.
+function splitPlan(item: PlanItem): { name: string; price: string | null } {
+  const m = item.title.match(/^(.*?)\s*[—-]\s*(\$.*)$/);
+  if (m) return { name: m[1], price: m[2] };
+  return { name: item.title, price: null };
+}
+
+// /pricing/ — a conventional pricing page: the plans side by side first,
+// then the comparison table, checkout terms, FAQ.
+export default function PricingPage({ route, content, config }: Props) {
+  const byId = new Map(content.sections.map((s) => [s.id, s]));
+  const overview = byId.get("overview");
+  const plans = byId.get("plans");
+  const comparison = byId.get("comparison");
+  const checkout = byId.get("checkout");
+  const planItems = (plans?.items ?? []) as PlanItem[];
+
+  return (
+    <>
+      <SiteHeader config={config} />
+      <main id="main">
+        <section className="page-head" aria-labelledby="page-title">
+          <h1 id="page-title">{inline(content.h1)}</h1>
+          <p className="page-lede">{inline(content.heroText)}</p>
+          <PageActions ctas={content.ctas} />
+        </section>
+
+        {overview ? (
+          <Section id={overview.id} title={overview.title} lead={inline(overview.body)} />
+        ) : null}
+
+        {plans ? (
+          <Section id={plans.id} title={plans.title} lead={inline(plans.body)}>
+            <div className="plan-grid">
+              {planItems.map((item, i) => {
+                const { name, price } = splitPlan(item);
+                return (
+                  <article key={item.title} className={i === 1 ? "plan-card plan-card-featured" : "plan-card"}>
+                    {price ? (
+                      <>
+                        <h3>{name}</h3>
+                        <p className="plan-price">{price}</p>
+                      </>
+                    ) : (
+                      <h3>{name}</h3>
+                    )}
+                    <p className="plan-body">{inline(item.body)}</p>
+                  </article>
+                );
+              })}
+            </div>
+          </Section>
+        ) : null}
+
+        {comparison?.table ? (
+          <Section id={comparison.id} title={comparison.title} lead={inline(comparison.body)}>
+            <div className="ss-scroll">
+              <table className="cmp-table">
+                <caption className="ss-visually-hidden">{comparison.table.caption}</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Feature</th>
+                    {comparison.table.columns.map((c) => (
+                      <th scope="col" key={c}>{c}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {comparison.table.rows.map((row) => (
+                    <tr key={row.recordKey}>
+                      {row.cells.map((cell, i) =>
+                        i === 0 ? <th scope="row" key={i}>{cell}</th> : <td key={i}>{cell}</td>
+                      )}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="table-note">
+              <time dateTime={comparison.table.lastCheckedAt}>Checked {comparison.table.lastCheckedAt}</time>
+            </p>
+          </Section>
+        ) : null}
+
+        {checkout ? (
+          <Section id={checkout.id} title={checkout.title} lead={inline(checkout.body)} />
+        ) : null}
+
+        {content.faq?.length ? (
+          <section className="page-faq" aria-labelledby="faq-title">
+            <h2 id="faq-title">Questions about the plans</h2>
+            {content.faq.map((f) => (
+              <details key={f.question} className="faq-item">
+                <summary>{f.question}</summary>
+                <p>{inline(f.answer)}</p>
+              </details>
+            ))}
+          </section>
+        ) : null}
+      </main>
+      <SiteFooter config={config} />
+    </>
+  );
+}
