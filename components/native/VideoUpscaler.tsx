@@ -236,7 +236,31 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
   }, []);
 
   // --- file loading -------------------------------------------------------
-  const loadFile = async (f: File) => {
+  const [sample, setSample] = useState(false);
+  const [fetching, setFetching] = useState(false);
+  const selection = useRef(0);
+  const trySample = async () => {
+    const ticket = ++selection.current;
+    setFetching(true);
+    try {
+      const response = await fetch('/sail.webm');
+      if (!response.ok) throw new Error();
+      const blob = await response.blob();
+      if (ticket === selection.current) await loadFile(new File([blob], 'Sail.webm', { type: 'video/webm' }), true);
+    } catch {
+      if (ticket === selection.current) {
+        setPhase('error');
+        say('Could not load the sample. Try again or choose a video.');
+      }
+    } finally {
+      if (ticket === selection.current) setFetching(false);
+    }
+  };
+
+  const loadFile = async (f: File, demo = false) => {
+    selection.current++;
+    setFetching(false);
+    setSample(demo);
     const video = videoRef.current;
     if (!video) return;
     video.pause();
@@ -305,6 +329,10 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
 
   // An export is made only from decoded frames of the selected file.
   const start = async () => {
+    if (retrySelection) {
+      document.getElementById("uv-video-input")?.click();
+      return;
+    }
     if (phase === "working") {
       cancelRef.current = true;
       stopRef.current?.();
@@ -496,6 +524,7 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
   };
 
   const fileChosen = fileName !== "";
+  const retrySelection = !fileChosen && phase === "error";
   const busy = phase === "working";
   const rootState = phase === "success" ? "success" : phase;
 
@@ -506,6 +535,7 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
       data-capability="local-upscaler"
       data-operation="tool-spec"
       data-state={rootState}
+      data-shipsite-sample={sample ? "true" : undefined}
       data-error={phase === "error" ? "not-a-video" : undefined}
     >
       <form noValidate onSubmit={(e) => e.preventDefault()}>
@@ -545,6 +575,9 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
                 </svg>}
                 {fileName ? t.chooseAnother : t.chooseFile}
               </label>
+                  {!fileChosen && <button type="button" className="uv-sample" data-shipsite-sample="true" disabled={fetching} onClick={trySample}>
+                    {fetching ? 'Loading sample…' : 'Try a sample · 2s sailboat'}
+                  </button>}
             </div>
             <div className="uv-preview" hidden={!fileOk}>
               <div className="uv-stage">
@@ -606,11 +639,11 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
                 type="button"
                 className={`uv-start ${fileChosen || phase === "working" ? "ss-primary primary" : "ss-secondary"}`}
                 data-jtbd-action="start"
-                aria-disabled={!fileChosen && phase !== "working" ? "true" : undefined}
+                aria-disabled={!fileChosen && !retrySelection && phase !== "working" ? "true" : undefined}
                 aria-busy={phase === "working" ? "true" : undefined}
                 onClick={() => void start().catch(() => { setPhase("error"); setProgress(null); say(t.errFailed); })}
               >
-                {phase === "working" ? t.startWorking : fileChosen ? t.startReady : t.startNotReady}
+                {retrySelection ? "Choose another video" : phase === "working" ? t.startWorking : fileChosen ? t.startReady : t.startNotReady}
               </button>
               {progress !== null && (
                 <progress max={1} value={progress} className="uv-progress" aria-label="Export progress" />
@@ -636,6 +669,7 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
             <a href={result.url} download={`upscaled-${result.w}x${result.h}.${result.ext}`} className="ss-secondary uv-download">
               {formatMessage(t.resultDownload, { format: result.label, mb: result.mb })}
             </a>
+            {!sample && phase === 'success' && <p>How did the export look? <a href="/contact/">Send a private review</a> if you like. We won’t publish it without your permission.</p>}
           </div>
         )}
         <p className="uv-smallprint">

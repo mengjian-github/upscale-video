@@ -56,10 +56,11 @@ export default function PricingPage({ route, content, config }: Props) {
                 const { name, price } = splitPlan(item);
                 const free = item.body.match(/^(\$0)\. /);
                 return (
-                  <article key={item.title} className={i === 1 ? "plan-card plan-card-featured" : "plan-card"}>
+                  <article data-shipsite-paywall={price && !free ? "page" : undefined} key={item.title} className={i === 1 ? "plan-card plan-card-featured" : "plan-card"}>
                     {price || free ? (
                       <>
                         <h3>{name}</h3>
+                        {price && !free && <strong>Coming soon</strong>}
                         <p className="plan-price">{price ?? free?.[1]}</p>
                       </>
                     ) : (
@@ -71,6 +72,7 @@ export default function PricingPage({ route, content, config }: Props) {
               })}
             </div>
             </div>
+            <p>See the <a href="/refund-policy/">refund and cancellation policy</a> for eligibility and deadlines.</p>
           </Section>
         ) : null}
 

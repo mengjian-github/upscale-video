@@ -24,9 +24,9 @@ export function SiteHeader({ config, route, currentPath }: { config: SiteConfig;
     <header className="site-header">
       <div className="site-header-inner">
         <Link href="/" className="site-brand" aria-label={config.brandName}>
-          <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" className="site-brandmark">
+          {config.brandLogo ? <img className="brand-logo" src={config.brandLogo} alt="" width="26" height="26" /> : <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" className="site-brandmark">
             <path d="M4 15h4l2-6 2 9 2-6h6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
+          </svg>}
           <span>{brand}</span>
         </Link>
         <nav className="site-nav" aria-label="Main">
@@ -78,9 +78,9 @@ export function SiteFooter({ config, route }: { config: SiteConfig; route?: unkn
       <div className="site-footer-inner">
         <div className="site-footer-brand">
           <p className="site-brand site-brand-footer">
-            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" className="site-brandmark">
+            {config.brandLogo ? <img className="brand-logo" src={config.brandLogo} alt="" width="26" height="26" /> : <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" className="site-brandmark">
               <path d="M4 15h4l2-6 2 9 2-6h6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
+            </svg>}
             <span>{config.brandName}</span>
           </p>
           <p className="site-footernote">{config.footerNote ?? t.footerNote}</p>

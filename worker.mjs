@@ -426,19 +426,35 @@ async function googleCallback(request, env) {
   return new Response(null, { status: 302, headers });
 }
 
+// Short-lived abuse guard, never written to analytics.
+const eventRates = new Map();
+let eventMinute = 0;
 async function eventPost(request, env) {
+  const headers = request.headers;
+  if (headers.get("sec-gpc") === "1" || headers.get("dnt") === "1") return new Response(null, { status: 204 });
+  const minute = Math.floor(Date.now() / 60000);
+  if (minute !== eventMinute) { eventRates.clear(); eventMinute = minute; }
+  const visitor = headers.get("x-shipsite-qa-visit") || headers.get("cf-connecting-ip") || "local";
+  const count = eventRates.get(visitor) || 0;
+  if (count >= 120) return j(429, { error: "rate_limited" });
+  eventRates.set(visitor, count + 1);
   let body;
   try { body = await request.json(); } catch { return j(400, { error: "invalid_input" }); }
-  const name = typeof body?.name === "string" ? body.name.slice(0, 64) : "";
-  const path = typeof body?.path === "string" ? body.path.slice(0, 256) : "";
-  if (!name || !path) return j(400, { error: "invalid_input" });
-  try {
-    await env.DB.prepare(
-      "INSERT INTO shipsite_event_counts (name, path, n) VALUES (?, ?, 1) ON CONFLICT(name, path) DO UPDATE SET n = n + 1"
-    ).bind(name, path).run();
-  } catch (err) {
-    console.warn(`event-store-failed:${err?.message ?? err}`);
+  const name = body?.name;
+  const path = typeof body?.path === "string" ? body.path.split(/[?#]/)[0] : "";
+  if (typeof name !== "string" || !/^[a-z][a-z0-9_]{1,39}$/.test(name) || /purchase|payment|refund|paid|checkout/.test(name) || !/^\/[a-z0-9_/-]{0,128}$/.test(path)) return j(400, { error: "invalid_input" });
+  const source = body.props || {};
+  const props = {};
+  for (const key of ["entrance", "referrer", "utm_source", "utm_medium", "utm_campaign", "utm_content", "reason", "retry", "placement", "plan", "surface", "kind", "tool", "probe"]) {
+    const v = source[key];
+    if (typeof v === "boolean" || v === 1 || (typeof v === "string" && /^[a-zA-Z0-9._-]{1,80}$/.test(v))) props[key] = v;
   }
+  if (headers.get("x-shipsite-probe") === "1" || headers.has("x-shipsite-qa-visit") || props.probe) props.probe = 1;
+  const id = "evt_" + crypto.randomUUID().replaceAll("-", "").slice(-16);
+  try {
+    await env.DB.prepare("INSERT INTO shipsite_events (id,name,path,props,occurred_at,sid) VALUES (?,?,?,?,?,?)")
+      .bind(id, name, path, JSON.stringify(props), new Date().toISOString(), "").run();
+  } catch { return j(503, { error: "event_store_unavailable" }); }
   return new Response(null, { status: 204, headers: { "cache-control": "no-store" } });
 }
 
