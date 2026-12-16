@@ -1,0 +1,42 @@
+{
+  "title": "Request a Refund",
+  "description": "Ask Upscale Video for a refund in one message: what you bought, when, and why. Eligible requests are answered under the refund policy.",
+  "h1": "Request a refund",
+  "heroText": "To ask for a refund, send one message through the contact form with three things in it. The owner reads it, checks it against the refund policy, and replies.",
+  "ctas": [
+    {
+      "label": "Open the contact form",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-send",
+      "title": "What to send",
+      "body": "Write what you bought (AI Pro, AI Studio or a Starter Pack), the date of the charge, the email address you paid with, and one line on why. That is everything needed to find the purchase and decide it.",
+      "items": [
+        {
+          "title": "What happens next",
+          "body": "A reply usually goes out within a few days. Approved refunds go back through the payment provider to your original card; the timing of that return is the provider's, not ours."
+        }
+      ]
+    },
+    {
+      "id": "check-first",
+      "title": "Before you write",
+      "body": "Most refund questions are already answered on the refund policy page: cancelling stops the next charge, and a purchase whose credits are barely used is refundable within 14 days. Reading it first often saves a round trip.",
+      "items": [
+        {
+          "title": "Not about money",
+          "body": "If the problem is an export that failed, or a result without its audio track, that is a support question, not a refund; describe it in the same form and it goes to the same owner."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Request a refund"
+  }
+}

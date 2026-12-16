@@ -1,0 +1,41 @@
+{
+  "title": "About Upscale Video",
+  "description": "Upscale Video is an independent site run by its owner: a free browser video upscaler with no uploads, and an optional paid cloud AI plan.",
+  "h1": "About Upscale Video",
+  "heroText": "Upscale Video is an independent site run by its owner. It does one job: making soft, low-resolution video clips watchable on modern screens.",
+  "ctas": [
+    {
+      "label": "Try the free upscaler",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-is",
+      "title": "What this site does",
+      "body": "The free tool on the home page resamples a video to 720p or 1080p with adjustable sharpening, shows a before/after comparison and exports a playable file. All of that happens in your browser. The file is decoded, resized and written back on your own device; no video uploads happen in the free path."
+    },
+    {
+      "id": "how-it-works",
+      "title": "How the free tool works",
+      "body": "Your browser decodes the video, the tool resamples each frame to the size you chose and applies the sharpening you set, and the result is saved as an MP4 or WebM locally. Because it runs on your device, there is no queue, no account and no limit tied to a server. The trade-off is your hardware: very long files can meet your browser's memory limits, and codec support depends on the browser you use. The tool checks both before it starts rather than failing halfway."
+    },
+    {
+      "id": "what-it-does-not-do",
+      "title": "What it does not do",
+      "body": "The free tool does not use AI and does not recreate detail the original frames never contained. If a clip needs that kind of rebuild, the site sells a separate paid cloud plan that does it, and the pricing page states exactly what each plan includes. The site promises no guaranteed results: how much a clip improves depends on the source."
+    },
+    {
+      "id": "who-runs-it",
+      "title": "Who runs it",
+      "body": "An independent site run by its owner, with no company behind it and no affiliation with the tools it mentions — Topaz, Vmake and HitPaw VikPea are named only where their published pricing is cited for comparison. If a result looks wrong, a feature is missing or you have a billing question, the contact page's message form reaches the owner directly."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "About Upscale Video",
+    "description": "Independent site run by its owner: a free browser video upscaler with no uploads, and an optional paid cloud AI plan."
+  }
+}

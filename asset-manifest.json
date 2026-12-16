@@ -1,0 +1,17 @@
+{
+  "available": [
+    "/images/entities/free-resampling.svg",
+    "/images/entities/free-sharpening.svg",
+    "/images/entities/free-export.svg",
+    "/images/entities/free-no-upload.svg",
+    "/images/entities/cmp-price.svg",
+    "/images/entities/cmp-yearly.svg",
+    "/images/entities/cmp-credits.svg",
+    "/images/entities/cmp-resolution.svg",
+    "/images/entities/cmp-local.svg",
+    "/images/entities/cmp-batch.svg",
+    "/images/entities/cmp-queue.svg",
+    "/images/entities/cmp-expiry.svg"
+  ],
+  "missing": []
+}

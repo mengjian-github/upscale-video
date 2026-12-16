@@ -1,0 +1,16 @@
+{
+  "name": "Upscale Video",
+  "short_name": "Upscale Video",
+  "description": "Upscale video to 720p or 1080p right in your browser. No upload, no sign-up. Adjustable sharpening, before/after preview, audio kept.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#eff3ec",
+  "theme_color": "#eff3ec",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "title": "Upscale Video Privacy Policy",
+  "description": "How Upscale Video handles your data: local processing keeps your video on your device, cloud credits send input to our server, and deletion requests are honoured.",
+  "h1": "Privacy Policy",
+  "heroText": "This page says what Upscale Video stores, what it never uploads, and how to have a record deleted. It covers both the free tool and the paid cloud plans.",
+  "ctas": [
+    {
+      "label": "Ask a privacy question",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "local-processing",
+      "title": "Your video stays on your device",
+      "body": "The free upscaler is local processing: your video is decoded, resized and exported inside your own browser, and the file is never uploaded to us. Closing the tab discards the work. No account is needed and no record of your file is kept.",
+      "items": [
+        {
+          "title": "What that means in practice",
+          "body": "No video uploads, no server copy, no processing history tied to you. If you lose the exported file, we cannot recover it, because it never left your device."
+        }
+      ]
+    },
+    {
+      "id": "cloud-plans",
+      "title": "Paid cloud plans",
+      "body": "When you spend a credit on a paid cloud job, that job's input has to reach our server to be processed, and the result comes back to you. We keep the minimum needed to run the job and to fix billing disputes, and we do not use your video to train anything.",
+      "items": [
+        {
+          "title": "Sign-in and purchase records",
+          "body": "Buying a plan creates an account identified by your email address, plus a purchase record kept by our payment provider. We see your email, your plan and your credit balance, nothing more about you."
+        }
+      ]
+    },
+    {
+      "id": "messages-and-cookies",
+      "title": "Messages and cookies",
+      "body": "Messages sent through the contact form are kept so the owner can read and answer them; ask for one to be deleted and it is deleted. The site's cookie use is limited to what sign-in and checkout need, and the cookie policy page lists it.",
+      "items": [
+        {
+          "title": "Contact",
+          "body": "Privacy questions and deletion requests go through the contact form. Name the email address the record is tied to, so the right records are found."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Upscale Video Privacy Policy"
+  }
+}

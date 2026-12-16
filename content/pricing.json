@@ -1,0 +1,214 @@
+{
+  "title": "Upscale Video Pricing – Free Local Upscaling, Paid AI",
+  "description": "The local upscaler is free with no sign-up. Paid plans add cloud AI detail enhancement from $12 a month, a $12 one-time credit pack, yearly options — cancel anytime.",
+  "h1": "Upscale Video pricing",
+  "heroText": "Upscaling a video locally is free on this site, always, with no account. The plans below sell one extra thing: cloud AI detail enhancement that rebuilds sharpness local resizing cannot. Pick the plan that matches how many clips you have.",
+  "ctas": [
+    {
+      "label": "Start free",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "What the money buys",
+      "body": "The free tier is the full local tool: 720p or 1080p output, adjustable sharpening, before/after preview and local export, unmetered and without sign-up. Every paid option below adds cloud AI enhancement measured in credits — one credit is one minute of AI-enhanced video."
+    },
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Monthly billing opens by default; yearly prices are shown as their monthly equivalent.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. The complete local upscaler in your browser: 1080p output, adjustable sharpening, before/after preview, local MP4/WebM export. No upload, no sign-up, no count against you. For anyone who occasionally needs a clip made presentable and wants it to stay on their device."
+        },
+        {
+          "title": "AI Pro — $5 for your first month, then $12/mo",
+          "body": "For creators who process a few clips every week and want visibly cleaner results before publishing. 30 AI credits a month (1 credit = 1 minute of AI-enhanced video), 1080p AI output with audio kept, batch of up to 3 clips, standard queue. Runs on our cloud, so no GPU is needed on your machine. New customers pay $5 for the first month."
+        },
+        {
+          "title": "AI Pro yearly — $8.25/mo, billed $99 yearly",
+          "body": "Same plan, same 30 credits a month, about two months free against paying monthly. Suited to anyone who knows they will keep sending clips to the cloud past a couple of months."
+        },
+        {
+          "title": "AI Studio — $29/mo",
+          "body": "For small businesses and channel owners processing daily or in batches. 100 AI credits a month, 4K AI output, priority queue, batch of up to 10 clips. Everything in AI Pro, at scale."
+        },
+        {
+          "title": "AI Studio yearly — $24.17/mo, billed $290 yearly",
+          "body": "The same 100 credits a month and 4K output at roughly a sixth less than paying monthly, for teams settled into a weekly rhythm."
+        },
+        {
+          "title": "Starter Pack — $12 once",
+          "body": "20 AI credits in one purchase that never expire, 1080p AI output. For the box of old clips you want to rescue once, without a subscription. Works alongside any plan or none."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "Compare the plans",
+      "body": "Each row is a feature or limit that differs between the tiers.",
+      "table": {
+        "caption": "Plan comparison",
+        "columns": [
+          "Free",
+          "AI Pro",
+          "AI Studio",
+          "Starter Pack"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Price",
+              "$0",
+              "$12/mo (first month $5)",
+              "$29/mo"
+            ],
+            "status": "working",
+            "recordKey": "cmp-price"
+          },
+          {
+            "cells": [
+              "Yearly option",
+              "—",
+              "$99/yr ($8.25/mo)",
+              "$290/yr ($24.17/mo)"
+            ],
+            "status": "working",
+            "recordKey": "cmp-yearly"
+          },
+          {
+            "cells": [
+              "AI credits",
+              "0",
+              "30 per month",
+              "100 per month"
+            ],
+            "status": "working",
+            "recordKey": "cmp-credits"
+          },
+          {
+            "cells": [
+              "Max AI output",
+              "—",
+              "1080p",
+              "4K"
+            ],
+            "status": "working",
+            "recordKey": "cmp-resolution"
+          },
+          {
+            "cells": [
+              "Local upscaling",
+              "Full tool, unmetered",
+              "Included",
+              "Included"
+            ],
+            "status": "working",
+            "recordKey": "cmp-local"
+          },
+          {
+            "cells": [
+              "Batch clips",
+              "1",
+              "—",
+              "3"
+            ],
+            "status": "working",
+            "recordKey": "cmp-batch"
+          },
+          {
+            "cells": [
+              "Queue",
+              "—",
+              "Standard",
+              "—"
+            ],
+            "status": "working",
+            "recordKey": "cmp-queue"
+          },
+          {
+            "cells": [
+              "Credits expiry",
+              "—",
+              "Reset monthly",
+              "Reset monthly"
+            ],
+            "status": "working",
+            "recordKey": "cmp-expiry"
+          }
+        ],
+        "lastCheckedAt": "2026-12-18"
+      }
+    },
+    {
+      "id": "checkout",
+      "title": "Secure checkout, cancel anytime",
+      "body": "Payments run through Stripe with card, Apple Pay, Google Pay and Link. Cancel a subscription whenever you like; the refund terms are in the FAQ and the refund policy."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do credits work?",
+      "answer": "One credit buys one minute of cloud AI-enhanced video. Subscription credits (30 on AI Pro, 100 on AI Studio) reset at the start of each billing cycle. Starter Pack credits are bought once and never expire. Unused subscription credits do not roll over."
+    },
+    {
+      "question": "Can I cancel my subscription?",
+      "answer": "Yes, anytime, from your account after sign-in. Cancelling stops the next charge and keeps your plan active, with its credits, until the end of the period you have already paid for."
+    },
+    {
+      "question": "Can I get a refund?",
+      "answer": "The Starter Pack and first subscription charges are refundable within 14 days if you have used fewer than 5 credits; the full terms are on the refund policy page. Contact us through the form on the contact page and include the email you paid with."
+    },
+    {
+      "question": "What happens when I run out of credits?",
+      "answer": "The tool tells you plainly instead of failing. You can move to AI Studio for more monthly credits, buy a Starter Pack to top up, or keep using the free local tool, which never runs out."
+    },
+    {
+      "question": "Do I need an account for the free tool?",
+      "answer": "No. The local upscaler runs in your browser with no sign-in and no limit on how often you use it. An account only comes with a purchase, for checkout and receipts."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Upscale Video pricing",
+        "description": "Free local upscaling, paid cloud AI plans from $12 a month and a $12 one-time credit pack."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do credits work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "One credit buys one minute of cloud AI-enhanced video. Subscription credits reset each cycle; Starter Pack credits never expire."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I cancel my subscription?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, anytime. Cancelling stops the next charge and keeps the plan active until the end of the paid period."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I get a refund?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Refundable within 14 days if fewer than 5 credits were used; see the refund policy page."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

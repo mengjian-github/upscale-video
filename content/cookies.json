@@ -1,0 +1,42 @@
+{
+  "title": "Cookie Policy",
+  "description": "Upscale Video uses only the cookies sign-in and checkout need. The free browser tool sets none, and there are no advertising cookies.",
+  "h1": "Cookie Policy",
+  "heroText": "Short and plain: the free tool sets no cookies at all. Cookies appear only when you sign in or buy a plan, and only for those two jobs.",
+  "ctas": [
+    {
+      "label": "Ask about your data",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "essential-cookies",
+      "title": "The cookies we set",
+      "body": "A session cookie keeps you signed in to a paid plan until you sign out, and the payment provider sets its own cookies during checkout, under its own policy. No analytics cookies, no advertising cookies, no tracking pixels.",
+      "items": [
+        {
+          "title": "Controlling them",
+          "body": "Your browser can block or delete cookies at any time; the free tool keeps working with all cookies blocked, because local processing needs none of them."
+        }
+      ]
+    },
+    {
+      "id": "third-parties",
+      "title": "Third parties",
+      "body": "Two services touch your data on this site: the payment provider, when you buy a plan or pack, and the mail handling behind the contact form. Neither is given your video, because free jobs never upload one, and neither may use what it receives for advertising.",
+      "items": [
+        {
+          "title": "Reading more",
+          "body": "What each service receives, and what we keep, is set out in the privacy policy; questions go through the contact form."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Upscale Video Cookie Policy"
+  }
+}
