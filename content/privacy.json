@@ -31,7 +31,19 @@
           "title": "Sign-in and purchase records",
           "body": "Free upscaling needs no account. When optional Google sign-in is available, Upscale Video signs you in directly with Google using its own Google client, and your account and session are kept by Upscale Video itself. Google shares your unique account ID, verified email and basic profile (name and picture). We use the ID and email to recognize your account and manage your session, plan and credits. We do not store your name or picture from Google. Our payment provider keeps purchase records. Signing out ends this browser session. To revoke access, open Connections in your Google Account, select the app and remove access. This does not delete saved records; contact us to request deletion."
         }
-      ]
+      ],
+      "table": {
+        "caption": "What is kept, where it lives, and what it is for",
+        "columns": ["Record", "Where it is kept", "What it is for"],
+        "rows": [
+          { "cells": ["Your video (free upscaler)", "Your device only — never uploaded", "Decoded, resized and exported in your browser; closing the tab discards the work"] },
+          { "cells": ["Google account ID and verified email (when optional sign-in is available)", "Upscale Video", "Recognize your account; manage your session, plan and credits"] },
+          { "cells": ["Name and picture from Google", "Not stored", "—"] },
+          { "cells": ["Purchase records", "Our payment provider", "Purchase history; fixing billing disputes"] },
+          { "cells": ["Contact-form messages", "Upscale Video, until you ask for deletion", "So the owner can read and answer them"] },
+          { "cells": ["Anonymous job summary (length, format, success)", "Upscale Video — never a file's content or name", "An anonymous record of each job"] }
+        ]
+      }
     },
     {
       "id": "messages-and-cookies",
