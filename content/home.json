@@ -64,6 +64,56 @@
       }
     },
     {
+      "id": "connection-test",
+      "title": "Can I check whether processing needs a connection?",
+      "body": "Yes. This local video upscaling methodology can be checked with a clip already on your device. Load the homepage online so the browser has the page and tool code, then disconnect without refreshing. The initial load and the later video processing are separate events.",
+      "steps": [
+        {
+          "title": "Load, then disconnect",
+          "body": "Open this page while connected and wait for the tool to appear. Turn off Wi-Fi or enable your browser's offline mode. Do not refresh or reopen the page: this test uses the page and code already loaded in this tab."
+        },
+        {
+          "title": "Choose a local clip",
+          "body": "Select Choose a video, or drop a file onto the upload area, and pick a short MP4, WebM or MOV from your device. Wait for its preview and file details. Do not use Try a sample for this test, because that action fetches the site's sample file."
+        },
+        {
+          "title": "Set 720p and sharpening",
+          "body": "In Output size, choose 720p (1280 × 720). Adjust the Sharpening slider to the strength you want; the percentage beside it shows the current setting."
+        },
+        {
+          "title": "Check the preview",
+          "body": "Select Play preview to start the comparison and Pause preview to stop it. Drag Before/after split to inspect the original and processed frames. Use the split's reset button if you want to return to the middle."
+        },
+        {
+          "title": "Export, reopen and verify",
+          "body": "Select Upscale & export and watch the stage and progress bar until processing finishes. Use the Download button to save the WebM file locally, then reopen that saved file in a video player. Verify that it plays with sound where the source has audio and that its dimensions are 1280 × 720."
+        }
+      ]
+    },
+    {
+      "id": "offline-test-limits",
+      "title": "What the offline test can and can’t show",
+      "body": "The result is evidence about one already-loaded browser session, not a complete network audit.",
+      "items": [
+        {
+          "title": "What a successful run shows",
+          "body": "If selection, preview, export and local playback all complete while disconnected, this session performed those steps without a working connection. That supports the conclusion that the loaded tool can process that clip locally."
+        },
+        {
+          "title": "What success does not prove",
+          "body": "It does not show which requests were made during the initial online load, and it does not prove there is no network activity when you are online. Inspect browser developer tools or a network monitor separately to assess online activity."
+        },
+        {
+          "title": "How to read a failure",
+          "body": "A failure while offline does not by itself imply that your clip was uploaded. An unloaded resource, an unsupported codec, a browser export limitation, memory pressure or a revoked local file URL can also cause one. Check the error and network log before drawing a conclusion."
+        },
+        {
+          "title": "Scope of the result",
+          "body": "The result applies only to the browser, clip and loaded session you tested. A refresh or a new visit is another initial load and needs its own test."
+        }
+      ]
+    },
+    {
       "id": "how-it-works",
       "title": "How it works",
       "body": "Four steps, all of them on your machine.",
@@ -213,7 +263,7 @@
     },
     {
       "question": "Does upscaling really improve the quality?",
-      "answer": "It makes a low-resolution clip fit a modern screen cleanly: 480p or 720p source material is resampled to 1080p with adjustable sharpening, so it reads sharper full-screen. See \u201cHonest limits\u201d above for what it will not do."
+      "answer": "It makes a low-resolution clip fit a modern screen cleanly: 480p or 720p source material is resampled to 1080p with adjustable sharpening, so it reads sharper full-screen. See “Honest limits” above for what it will not do."
     },
     {
       "question": "Is the free tool actually free?",

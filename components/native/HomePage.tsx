@@ -9,6 +9,8 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
   const t = uiStringsFor(config.language || "en");
   const c = content;
   const tool = c.sections.find((s) => s.id === "tool");
+  const connectionTest = c.sections.find((s) => s.id === "connection-test");
+  const offlineTestLimits = c.sections.find((s) => s.id === "offline-test-limits");
   const how = c.sections.find((s) => s.id === "how-it-works");
   const examples = c.sections.find((s) => s.id === "examples");
   const limits = c.sections.find((s) => s.id === "limits");
@@ -25,6 +27,39 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
             <VideoUpscaler strings={t} />
           </div>
         </div>
+
+        {connectionTest && (
+          <section className="uv-section uv-content" id={connectionTest.id} aria-labelledby="h-connection-test">
+            <h2 id="h-connection-test">{inline(connectionTest.title)}</h2>
+            <p className="uv-sectionlede">{inline(connectionTest.body)}</p>
+            <ol className="uv-steps">
+              {(connectionTest.steps ?? []).map((step, index) => (
+                <li key={step.title}>
+                  <span className="uv-stepnum" aria-hidden="true">{index + 1}</span>
+                  <div>
+                    <h3>{inline(step.title)}</h3>
+                    <p>{inline(step.body)}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
+
+        {offlineTestLimits && (
+          <section className="uv-section uv-content" id={offlineTestLimits.id} aria-labelledby="h-offline-test-limits">
+            <h2 id="h-offline-test-limits">{inline(offlineTestLimits.title)}</h2>
+            <p className="uv-sectionlede">{inline(offlineTestLimits.body)}</p>
+            <ul className="uv-points">
+              {(offlineTestLimits.items ?? []).map((item) => (
+                <li key={item.title}>
+                  <strong>{inline(item.title)}</strong>
+                  <span>{inline(item.body)}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         {tool && (
           <section className="uv-section uv-content" id="local-tool" aria-labelledby="h-tool">
