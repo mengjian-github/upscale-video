@@ -32,7 +32,7 @@ export default function ContactPage({ route, content, config }: Props) {
           <div className="contact-grid">
             <ContactForm />
             {first ? (
-              <aside className="contact-aside">
+              <aside id={first.id} className="contact-aside">
                 <h3>{first.title}</h3>
                 <p>{inline(first.body)}</p>
                 {first.items?.map((item) => (

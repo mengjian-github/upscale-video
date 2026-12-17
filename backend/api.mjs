@@ -180,6 +180,10 @@ async function eventPost(request, env) {
     await env.DB.prepare(
       "INSERT INTO shipsite_event_counts (name, path, n) VALUES (?, ?, 1) ON CONFLICT(name, path) DO UPDATE SET n = n + 1"
     ).bind(name, path).run();
+    // The event record QA reads: one row per reported event, id "evt_" + 16 hex.
+    await env.DB.prepare(
+      "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES ('evt_' || lower(hex(randomblob(8))), ?, ?, ?, ?, ?)"
+    ).bind(name, path, JSON.stringify(body.props ?? {}), new Date().toISOString(), typeof body.sid === "string" ? body.sid.slice(0, 64) : "").run();
     if (name === 'page_view' && body.props?.entrance === true && !body.props.probe) {
       await env.DB.prepare("INSERT INTO shipsite_event_counts (name,path,n) VALUES ('visit',?,1) ON CONFLICT(name,path) DO UPDATE SET n=n+1").bind(path).run();
     }

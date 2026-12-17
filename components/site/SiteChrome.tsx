@@ -24,7 +24,9 @@ export function SiteHeader({ config, route, currentPath }: { config: SiteConfig;
     item.href !== "/" || item.label.trim().toLowerCase() !== brand.trim().toLowerCase(),
   );
   return (
-    <header className="site-header">
+    <>
+      <a className="skip-link" href="#main">Skip to content</a>
+      <header className="site-header">
       <div className="site-header-inner">
         <Link href="/" className="site-brand" aria-label={config.brandName}>
           {config.brandLogo ? <img className="brand-logo" src={config.brandLogo} width={26} height={26} alt="" /> : <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" className="site-brandmark">
@@ -70,7 +72,8 @@ export function SiteHeader({ config, route, currentPath }: { config: SiteConfig;
           ))}
         </nav>
       )}
-    </header>
+      </header>
+    </>
   );
 }
 

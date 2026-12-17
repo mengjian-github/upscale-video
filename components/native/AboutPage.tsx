@@ -54,6 +54,7 @@ export default function AboutPage({ route, content, config }: Props) {
 
         {last ? (
           <Closing
+            id={last.id}
             title={last.title}
             line={inline(last.body)}
             action={<a href="/">Open the upscaler</a>}

@@ -545,3 +545,28 @@ main .uv-tool[data-state="success"] .uv-start:hover { background:#eef3ff; }
   .site-footergroup a { padding-block:8px; }
   .uv-table :is(th,td) { padding:10px; font-size:14px; overflow-wrap:anywhere; }
 }
+
+/* Skip link: the first focusable element on every page (SiteHeader),
+   hidden until keyboard focus brings it into view. */
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 200;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  padding: 10px 16px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  border-radius: var(--radius-control);
+}
+.skip-link:focus {
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip-path: none;
+}

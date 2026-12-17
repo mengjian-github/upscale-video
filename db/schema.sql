@@ -48,3 +48,9 @@ CREATE TABLE IF NOT EXISTS shipsite_event_counts (
   n INTEGER NOT NULL DEFAULT 1,
   PRIMARY KEY (name, path)
 );
+-- Per-event record (migration 0004_events_log): one row per reported event.
+CREATE TABLE IF NOT EXISTS shipsite_events (
+ id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT NOT NULL,
+ props TEXT NOT NULL, occurred_at TEXT NOT NULL, sid TEXT NOT NULL DEFAULT ''
+);
+CREATE INDEX IF NOT EXISTS idx_shipsite_events_occurred ON shipsite_events(occurred_at);
