@@ -103,17 +103,26 @@ async function googleStart(request, env) {
     code_challenge:b64(await crypto.subtle.digest('SHA-256',utf.encode(verifier)))});
   return new Response(null,{status:302,headers:{Location:auth.href,'Cache-Control':'no-store','Set-Cookie':flowCookie([state,nonce,verifier,Date.now(),target].join('.'))}});
 }
+// workerd supports only the 'follow' and 'manual' redirect modes: 'error'
+// throws at Request construction, before the request is sent. Fetch with
+// 'manual' and refuse any 3xx ourselves, before reading a byte of the
+// response, so no Google endpoint can bounce this Worker to another host.
+async function fetchNoRedirect(url, init) {
+  const response = await fetch(url, { ...init, redirect: 'manual' });
+  if (response.status >= 300 && response.status < 400) throw Error('Redirect refused');
+  return response;
+}
 async function verifiedClaims(token, client, nonce) {
   const parts = token.split('.');
   const decode = v => JSON.parse(new TextDecoder().decode(unpack(v)));
   const header = decode(parts[0]);
   if (parts.length !== 3 || header.alg !== 'RS256' || !header.kid) throw Error('header');
-  const discovery = await fetch('https://accounts.google.com/.well-known/openid-configuration',{redirect:'error'});
+  const discovery = await fetchNoRedirect('https://accounts.google.com/.well-known/openid-configuration');
   if (!discovery.ok) throw Error('Discovery failed');
   const metadata = await discovery.json();
   const keysUrl = new URL(metadata.jwks_uri);
   if (metadata.issuer !== 'https://accounts.google.com' || keysUrl.protocol !== 'https:' || keysUrl.host !== 'www.googleapis.com' || keysUrl.pathname !== '/oauth2/v3/certs') throw Error('Unexpected key source');
-  const response = await fetch(keysUrl.href,{redirect:'error'});
+  const response = await fetchNoRedirect(keysUrl.href);
   if (!response.ok) throw Error('keys');
   const jwk = (await response.json()).keys.find(k=>k.kid === header.kid && k.kty === 'RSA' && k.use === 'sig' && k.alg === 'RS256');
   const key = await crypto.subtle.importKey('jwk',jwk,{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['verify']);
@@ -135,7 +144,7 @@ async function googleCallback(request, env) {
     if (url.pathname !== callbackPath || !state || !nonce || !verifier || q.has('error') ||
         q.getAll('state').length !== 1 || state !== q.get('state') || !q.get('code') || q.getAll('code').length !== 1 ||
         !(Number(time) <= Date.now() && Date.now()-Number(time)<600000)) throw Error('flow');
-    const token = await fetch('https://oauth2.googleapis.com/token',{method:'POST',redirect:'error',
+    const token = await fetchNoRedirect('https://oauth2.googleapis.com/token',{method:'POST',
       body:new URLSearchParams({code:q.get('code'),client_id:env.GOOGLE_CLIENT_ID,client_secret:env.GOOGLE_CLIENT_SECRET,
         redirect_uri:env.NEXT_PUBLIC_SITE_URL + callbackPath,grant_type:'authorization_code',code_verifier:verifier})});
     if (!token.ok) throw Error('exchange');
