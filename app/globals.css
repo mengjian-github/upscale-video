@@ -546,17 +546,17 @@ main .uv-tool[data-state="success"] .uv-start:hover { background:#eef3ff; }
   .uv-table :is(th,td) { padding:10px; font-size:14px; overflow-wrap:anywhere; }
 }
 
-/* Skip link: the first focusable element on every page (SiteHeader),
-   hidden until keyboard focus brings it into view. */
+/* Skip link: the first focusable element on every page (SiteChrome).
+   It always keeps its natural size (words + padding) and waits off-screen
+   above the page until keyboard focus slides it in. No 1px box or clip:
+   a width/height smaller than the label cut the words off (32x20 box,
+   ~100px of text clipped). */
 .skip-link {
   position: absolute;
   top: 8px;
   left: 8px;
   z-index: 200;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
+  transform: translateY(calc(-100% - 16px));
   white-space: nowrap;
   padding: 10px 16px;
   background: var(--accent);
@@ -565,8 +565,5 @@ main .uv-tool[data-state="success"] .uv-start:hover { background:#eef3ff; }
   border-radius: var(--radius-control);
 }
 .skip-link:focus {
-  width: auto;
-  height: auto;
-  overflow: visible;
-  clip-path: none;
+  transform: none;
 }
