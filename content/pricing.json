@@ -2,7 +2,7 @@
   "title": "AI video upscaler pricing – Upscale Video: free local upscaling, paid AI",
   "description": "The local upscaler is free with no sign-up. Paid plans add cloud AI detail enhancement from $12 a month, a $12 one-time credit pack, yearly options — cancel anytime.",
   "h1": "Upscale Video pricing",
-  "heroText": "Upscaling a video locally is free on this site, always, with no account. The plans below sell one extra thing: cloud AI detail enhancement that rebuilds sharpness local resizing cannot. Pick the plan that matches how many clips you have.",
+  "heroText": "Upscaling a video locally is free on this site, always, with no account. The plans below sell one extra thing: cloud AI detail enhancement that rebuilds sharpness local resizing cannot. Paid plans are coming soon — purchases are not open yet; the free local tool is live now. When they launch, pick the plan that matches how many clips you have.",
   "ctas": [
     {
       "label": "Start free",
@@ -19,7 +19,7 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Monthly billing opens by default; yearly prices are shown as their monthly equivalent.",
+      "body": "Paid plans are coming soon: checkout is not open yet, and the prices below are the planned launch prices. Yearly prices are shown as their monthly equivalent.",
       "items": [
         {
           "title": "Free",
@@ -53,6 +53,7 @@
       "body": "Each row is a feature or limit that differs between the tiers.",
       "table": {
         "caption": "Plan comparison",
+        "lastCheckedAt": "2026-12-18",
         "columns": [
           "Free",
           "AI Pro",
@@ -145,8 +146,8 @@
     },
     {
       "id": "checkout",
-      "title": "Secure checkout, cancel anytime",
-      "body": "Payments run through Stripe with card, Apple Pay, Google Pay and Link. Cancel a subscription whenever you like; the refund terms are in the FAQ and the refund policy."
+      "title": "Checkout and cancellation",
+      "body": "Purchases are not open yet. When paid plans launch, payments will run through Stripe with card, Apple Pay, Google Pay and Link, and you will be able to cancel a subscription whenever you like. The refund terms are in the FAQ and the refund policy."
     }
   ],
   "faq": [
@@ -156,7 +157,7 @@
     },
     {
       "question": "Can I cancel my subscription?",
-      "answer": "Yes, anytime, from your account after sign-in. Cancelling stops the next charge and keeps your plan active, with its credits, until the end of the period you have already paid for."
+      "answer": "Yes, anytime. Paid plans are not on sale yet, so there is nothing to cancel today. When they launch, cancelling stops the next charge and keeps your plan active, with its credits, until the end of the period you have already paid for; you can also reach us through the form on the contact page."
     },
     {
       "question": "Can I get a refund?",
@@ -168,7 +169,7 @@
     },
     {
       "question": "Do I need an account for the free tool?",
-      "answer": "No. The local upscaler runs in your browser with no sign-in and no limit on how often you use it. An account only comes with a purchase, for checkout and receipts."
+      "answer": "No. The local upscaler runs in your browser with no sign-in and no limit on how often you use it. An account will only come with a purchase, for checkout and receipts, once paid plans launch."
     }
   ],
   "schema": {
@@ -195,7 +196,7 @@
             "name": "Can I cancel my subscription?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, anytime. Cancelling stops the next charge and keeps the plan active until the end of the paid period."
+              "text": "Yes, anytime. Paid plans are not on sale yet, so there is nothing to cancel today. When they launch, cancelling stops the next charge and keeps the plan active until the end of the paid period."
             }
           },
           {

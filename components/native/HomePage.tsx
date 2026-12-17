@@ -1,5 +1,6 @@
 import VideoUpscaler from "./VideoUpscaler";
 import { inline } from "@/components/Layout";
+import { formatCheckedDate } from "@/lib/content";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
@@ -60,6 +61,11 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
                   </tbody>
                 </table>
               </figure>
+            )}
+            {tool.table?.lastCheckedAt && (
+              <p className="uv-tabledate">
+                Last updated: <time dateTime={tool.table.lastCheckedAt}>{formatCheckedDate(tool.table.lastCheckedAt)}</time>
+              </p>
             )}
           </section>
         )}
@@ -148,7 +154,7 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
             {(c.faq ?? []).map((q) => (
               <details key={q.question}>
                 <summary>{q.question}</summary>
-                {inline(q.answer)}
+                <p>{inline(q.answer)}</p>
               </details>
             ))}
           </div>

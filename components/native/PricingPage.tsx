@@ -1,4 +1,5 @@
 import type { Route, SiteConfig } from "@/lib/content";
+import { formatCheckedDate } from "@/lib/content";
 import type { PageContent } from "@/lib/content";
 import { Section, inline } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
@@ -25,6 +26,9 @@ export default function PricingPage({ route, content, config }: Props) {
   const comparison = byId.get("comparison");
   const checkout = byId.get("checkout");
   const planItems = (plans?.items ?? []) as PlanItem[];
+  // Free-first launch: paid tiers are announced, not sold. The badge clears
+  // itself when the platform removes freeFirstLaunch from the site config.
+  const paidComingSoon = "freeFirstLaunch" in config;
   // The source also lists a one-time pack without any comparison cells.
   // Include only populated columns and prefer explicit current plan limits
   // where a stale comparison conflicts with the listed plan.
@@ -65,6 +69,9 @@ export default function PricingPage({ route, content, config }: Props) {
                     ) : (
                       <h3>{name}</h3>
                     )}
+                    {paidComingSoon ? (
+                      <p className="plan-status">{free ? "Available now" : "Coming soon — not on sale yet"}</p>
+                    ) : null}
                     <p className="plan-body">{inline(free ? item.body.slice(free[0].length) : item.body)}</p>
                   </article>
                 );
@@ -102,6 +109,9 @@ export default function PricingPage({ route, content, config }: Props) {
                 </tbody>
               </table>
             </div>
+            {comparison.table.lastCheckedAt ? (
+              <p className="uv-tabledate">Last updated: <time dateTime={comparison.table.lastCheckedAt}>{formatCheckedDate(comparison.table.lastCheckedAt)}</time></p>
+            ) : null}
           </Section>
         ) : null}
 

@@ -208,6 +208,14 @@ export function contentFromRoute(route?: Route): PageContent {
   };
 }
 
+/** "2026-12-18" → "18 Dec 2026", the date style the site's copy already uses.
+ *  Pure and client-safe; an unparseable value renders as given, never "Invalid Date". */
+export function formatCheckedDate(iso: string): string {
+  const parsed = new Date(`${iso}T00:00:00Z`);
+  if (Number.isNaN(parsed.getTime())) return iso;
+  return parsed.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+}
+
 export function resolveHref(href: string, routes: Route[]): string {
   if (href.startsWith("/")) return href;
   const route = routes.find((r) => r.contentKey === href || r.path === href);

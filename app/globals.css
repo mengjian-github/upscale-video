@@ -482,7 +482,9 @@ main > .uv-section.uv-content { width:min(980px,100%); min-width:0; max-width:10
 /* Home FAQ: space between questions, no divider lines (lines stay on tables and form fields). */
 .uv-faq { display:grid; gap:var(--space-s); }
 .uv-section .uv-tablewrap { max-width:100%; margin:18px auto 0; }
-.uv-table :is(th,td):first-child { white-space:normal; }
+/* min-width keeps the label column wide enough for its longest term
+   ("Adjustable sharpening") on one line at 390px instead of a 104px sliver. */
+.uv-table :is(th,td):first-child { white-space:normal; min-width:13em; }
 .uv-table :is(th,td) { padding:12px 16px; font-size:15px; line-height:1.5; }
 .uv-section :is(.uv-steps,.uv-points,.uv-registrations) strong { display:block; margin-bottom:5px; }
 .uv-section :is(.uv-steps,.uv-registrations) li p { margin:0; }
@@ -514,6 +516,10 @@ main .uv-tool[data-state="success"] .uv-start:hover { background:#eef3ff; }
 .pricing-page .plan-body { font-size:16px; }
 .pricing-page .cmp-table { width:100%; text-align:left; border-collapse:collapse; }
 .pricing-page .cmp-table :is(th,td) { padding:12px; border-bottom:1px solid #c7d2e1; }
+/* Row/column labels keep their words on one line; the .ss-scroll wrapper
+   carries the overflow on narrow screens instead of squeezing the labels. */
+.pricing-page .cmp-table th { min-width:9em; }
+.pricing-page .plan-status { margin:8px 0 0; font-size:13px; font-weight:600; letter-spacing:.02em; text-transform:uppercase; color:#4a6590; }
 /* width, not max-width alone: auto inline margins on a grid item shrink it to
    fit-content (the closed summaries' ~389px), so the answers read ~41 chars a
    line when opened. Same idiom as .page-head above. */
