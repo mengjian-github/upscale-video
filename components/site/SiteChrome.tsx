@@ -20,6 +20,9 @@ export function SiteHeader({ config, route, currentPath }: { config: SiteConfig;
   const [open, setOpen] = useState(false);
   const nav = config.nav ?? [];
   const brand = config.brandName;
+  const desktopNav = nav.filter((item) =>
+    item.href !== "/" || item.label.trim().toLowerCase() !== brand.trim().toLowerCase(),
+  );
   return (
     <header className="site-header">
       <div className="site-header-inner">
@@ -30,7 +33,7 @@ export function SiteHeader({ config, route, currentPath }: { config: SiteConfig;
           <span>{brand}</span>
         </Link>
         <nav className="site-nav" aria-label="Main">
-          {nav.map((item) => (
+          {desktopNav.map((item) => (
             <Link
               key={item.href}
               href={item.href}
