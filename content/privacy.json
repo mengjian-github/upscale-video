@@ -29,7 +29,7 @@
       "items": [
         {
           "title": "Sign-in and purchase records",
-          "body": "Free upscaling needs no account. When optional Google sign-in is available, ShipSite provides accounts for Upscale Video. Google shares your unique account ID, verified email and basic profile (name and picture). We use the ID and email to recognize your account and manage your session, plan and credits. We do not store your name or picture from Google. Our payment provider keeps purchase records. Signing out ends this browser session. To revoke access, open Connections in your Google Account, select the app and remove access. This does not delete saved records; contact us to request deletion."
+          "body": "Free upscaling needs no account. When optional Google sign-in is available, Upscale Video signs you in directly with Google using its own Google client, and your account and session are kept by Upscale Video itself. Google shares your unique account ID, verified email and basic profile (name and picture). We use the ID and email to recognize your account and manage your session, plan and credits. We do not store your name or picture from Google. Our payment provider keeps purchase records. Signing out ends this browser session. To revoke access, open Connections in your Google Account, select the app and remove access. This does not delete saved records; contact us to request deletion."
         }
       ]
     },

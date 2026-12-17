@@ -54,7 +54,7 @@ function VisitorAccount() {
     {error && <p role="alert">Could not sign out. Please try again.</p>}
   </div> : <details>
     <summary>Sign in to Upscale Video</summary>
-    <p>ShipSite provides your account. We use your Google ID and verified email to recognize you and manage your session. Google also shares your name and picture, which we don’t save. You can remove access under Connections in your Google Account.</p>
+    <p>Upscale Video signs you in directly with Google and keeps your account and session itself. We use your Google ID and verified email to recognize you and manage your session. Google also shares your name and picture, which we don’t save. You can remove access under Connections in your Google Account.</p>
     <a href="/privacy/">Privacy policy</a>{" · "}
     <button type="button" onClick={() => location.assign("/api/auth/google/start?returnTo=" + encodeURIComponent(location.pathname))}>Continue with Google</button>
   </details>;

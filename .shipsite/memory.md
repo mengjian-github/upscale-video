@@ -14,7 +14,7 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
-_(none yet)_
+- 2026-12-17 · Google sign-in is production-only by design: GOOGLE_CLIENT_ID/SECRET live only on the production Worker (upscale-video); the preview Worker must stay without Google secrets (loginReady gate keeps sign_in_ready:false ther — why: Owner task 2026-12-17: applied both secrets via wrangler secret bulk stdin to production only; verified production start redirects to accounts.google.com with the site's own client and https://upscalevideo.org/api/auth/google/callback while preview answers 409 (from run_03ca1325-180)
 
 ## Open issues
 - 2026-12-16 · QA keeps finding: real-use-run:local-upscaler: the tool showed its error state 0.2 s after the start with sintel-trailer-1080p.mp4 (14.6 MB, 52.2 s) ("That file is not a video file this browser can decode. Pick an MP4 or — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_7720c606-03c-infra-qa)
