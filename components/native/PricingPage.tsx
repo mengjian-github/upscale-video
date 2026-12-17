@@ -26,8 +26,11 @@ export default function PricingPage({ route, content, config }: Props) {
   const comparison = byId.get("comparison");
   const checkout = byId.get("checkout");
   const planItems = (plans?.items ?? []) as PlanItem[];
-  // Free-first launch: paid tiers are announced, not sold. The badge clears
-  // itself when the platform removes freeFirstLaunch from the site config.
+  // Free-first launch: paid tiers are announced, not sold. The Plans lead
+  // states once that paid plans are coming soon and the prices are planned
+  // launch prices; no card carries a checkout control. The free tier's live
+  // badge clears itself when the platform removes freeFirstLaunch from the
+  // site config.
   const paidComingSoon = "freeFirstLaunch" in config;
   // The source also lists a one-time pack without any comparison cells.
   // Include only populated columns and prefer explicit current plan limits
@@ -69,8 +72,11 @@ export default function PricingPage({ route, content, config }: Props) {
                     ) : (
                       <h3>{name}</h3>
                     )}
-                    {paidComingSoon ? (
-                      <p className="plan-status">{free ? "Available now" : "Coming soon — not on sale yet"}</p>
+                    {/* The coming-soon fact is stated once, in the Plans lead
+                        above the cards where the visitor decides; the cards
+                        only mark which tier is live today. */}
+                    {paidComingSoon && free ? (
+                      <p className="plan-status">Available now</p>
                     ) : null}
                     <p className="plan-body">{inline(free ? item.body.slice(free[0].length) : item.body)}</p>
                   </article>
