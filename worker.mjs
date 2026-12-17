@@ -156,6 +156,22 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+/**
+ * The production Worker's own workers.dev address is an alias, not a second
+ * home: it answers a 301 to the same path and query on NEXT_PUBLIC_SITE_URL
+ * (the owner's domain), so visitors and crawlers consolidate on one origin.
+ * Production only — the preview and dev Workers never redirect to the domain.
+ */
+export function workersDevRedirect(request, env) {
+  if (env.SHIPSITE_ENVIRONMENT !== "production" || !["GET", "HEAD"].includes(request.method)) return null;
+  const url = new URL(request.url);
+  if (!url.hostname.endsWith(".workers.dev")) return null;
+  let site;
+  try { site = new URL(env.NEXT_PUBLIC_SITE_URL); } catch { return null; }
+  if (site.protocol !== "https:" || site.hostname.endsWith(".workers.dev") || site.hostname === url.hostname) return null;
+  return new URL(url.pathname + url.search, site.origin).toString();
+}
+
 export function publicHostRedirect(request, env) {
   if (env.SHIPSITE_ENVIRONMENT !== "production" || !["GET", "HEAD"].includes(request.method)) return null;
   const url = new URL(request.url);
@@ -202,6 +218,8 @@ export default {
   async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    const workersAlias = workersDevRedirect(request, env);
+    if (workersAlias) return Response.redirect(workersAlias, 301);
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
     let response;

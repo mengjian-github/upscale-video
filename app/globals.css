@@ -352,6 +352,9 @@ button.primary:active, .ss-primary:active, .ss-secondary:active, .uv-choosebtn:a
 .site-footer-brand { font-family: var(--site-font-display); font-weight: 700; color: #fff; font-size: 17px; }
 .site-brand-footer, .site-brand-footer span { color: #fff; }
 .site-footernote { font-size: 14px; line-height: 1.55; margin: 8px 0 0; max-width: 32ch; }
+.site-footer-contact { margin: 10px 0 0; font-size: 14px; font-weight: 600; }
+.site-footer-contact a { color: #c8cede; text-decoration: none; overflow-wrap: anywhere; }
+.site-footer-contact a:hover { color: #fff; text-decoration: underline; }
 .site-footergroup h3 { font-size: 13px; color: #8f99b3; margin: 0 0 10px; font-weight: 600; }
 .site-footergroup a {
   display: block; padding: 5px 0; color: #c8cede; text-decoration: none;
@@ -447,6 +450,8 @@ main.uv-support .contact-grid > * { min-width:0; }
   padding:clamp(18px,2.4vw,32px);
 }
 .uv-request > p { margin:0 0 18px; line-height:1.6; font-size:16px; color:#33405d; }
+.contact-email-line { margin: 0 0 18px; font-size: 16px; line-height: 1.6; }
+.contact-email-line a { color: var(--site-accent); font-weight: 650; text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
 .contact-form { display:grid; grid-template-columns:minmax(0,1fr); gap:20px; }
 .contact-form-title { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
 .contact-form .cf-row { display:grid; gap:16px; grid-template-columns:minmax(0,1fr) minmax(0,1.35fr); }

@@ -23,6 +23,12 @@ export default function ContactPage({ route, content, config }: Props) {
         </section>
 
         <Section id="write" title="Write to the owner">
+          {config.contactEmail ? (
+            <p className="contact-email-line">
+              Prefer plain email? Write to{" "}
+              <a href={`mailto:${config.contactEmail}`}>{config.contactEmail}</a>; the form below reaches the same owner.
+            </p>
+          ) : null}
           <div className="contact-grid">
             <ContactForm />
             {first ? (
