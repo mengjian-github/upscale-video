@@ -18,8 +18,9 @@ function isActive(href: string, path: string): boolean {
 export function SiteHeader({ config, route, currentPath }: { config: SiteConfig; route?: unknown; currentPath?: string }) {
   const path = currentPath ?? usePathname() ?? "/";
   const [open, setOpen] = useState(false);
-  const nav = config.nav ?? [];
   const brand = config.brandName;
+  // The brand already provides the labelled home link in both layouts.
+  const nav = (config.nav ?? []).filter((item) => !(item.href === "/" && item.label === brand));
   return (
     <header className="site-header">
       <div className="site-header-inner">
