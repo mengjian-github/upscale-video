@@ -1,6 +1,6 @@
 {
   "title": "Upscale Video – Free Browser Video Upscaler, No Upload",
-  "description": "Upscale video to 720p or 1080p right in your browser. No upload, no sign-up. Adjustable sharpening, before/after preview, audio kept.",
+  "description": "Upscale video to 720p or 1080p right in your browser. No upload, no sign-up. Adjustable sharpening, before/after preview, audio kept where supported.",
   "brandName": "Upscale Video",
   "domain": "upscale-video.shipsite-preview.dev",
   "language": "en",
@@ -10,7 +10,7 @@
       "path": "/",
       "contentKey": "home",
       "title": "Upscale Video – Free Browser Video Upscaler, No Upload",
-      "description": "Upscale video to 720p or 1080p right in your browser. Free local resizing with adjustable sharpening, before/after preview and sound kept — no video uploads, no sign-up.",
+      "description": "Upscale video to 720p or 1080p right in your browser. Free local resizing with adjustable sharpening, before/after preview and sound kept where supported — no video uploads, no sign-up.",
       "index": true,
       "canonical": "/",
       "navLabel": "Upscale Video",
@@ -363,7 +363,7 @@
     "firstScreenBrief": "",
     "brandVoice": {
       "headline": "One pixel in, four out.",
-      "lede": "Upscale your video to 720p or 1080p right in your browser — free, no upload, no sign-up, sound kept."
+      "lede": "Upscale your video to 720p or 1080p right in your browser — free, no upload, no sign-up, sound kept where supported."
     },
     "signatureObject": "",
     "subjectInventory": []

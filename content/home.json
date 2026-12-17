@@ -1,6 +1,6 @@
 {
   "title": "Upscale Video – Free Browser Video Upscaler, No Upload",
-  "description": "Upscale video to 720p or 1080p right in your browser. Free local resizing with adjustable sharpening, before/after preview and sound kept — no video uploads, no sign-up.",
+  "description": "Upscale video to 720p or 1080p right in your browser. Free local resizing with adjustable sharpening, before/after preview and sound kept where supported — no video uploads, no sign-up.",
   "h1": "Upscale video in your browser",
   "heroText": "Drop in a low-resolution clip and this page resamples it to 720p or 1080p with adjustable sharpening, entirely on your own device — no uploads, no account.",
   "ctas": [
@@ -191,7 +191,7 @@
         },
         {
           "title": "Audio is kept where supported",
-          "body": "MP4 and WebM exports keep your original audio track. The GIF fallback carries no sound, and the tool says so when it applies."
+          "body": "MP4 and WebM exports carry your original audio where the browser's export route supports it, and the result line tells you whether sound was kept. The GIF fallback carries no sound, and the tool says so when it applies."
         },
         {
           "title": "Verify the saved file",

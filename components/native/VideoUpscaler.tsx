@@ -100,6 +100,9 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
   const [splitPct, setSplitPct] = useState(50);
   const cancelRef = useRef(false);
   const previewPlayRef = useRef(false);
+  // Identifies the current selection's decode probe so a superseded pick (or a
+  // stale error event from a revoked object URL) cannot resolve or reject it.
+  const loadTokenRef = useRef(0);
 
   const say = useCallback((msg: string) => setStatus(msg), []);
 
@@ -107,6 +110,7 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
     const video = videoRef.current;
     return () => {
       cancelRef.current = true;
+      loadTokenRef.current++;
       stopRef.current?.();
       if (video?.src) URL.revokeObjectURL(video.src);
     };
@@ -237,10 +241,20 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
 
   // --- file loading -------------------------------------------------------
   const loadFile = async (f: File) => {
+    // This selection owns the decode probe; a superseded pick must not let an
+    // older load resolve or reject the new one.
+    const token = ++loadTokenRef.current;
     const video = videoRef.current;
     if (!video) return;
     video.pause();
-    if (video.src) URL.revokeObjectURL(video.src);
+    // Detach and abort the previous load BEFORE revoking its URL, so a pending
+    // error event from the old src cannot leak into the new probe.
+    video.onloadeddata = null;
+    video.onerror = null;
+    const prevSrc = video.getAttribute("src");
+    video.removeAttribute("src");
+    video.load();
+    if (prevSrc) URL.revokeObjectURL(prevSrc);
     fileRef.current = f;
     metaRef.current = null;
     setResult(null);
@@ -267,38 +281,49 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
       const finish = (m: Meta) => {
         if (done) return;
         done = true;
+        window.clearTimeout(timer);
         resolve(m);
       };
       const timer = window.setTimeout(
         () => finish({ width: 640, height: 360, duration: 2, decodable: false }),
         5000,
       );
+      // Abort and detach the previous probe before revoking its URL.
+      video.onloadeddata = null;
+      video.onerror = null;
+      const prev = video.getAttribute("src");
+      video.removeAttribute("src");
+      video.load();
+      if (prev) URL.revokeObjectURL(prev);
+      const url = URL.createObjectURL(f);
+      // Only this selection's own load may resolve the probe. A stale error
+      // from a revoked src is ignored: a fresh load clears video.error and the
+      // element's src no longer matches this probe's URL.
+      const mine = () => !done && token === loadTokenRef.current && video.getAttribute("src") === url;
       video.onloadeddata = () => {
-        const decodable = video.videoWidth > 0;
-        window.clearTimeout(timer);
+        if (!mine()) return;
         finish({
           width: video.videoWidth || 640,
           height: video.videoHeight || 360,
           duration: Number.isFinite(video.duration) && video.duration > 0 ? video.duration : 2,
-          decodable,
+          decodable: video.videoWidth > 0,
         });
       };
       video.onerror = () => {
-        window.clearTimeout(timer);
+        if (!mine() || !video.error) return;
         finish({ width: 640, height: 360, duration: 2, decodable: false });
       };
       video.preload = "auto";
       video.muted = false;
-      if (video.src) URL.revokeObjectURL(video.src);
-      video.src = URL.createObjectURL(f);
+      video.src = url;
     });
     let meta = await readMeta();
-    for (let tries = 0; tries < 3 && !meta.decodable && fileRef.current === f && !cancelRef.current; tries++) {
+    for (let tries = 0; tries < 3 && !meta.decodable && token === loadTokenRef.current && !cancelRef.current; tries++) {
       await new Promise((r) => setTimeout(r, 200 * (tries + 1)));
-      if (fileRef.current !== f) return;
+      if (token !== loadTokenRef.current || cancelRef.current) return;
       meta = await readMeta();
     }
-    if (fileRef.current !== f) return;
+    if (token !== loadTokenRef.current || cancelRef.current) return;
     video.onloadeddata = null;
     video.onerror = null;
     if (!meta.decodable || !video.videoHeight) {
