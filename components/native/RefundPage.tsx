@@ -23,7 +23,7 @@ export default function RefundPage({ route, content, config }: Props) {
         </section>
 
         <Section id="send" title="Send the request">
-          <div className="contact-grid">
+          <div className="ss-switcher">
             <div className="uv-request">
               <p>Name it a refund request in the first line of your message.</p>
               <ContactForm heading="Request a refund" />
