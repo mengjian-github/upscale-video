@@ -1,1 +1,34 @@
-{}
+{
+  "/images/sample-720p-0.png": {
+    "width": 128,
+    "height": 80,
+    "variants": [
+      {
+        "src": "/images/derived/sample-720p-0.w128.avif",
+        "width": 128,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/sample-720p-0.w128.webp",
+        "width": 128,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/sample-720p-100.png": {
+    "width": 128,
+    "height": 80,
+    "variants": [
+      {
+        "src": "/images/derived/sample-720p-100.w128.avif",
+        "width": 128,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/sample-720p-100.w128.webp",
+        "width": 128,
+        "format": "webp"
+      }
+    ]
+  }
+}

@@ -143,6 +143,29 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
                   </li>
                 ))}
               </ul>
+              {id === "what-1080p-can-do" && (
+                <div className="ss-stack">
+                  <h3>What changes when you turn up sharpening?</h3>
+                  <p>Our local video upscaling methodology is simple: resize the frame in your browser, then increase contrast along existing edges. Look at the boundary between blue and pink. It looks crisper with sharpening, but no setting can recover detail the camera missed.</p>
+                  <figure className="ss-stack">
+                    <div className="ss-repel" data-nowrap="">
+                      {[0, 100].map((amount) => (
+                        <div key={amount}>
+                          <strong>{amount === 0 ? "Off · 0%" : "On · 100%"}</strong>
+                          <img src={`/images/sample-720p-${amount}.png`} width={384} style={{ display: "block" }} loading="lazy" alt={`Blue and pink sample pattern at ${amount}% sharpening`} />
+                        </div>
+                      ))}
+                    </div>
+                    <figcaption>360p sample at 0:01 · Both outputs are 1280 × 720. Each crop starts 800 pixels from the left and 480 from the top and shows the same 128 × 80 pixels.</figcaption>
+                  </figure>
+                  <ol className="uv-steps">
+                    <li>Choose <strong>Try a sample</strong> and set Output size to 720p.</li>
+                    <li>Play the preview and pause about one second in. Drag the split left to see more of the processed side.</li>
+                    <li>Keep the frame paused. Move the Sharpening slider from 0% to 100% and watch the same edge on the right.</li>
+                  </ol>
+                  <p>The split preview shows the original on the left and the current result on the right. The crops above compare two 720p results, so only sharpening changes.</p>
+                </div>
+              )}
               {s.handoff && <p className="uv-handoff">{inline(s.handoff)}</p>}
             </section>
           );
