@@ -1,4 +1,30 @@
 {
+  "/images/creator-review-desk.png": {
+    "width": 1128,
+    "height": 332,
+    "variants": [
+      {
+        "src": "/images/derived/creator-review-desk.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/creator-review-desk.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/creator-review-desk.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/creator-review-desk.w960.webp",
+        "width": 960,
+        "format": "webp"
+      }
+    ]
+  },
   "/images/sample-720p-0.png": {
     "width": 128,
     "height": 80,

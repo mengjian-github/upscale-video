@@ -24,6 +24,9 @@ export default function AboutPage({ route, content, config }: Props) {
 
         {body.map((section) => (
           <Section key={section.id} id={section.id} title={section.title} lead={inline(section.body)}>
+            {section.id === "how-it-works" && (
+              <img src="/images/creator-review-desk.png" width="1128" height="332" style={{ height: "auto" }} loading="lazy" alt="Abstract pattern of cobalt and ink squares stepping from small to large on a pale sage ground" />
+            )}
             {section.items?.length ? (
               <div className="info-list">
                 {section.items.map((item) => (
