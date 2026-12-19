@@ -281,7 +281,7 @@ button.primary:active, .ss-primary:active, .ss-secondary:active, .uv-choosebtn:a
    section's block padding above must survive). */
 .uv-content { max-width: 1080px; margin: 0 auto; padding-inline: 20px; }
 .uv-section h2 { font-size: clamp(22px, 2.6vw, 28px); margin: 0 0 10px; }
-.uv-sectionlede { color: var(--site-ink-soft); line-height: 1.6; margin: 0 0 20px; max-width: 68ch; }
+.uv-sectionlede { color: var(--site-ink-soft); line-height: 1.6; margin: 0 0 20px; }
 .uv-section-split { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
 @media (max-width: 860px) { .uv-section-split { grid-template-columns: 1fr; } }
 .uv-points { margin: 0; padding: 0; list-style: none; }
@@ -293,7 +293,7 @@ button.primary:active, .ss-primary:active, .ss-secondary:active, .uv-choosebtn:a
 .uv-points-quiet li::before { background: #c3cbdf; }
 /* point and step titles stand on their own line, apart from the text they name */
 .uv-points li strong, .uv-steps li strong { display: block; margin-bottom: 2px; }
-.uv-handoff { margin: 18px 0 0; max-width: 68ch; line-height: 1.6; }
+.uv-handoff { margin: 18px 0 0; line-height: 1.6; }
 .uv-steps { margin: 0; padding: 0; list-style: none; counter-reset: step; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 40px; }
 @media (max-width: 860px) { .uv-steps { grid-template-columns: 1fr; } }
 .uv-steps li { counter-increment: step; padding: 12px 0 12px 44px; position: relative; line-height: 1.55; }
@@ -319,7 +319,8 @@ button.primary:active, .ss-primary:active, .ss-secondary:active, .uv-choosebtn:a
 .plan-card-featured { border-color: var(--site-accent); }
 .plan-card h3 { margin: 0 0 4px; font-size: 17px; }
 .plan-price { font-size: 22px; font-weight: 700; margin: 0 0 10px; color: var(--site-accent); }
-.uv-closing p, .uv-tabledate, .uv-tool .uv-smallprint { max-width: 80ch; }
+.uv-section p, .uv-closing p { max-width: 51ch; }
+.uv-tabledate, .uv-tool .uv-smallprint { max-width: 80ch; }
 .plan-body { margin: 0; max-width: 80ch; color: var(--site-ink-soft); line-height: 1.55; }
 .uv-faq details { padding: 7px 0; border-block: 0; }
 
@@ -334,7 +335,7 @@ button.primary:active, .ss-primary:active, .ss-secondary:active, .uv-choosebtn:a
 .uv-faq summary::-webkit-details-marker { display: none; }
 .uv-faq summary::after { content: "+"; float: right; color: var(--site-accent); font-weight: 700; }
 .uv-faq details[open] summary::after { content: "−"; }
-.uv-faq p { color: var(--site-ink-soft); line-height: 1.6; margin: 4px 0 16px; max-width: 68ch; }
+.uv-faq p { color: var(--site-ink-soft); line-height: 1.6; margin: 4px 0 16px; }
 .uv-closing { padding: 40px 0 56px; }
 .uv-closinglink {
   display: inline-block; min-height: 48px; padding: 13px 24px;
@@ -393,7 +394,7 @@ main:has(> .page-head):not(.pricing-page) .page-head h1 {
   font-size:clamp(32px,4vw,50px); letter-spacing:-.035em; line-height:1.12; margin:0;
 }
 main:has(> .page-head):not(.pricing-page) .page-lede {
-  max-width:72ch; font-size:clamp(17px,1.5vw,19px); color:var(--site-ink-soft);
+  max-width:51ch; font-size:clamp(17px,1.5vw,19px); color:var(--site-ink-soft);
   margin:16px 0 0; line-height:1.6;
 }
 .page-head .page-actions { display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin:22px 0 0; }
@@ -414,7 +415,7 @@ main:has(> .page-head):not(.pricing-page) h2 {
 }
 main:has(> .page-head):not(.pricing-page) :is(.ss-lead,.info-item p,.contact-aside p) {
   font-size:clamp(16px,1.25vw,18px); line-height:1.7; margin:0;
-  max-inline-size:68ch; color:#33405d; overflow-wrap:anywhere;
+  max-inline-size:51ch; color:#33405d; overflow-wrap:anywhere;
 }
 main:has(> .page-head):not(.pricing-page) .ss-flow > :is(.info-list,.contact-grid) { max-inline-size:none; }
 main .info-list { display:grid; gap:20px; }
