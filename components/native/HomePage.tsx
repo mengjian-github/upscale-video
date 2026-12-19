@@ -146,7 +146,7 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
               {id === "before-after-480p-1080p" && (
                 <div className="ss-flow">
                   <h3>Does a 4:3 video keep its shape at 1080p?</h3>
-                  <p>No. When we used this tool to upscale 480p to 1080p, it stretched our 4:3 picture to fill a 16:9 frame. The width tripled, but the height grew by only 2.25 times. The export kept all four edges without cropping the picture or adding bars.</p>
+                  <p>No. When we used Upscale Video to convert 480p to 1080p, it stretched our 4:3 picture to fill a 16:9 frame. The width tripled, but the height grew by only 2.25 times. The export kept all four edges without cropping the picture or adding bars.</p>
                   <h3>Check the edges and a round object in the same frame</h3>
                   <figure className="ss-stack">
                     <div className="ss-grid">
@@ -194,7 +194,7 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
                     <li>Play the preview and pause about one second in. Drag the split left to see more of the processed side.</li>
                     <li>Keep the frame paused. Move the Sharpening slider from 0% to 100% and watch the same edge on the right.</li>
                   </ol>
-                  <p>The split preview shows the original on the left and the current result on the right. The crops above compare two 720p results, so only sharpening changes.</p>
+                  <p>In Upscale Video, the split preview shows the original on the left and the current result on the right. The crops above compare two 720p results, so only sharpening changes.</p>
                 </div>
               )}
               {id === "set-the-1080p-preset" && (
@@ -222,7 +222,7 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
                     </figure>
                     <ol className="uv-steps">
                       <li><a href="#tool">Choose a local video</a>, select 720p and set Sharpening to 40%. Play the preview and pause on a detail like a subtitle.</li>
-                      <li>Select Upscale my video, then Export result. Switch to 1080p, leave sharpening alone and repeat the preview and export.</li>
+                      <li>After exporting the 720p version, switch to 1080p, leave sharpening alone and repeat the preview and export.</li>
                       <li>Pause both files at the same moment in the same player window. Check the letter edges for bright outlines, then play both at normal speed on your intended screen.</li>
                     </ol>
                   </section>

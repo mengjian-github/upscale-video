@@ -378,33 +378,33 @@
         },
         {
           "type": "stack",
-          "variant": "chroma-stage：钴蓝色场从页眉下沿铺到工具卡下沿之外一小段，白色 H1 与白卡压在其上",
+          "variant": "chroma-stage: cobalt field from header to below the tool with white title and card",
           "children": [
             {
               "type": "hero",
-              "variant": "仅一行紧凑工具题名（冻结 H1「Upscale video in your browser」）白字压钴蓝色场，左对齐内容",
+              "variant": "Compact single-line H1 (Upscale video in your browser), white on cobalt, aligned left",
               "source": "tool",
               "emphasis": "lead"
             },
             {
               "type": "group",
-              "variant": "bench-card：一张白色有边界工作台卡横贯内容宽度，桌面两舱（投放舱 1.1fr / 设置舱 0.9fr），手机上",
+              "variant": "bench-card: full-width white workbench with drop and settings panes (1.1fr / 0.9fr) stacked on mobile",
               "children": [
                 {
                   "type": "tool",
-                  "variant": "单卡工作台：投放井（虚线边、Choose file）、输出尺寸 select、锐化滑轨带当前值、Play preview",
+                  "variant": "Single workbench with dashed drop area, Choose file, output size selector, sharpening slider with value and Play preview",
                   "source": "tool",
                   "capability": "local-upscaler"
                 },
                 {
                   "type": "toast",
-                  "motion": "卡底一行 role=status 活文本：报阶段、报文件名、报错误；错误转深红，不做胶囊"
+                  "motion": "Live role=status line at bottom for progress, filename and errors; dark red errors without badge"
                 }
               ]
             },
             {
               "type": "prose",
-              "variant": "HeroTool intro：冻结 heroText 一行短导语，出现在工具卡之下（短答），不在工具之上",
+              "variant": "HeroTool intro: one short heroText line below the tool card, not above",
               "source": "tool"
             }
           ]
@@ -418,7 +418,7 @@
               "children": [
                 {
                   "type": "steps",
-                  "variant": "四步真实顺序，普通数字在左窄列与正文同字号，标题在上、一句话在下",
+                  "variant": "Four steps in order, plain body-sized numbers on left, title above one sentence",
                   "source": "how-it-works"
                 }
               ]
@@ -434,7 +434,7 @@
               "children": [
                 {
                   "type": "cards",
-                  "variant": "三类典型用途做无框登记行：标题在上、一句正文在下；行首一枚由代码绘制的像素齿竖线起笔（签名语汇）",
+                  "variant": "Three unboxed use cases with titles, short descriptions and pixel-stepped vertical rule",
                   "source": "examples"
                 }
               ]
@@ -461,7 +461,7 @@
               "children": [
                 {
                   "type": "faq",
-                  "motion": "单列问上答下折叠，无框无底色，条目间一致留白"
+                  "motion": "Single-column expandable questions above answers with even spacing, no borders or fill"
                 }
               ]
             }
@@ -476,7 +476,7 @@
               "children": [
                 {
                   "type": "actions",
-                  "variant": "收尾唯一一个下划线工具动词（Upscale a video now），href=#tool，可点区≥44px",
+                  "variant": "One underlined final action (Upscale a video now), href=#tool, target at least 44px",
                   "source": "get-started"
                 }
               ]
@@ -500,24 +500,24 @@
           },
           {
             "type": "hero",
-            "variant": "一行页标题（冻结 H1「Upscale Video pricing」）加一句冻结导语，贴内容边，无徽章无图片",
+            "variant": "One-line H1 (Upscale Video pricing) with short lead aligned to content, no badges or images",
             "source": "overview",
             "emphasis": "lead"
           },
           {
             "type": "cards",
-            "variant": "定价页三列：Free（安静卡）→ 订阅列（月/年切换，AI Pro 为推荐档：accent 顶脊与唯一实心按钮，年付显示",
+            "variant": "Three pricing columns starting with Free, then subscriptions with monthly/yearly switch; feature AI Pro with accent top and only solid button",
             "source": "plans"
           },
           {
             "type": "table",
-            "variant": "比较表：首列为行身份，数字 tabular 右对齐，只保留表头下一条线；手机重排为带标签行卡",
+            "variant": "Comparison table with row labels first, right-aligned tabular figures and single header rule; labeled rows on mobile",
             "source": "comparison",
             "mobilePresentation": "cards"
           },
           {
             "type": "prose",
-            "variant": "结账信任行（Stripe、随时取消）与小字，退款政策链接随文",
+            "variant": "Checkout reassurance (Stripe, cancel anytime) with fine print and refund policy link",
             "source": "checkout",
             "emphasis": "quiet"
           },
@@ -537,7 +537,7 @@
           },
           {
             "type": "hero",
-            "variant": "一行页标题加一句冻结导语",
+            "variant": "Single-line page title with approved lead",
             "source": "what-it-is",
             "emphasis": "lead"
           },
@@ -550,12 +550,12 @@
                 "children": [
                   {
                     "type": "prose",
-                    "variant": "阅读栏，说清浏览器内解码—重采样—锐化—导出的过程",
+                    "variant": "Reading column explaining browser decoding, resampling, sharpening and export",
                     "source": "how-it-works"
                   },
                   {
                     "type": "media",
-                    "variant": "不加框栏宽照片，图注 14px 左对齐在下；一侧边为像素齿形遮罩（签名语汇）",
+                    "variant": "Unframed column-width photo with left-aligned 14px caption underneath and pixel-stepped mask on one edge",
                     "source": "how-it-works"
                   }
                 ]
@@ -566,7 +566,7 @@
                 "children": [
                   {
                     "type": "cards",
-                    "variant": "边界条目行：明确不是AI修复、不承诺4K等，每条一句",
+                    "variant": "One sentence per limit, including no AI restoration or guaranteed 4K",
                     "source": "what-it-does-not-do"
                   }
                 ]
@@ -575,7 +575,7 @@
           },
           {
             "type": "prose",
-            "variant": "谁在运营一段：独立站点、站长运营，联系页链接随文可达",
+            "variant": "Operator paragraph: independent site managed by its owner with inline contact link",
             "source": "who-runs-it"
           },
           {
@@ -594,7 +594,7 @@
           },
           {
             "type": "hero",
-            "variant": "一行页标题加一句冻结导语",
+            "variant": "Single-line page title with approved lead",
             "source": "export-problems",
             "emphasis": "lead"
           },
@@ -607,7 +607,7 @@
                 "children": [
                   {
                     "type": "form",
-                    "variant": "工作留言表单（data-shipsite-contact）：姓名、邮箱、正文三字段同族、可见边框、Send messag",
+                    "variant": "Working contact form (data-shipsite-contact) with consistent bordered name, email and message fields and Send message button",
                     "capability": "support-message",
                     "children": [
                       {
@@ -670,7 +670,7 @@
           },
           {
             "type": "hero",
-            "variant": "页标题与冻结导语，站点系统内排版",
+            "variant": "Page title and approved lead in site typography",
             "source": "local-processing"
           },
           {
@@ -701,7 +701,7 @@
           },
           {
             "type": "hero",
-            "variant": "页标题与冻结导语，站点系统内排版",
+            "variant": "Page title and approved lead in site typography",
             "source": "the-service"
           },
           {
@@ -732,7 +732,7 @@
           },
           {
             "type": "hero",
-            "variant": "页标题与冻结导语，站点系统内排版",
+            "variant": "Page title and approved lead in site typography",
             "source": "cancellation"
           },
           {
@@ -763,7 +763,7 @@
           },
           {
             "type": "hero",
-            "variant": "页标题与冻结导语，站点系统内排版",
+            "variant": "Page title and approved lead in site typography",
             "source": "essential-cookies"
           },
           {
@@ -790,7 +790,7 @@
           },
           {
             "type": "hero",
-            "variant": "页标题与冻结导语，站点系统内排版",
+            "variant": "Page title and approved lead in site typography",
             "source": "what-to-send"
           },
           {
@@ -817,33 +817,33 @@
           },
           {
             "type": "stack",
-            "variant": "chroma-stage：钴蓝色场从页眉下沿铺到工具卡下沿之外一小段，白色 H1 与白卡压在其上",
+            "variant": "chroma-stage: cobalt field from header to below the tool with white title and card",
             "children": [
               {
                 "type": "hero",
-                "variant": "仅一行紧凑工具题名（冻结 H1「Upscale video in your browser」）白字压钴蓝色场，左对齐内容",
+                "variant": "Compact single-line H1 (Upscale video in your browser), white on cobalt, aligned left",
                 "source": "tool",
                 "emphasis": "lead"
               },
               {
                 "type": "group",
-                "variant": "bench-card：一张白色有边界工作台卡横贯内容宽度，桌面两舱（投放舱 1.1fr / 设置舱 0.9fr），手机上",
+                "variant": "bench-card: full-width white workbench with drop and settings panes (1.1fr / 0.9fr) stacked on mobile",
                 "children": [
                   {
                     "type": "tool",
-                    "variant": "单卡工作台：投放井（虚线边、Choose file）、输出尺寸 select、锐化滑轨带当前值、Play preview",
+                    "variant": "Single workbench with dashed drop area, Choose file, output size selector, sharpening slider with value and Play preview",
                     "source": "tool",
                     "capability": "local-upscaler"
                   },
                   {
                     "type": "toast",
-                    "motion": "卡底一行 role=status 活文本：报阶段、报文件名、报错误；错误转深红，不做胶囊"
+                    "motion": "Live role=status line at bottom for progress, filename and errors; dark red errors without badge"
                   }
                 ]
               },
               {
                 "type": "prose",
-                "variant": "HeroTool intro：冻结 heroText 一行短导语，出现在工具卡之下（短答），不在工具之上",
+                "variant": "HeroTool intro: one short heroText line below the tool card, not above",
                 "source": "tool"
               }
             ]
@@ -857,7 +857,7 @@
                 "children": [
                   {
                     "type": "steps",
-                    "variant": "四步真实顺序，普通数字在左窄列与正文同字号，标题在上、一句话在下",
+                    "variant": "Four steps in order, plain body-sized numbers on left, title above one sentence",
                     "source": "how-it-works"
                   }
                 ]
@@ -873,7 +873,7 @@
                 "children": [
                   {
                     "type": "cards",
-                    "variant": "三类典型用途做无框登记行：标题在上、一句正文在下；行首一枚由代码绘制的像素齿竖线起笔（签名语汇）",
+                    "variant": "Three unboxed use cases with titles, short descriptions and pixel-stepped vertical rule",
                     "source": "examples"
                   }
                 ]
@@ -900,7 +900,7 @@
                 "children": [
                   {
                     "type": "faq",
-                    "motion": "单列问上答下折叠，无框无底色，条目间一致留白"
+                    "motion": "Single-column expandable questions above answers with even spacing, no borders or fill"
                   }
                 ]
               }
@@ -915,7 +915,7 @@
                 "children": [
                   {
                     "type": "actions",
-                    "variant": "收尾唯一一个下划线工具动词（Upscale a video now），href=#tool，可点区≥44px",
+                    "variant": "One underlined final action (Upscale a video now), href=#tool, target at least 44px",
                     "source": "get-started"
                   }
                 ]
@@ -933,7 +933,7 @@
     {
       "id": "support-message",
       "title": "Send a support message",
-      "summary": "联系页表单：访客写下导出问题、账单/积分问题或隐私请求，提交给站长邮箱并得到已发送回执；提交由平台 data-shipsite-contact 通道处理。",
+      "summary": "Contact form for export, billing, credit or privacy requests with owner email delivery and confirmation via data-shipsite-contact",
       "operation": "text-transform",
       "params": {
         "pipeline": [
@@ -943,7 +943,7 @@
       },
       "execution": "client",
       "privacy": "in-browser",
-      "privacyNote": "消息仅保存在站内供站长阅读与回复，可要求删除。",
+      "privacyNote": "Messages stay on the site for the owner to read and reply to; deletion available on request.",
       "inputs": [
         {
           "id": "name",
@@ -971,22 +971,22 @@
         }
       ],
       "states": {
-        "idle": "空表单，占位文字可读",
-        "working": "Send message 按下后显示发送中",
-        "success": "状态行显示消息已发出",
-        "error": "保留输入并说明缺什么",
-        "empty": "无"
+        "idle": "Empty form with readable placeholders",
+        "working": "Send message shows sending state",
+        "success": "Status confirms delivery",
+        "error": "Keep input and explain missing fields",
+        "empty": "None"
       },
       "validation": [
         {
           "id": "email-needed",
-          "rule": "email 为合法邮箱格式",
+          "rule": "Valid email address",
           "message": "Enter the email address we should reply to."
         }
       ],
       "limits": {
         "maxInputBytes": 20000,
-        "notes": "单条消息文本上限 20KB"
+        "notes": "20 KB text limit per message"
       },
       "telemetry": [
         "contact-submit",

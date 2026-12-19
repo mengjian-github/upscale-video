@@ -138,7 +138,7 @@ body:has(.site-header) {
 .site-header .site-nav { margin-left:auto; }
 .site-header .site-navlink { font-size:16px; font-weight:600; padding:10px 4px; }
 main > .ss-hero.uv-hero {
-  grid-column:full; display:block; background:radial-gradient(ellipse at 50% 30%,#fff 15%,#eef3ff 86%);
+  grid-column:full; display:block; background:#eef3ff;
   color:var(--site-ink); text-align:center; padding:clamp(44px,7svh,76px) 0 clamp(62px,10svh,120px);
 }
 .uv-hero > .uv-hero-inner { width:min(940px,91%); max-width:none; margin:auto; padding:0; }
@@ -152,8 +152,8 @@ main > .ss-hero.uv-hero {
 .uv-tool [hidden] { display:none; }
 .uv-bench { background:#fff; border-radius:24px; border:1px solid #dce4ef; }
 .uv-tool .uv-dropwell {
-  position:relative; border:2px dashed #92a8e3; border-radius:24px; padding:clamp(36px,6svh,58px) 20px;
-  background:white; gap:0; justify-items:center; display:flex; flex-direction:column; align-items:center; cursor:default;
+  position:relative; border:0; border-bottom:2px dashed #92a8e3; border-radius:0; padding:clamp(36px,6svh,58px) 20px;
+  background:transparent; gap:0; justify-items:center; display:flex; flex-direction:column; align-items:center; cursor:default;
 }
 .uv-tool .uv-dropwell.is-dragover { border-color:var(--site-accent); background:#eef2ff; }
 .uv-film { width:108px; height:74px; margin:0 auto; }
@@ -319,13 +319,14 @@ button.primary:active, .ss-primary:active, .ss-secondary:active, .uv-choosebtn:a
 .plan-card-featured { border-color: var(--site-accent); }
 .plan-card h3 { margin: 0 0 4px; font-size: 17px; }
 .plan-price { font-size: 22px; font-weight: 700; margin: 0 0 10px; color: var(--site-accent); }
+.uv-closing p, .uv-tabledate, .uv-tool .uv-smallprint { max-width: 80ch; }
 .plan-body { margin: 0; max-width: 80ch; color: var(--site-ink-soft); line-height: 1.55; }
 .uv-faq details { padding: 7px 0; border-block: 0; }
 
 /* ---------- inner-page head: display title + one reading measure ---------- */
 .page-head h1 { font-size: var(--text-display, clamp(28px, 3.4vw, 38px)); line-height: 1.15; margin: 0 0 12px; }
 .page-lede { max-width: 60ch; }
-.pricing-page .ss-lead, .pricing-page .ss-flow > p, .page-faq p { max-width: 80ch; }
+.pricing-page .ss-lead, .pricing-page .ss-flow > p, .page-faq p { max-width: 68ch; }
 .uv-faq summary {
   cursor: pointer; padding: 12px 0; font-weight: 600; font-size: 16px;
   min-height: 24px; list-style: none;
@@ -413,7 +414,7 @@ main:has(> .page-head):not(.pricing-page) h2 {
 }
 main:has(> .page-head):not(.pricing-page) :is(.ss-lead,.info-item p,.contact-aside p) {
   font-size:clamp(16px,1.25vw,18px); line-height:1.7; margin:0;
-  max-inline-size:100%; color:#33405d; overflow-wrap:anywhere;
+  max-inline-size:68ch; color:#33405d; overflow-wrap:anywhere;
 }
 main:has(> .page-head):not(.pricing-page) .ss-flow > :is(.info-list,.contact-grid) { max-inline-size:none; }
 main .info-list { display:grid; gap:20px; }

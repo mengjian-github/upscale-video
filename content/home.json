@@ -70,7 +70,7 @@
       "steps": [
         {
           "title": "Pick your video",
-          "body": "Choose a file from your device; the tool tells you plainly if this browser cannot decode it."
+          "body": "Choose a file from your device; Upscale Video tells you if this browser cannot decode it."
         },
         {
           "title": "Choose size and sharpness",
@@ -120,7 +120,7 @@
         },
         {
           "title": "Audio depends on the export route",
-          "body": "Where a route cannot carry audio, the tool says so before you start."
+          "body": "Where a route cannot carry audio, Upscale Video says so before you start."
         }
       ]
     },
@@ -163,7 +163,7 @@
     {
       "id": "set-the-1080p-preset",
       "title": "How to set the 1080p preset on this page",
-      "body": "The tool at the top of this page already starts on the 1080p preset; here is how to check and tune it.",
+      "body": "Upscale Video starts on the 1080p preset; here is how to check and tune it.",
       "items": [
         {
           "title": "Pick the output size",
@@ -209,7 +209,7 @@
   "faq": [
     {
       "question": "Is my video uploaded anywhere?",
-      "answer": "No. The free tool decodes, resamples, sharpens and exports your file entirely inside your browser. Nothing is uploaded, no account is needed, and the file stays on your device from start to finish."
+      "answer": "No. Upscale Video decodes, resamples, sharpens and exports your file entirely inside your browser. Nothing is uploaded, no account is needed, and the file stays on your device from start to finish."
     },
     {
       "question": "Does upscaling really improve the quality?",
@@ -217,11 +217,11 @@
     },
     {
       "question": "Is the free tool actually free?",
-      "answer": "Yes. Local processing costs this site nothing to run, so the free tier is the full local tool with no sign-up and no daily count."
+      "answer": "Yes. Local processing costs Upscale Video nothing to run, so the free tier is the full local tool with no sign-up and no daily count."
     },
     {
       "question": "Why did a long video fail or run slowly?",
-      "answer": "Everything happens in your browser's memory, so very long or high-resolution files can hit your device's memory limits. Try a shorter clip, close other tabs, or split the video."
+      "answer": "Upscale Video processes frames in your browser's memory, so very long or high-resolution files can hit your device's memory limits. Try a shorter clip, close other tabs, or split the video."
     },
     {
       "question": "Why do other paid upscalers exist if resizing is free?",
@@ -255,7 +255,7 @@
             "name": "Is my video uploaded anywhere?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. The free tool decodes, resamples, sharpens and exports your file entirely inside your browser. Nothing is uploaded and no account is needed."
+              "text": "No. Upscale Video decodes, resamples, sharpens and exports your file entirely inside your browser. Nothing is uploaded and no account is needed."
             }
           },
           {
@@ -271,7 +271,7 @@
             "name": "Is the free tool actually free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Local processing costs this site nothing to run, so the free tier is the full local tool with no sign-up and no daily count."
+              "text": "Yes. Local processing costs Upscale Video nothing to run, so the free tier is the full local tool with no sign-up and no daily count."
             }
           },
           {
