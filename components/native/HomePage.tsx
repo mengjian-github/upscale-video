@@ -135,7 +135,7 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
             <section key={id} className="uv-section uv-content" id={s.id} aria-labelledby={`h-${s.id}`}>
               <h2 id={`h-${s.id}`}>{inline(s.title)}</h2>
               <p className="uv-sectionlede">{inline(s.body)}</p>
-              <ul className="uv-points">
+              <ul className="uv-points ss-grid">
                 {(s.items ?? []).map((it) => (
                   <li key={it.title}>
                     <strong>{inline(it.title)}</strong>
@@ -144,7 +144,7 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
                 ))}
               </ul>
               {id === "before-after-480p-1080p" && (
-                <div className="ss-stack">
+                <div className="ss-flow">
                   <h3>Does a 4:3 video keep its shape at 1080p?</h3>
                   <p>No. When we used this tool to upscale 480p to 1080p, it stretched our 4:3 picture to fill a 16:9 frame. The width tripled, but the height grew by only 2.25 times. The export kept all four edges without cropping the picture or adding bars.</p>
                   <h3>Check the edges and a round object in the same frame</h3>
@@ -170,12 +170,12 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
                     </div>
                     <figcaption>White brackets mark the frame edges. The dark margins were already in the clip. Follow the yellow arrows to the round outline: it measures about 366 × 369 pixels in the original and 1,099 × 829 in the export.</figcaption>
                   </figure>
-                  <p>Source: <a href="https://images.nasa.gov/details/KSC-19940705-MH-NAS01-0001-Apollo_11_25th_Historical_Footage_and_Broll-B_0905">NASA Kennedy Space Center, Apollo 11 historical footage</a>. Before loading the clip, we trimmed eight pixels from each side of the 720 × 480 recording and converted the active picture to 640 × 480 square pixels. Both stills show the same moment, with sharpening set to 40% for export.</p>
-                  <p>To upscale video to 1080p on your device, <a href="#tool">choose your own 4:3 clip</a>. Set <strong>Output size</strong> to 1080p and use <strong>Play preview</strong> to find a wheel or clock. Select <strong>Upscale my video</strong>, then <strong>Export result</strong>. Pause both files at the same moment. Are the same details visible at each edge? Is the wheel or clock still round?</p>
+                  <p className="uv-sectionlede">Source: <a href="https://images.nasa.gov/details/KSC-19940705-MH-NAS01-0001-Apollo_11_25th_Historical_Footage_and_Broll-B_0905">NASA Kennedy Space Center, Apollo 11 historical footage</a>. Before loading the clip, we trimmed eight pixels from each side of the 720 × 480 recording and converted the active picture to 640 × 480 square pixels. Both stills show the same moment, with sharpening set to 40% for export.</p>
+                  <p className="uv-sectionlede">To upscale video to 1080p on your device, <a href="#tool">choose your own 4:3 clip</a>. Set <strong>Output size</strong> to 1080p and use <strong>Play preview</strong> to find a wheel or clock. Select <strong>Upscale my video</strong>, then <strong>Export result</strong>. Pause both files at the same moment. Are the same details visible at each edge? Is the wheel or clock still round?</p>
                 </div>
               )}
               {id === "what-1080p-can-do" && (
-                <div className="ss-stack">
+                <div className="ss-flow">
                   <h3>What changes when you turn up sharpening?</h3>
                   <p>Our local video upscaling methodology is simple: resize the frame in your browser, then increase contrast along existing edges. Look at the boundary between blue and pink. It looks crisper with sharpening, but no setting can recover detail the camera missed.</p>
                   <figure className="ss-stack">
@@ -183,7 +183,7 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
                       {[0, 100].map((amount) => (
                         <div key={amount}>
                           <strong>{amount === 0 ? "Off · 0%" : "On · 100%"}</strong>
-                          <img src={`/images/sample-720p-${amount}.png`} width={384} style={{ display: "block" }} loading="lazy" alt={`Blue and pink sample pattern at ${amount}% sharpening`} />
+                          <img src={`/images/sample-720p-${amount}.webp`} width={384} height={240} style={{ display: "block", height: "auto" }} loading="lazy" alt={`Blue and pink sample pattern at ${amount}% sharpening`} />
                         </div>
                       ))}
                     </div>
@@ -195,6 +195,37 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
                     <li>Keep the frame paused. Move the Sharpening slider from 0% to 100% and watch the same edge on the right.</li>
                   </ol>
                   <p>The split preview shows the original on the left and the current result on the right. The crops above compare two 720p results, so only sharpening changes.</p>
+                </div>
+              )}
+              {id === "set-the-1080p-preset" && (
+                <div className="ss-flow">
+                  <section className="ss-flow">
+                    <h3>720p or 1080p for a 480p clip?</h3>
+                    <p className="uv-sectionlede">Start with 720p for a phone or a small embedded player. If captions read clearly and edges look smooth at playback size, there’s little reason to go larger.</p>
+                    <p className="uv-sectionlede">Choose 1080p for a Full HD TV or a 1920 × 1080 editing project. Going from 480p to 1080p gives you a larger frame, but it won’t bring back missing detail.</p>
+                  </section>
+                  <section className="ss-flow">
+                    <h3>Compare the same frame at the same display size</h3>
+                    <figure className="ss-stack">
+                      <div className="ss-grid">
+                        {[720, 1080].map(height => (
+                          <div key={height}>
+                            <strong>{height}p · 40% sharpening</strong>
+                            <img src={`/images/apollo-export-${height}p.webp`} loading="lazy"
+                              width={height === 720 ? 1280 : 1920} height={height}
+                              style={{ display: "block", height: "auto" }}
+                              alt={`Apollo frame at ${height}p with the central outline stretched horizontally`} />
+                          </div>
+                        ))}
+                      </div>
+                      <figcaption>We held the Apollo frame above in a 640 × 480 clip and exported it twice, changing only Output size. Both MP4s show the same oval at 0:00.5. Choosing 1080p doesn’t correct the 4:3 stretch.</figcaption>
+                    </figure>
+                    <ol className="uv-steps">
+                      <li><a href="#tool">Choose a local video</a>, select 720p and set Sharpening to 40%. Play the preview and pause on a detail like a subtitle.</li>
+                      <li>Select Upscale my video, then Export result. Switch to 1080p, leave sharpening alone and repeat the preview and export.</li>
+                      <li>Pause both files at the same moment in the same player window. Check the letter edges for bright outlines, then play both at normal speed on your intended screen.</li>
+                    </ol>
+                  </section>
                 </div>
               )}
               {s.handoff && <p className="uv-handoff">{inline(s.handoff)}</p>}
