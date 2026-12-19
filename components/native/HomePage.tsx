@@ -143,6 +143,37 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
                   </li>
                 ))}
               </ul>
+              {id === "before-after-480p-1080p" && (
+                <div className="ss-stack">
+                  <h3>Does a 4:3 video keep its shape at 1080p?</h3>
+                  <p>No. When we used this tool to upscale 480p to 1080p, it stretched our 4:3 picture to fill a 16:9 frame. The width tripled, but the height grew by only 2.25 times. The export kept all four edges without cropping the picture or adding bars.</p>
+                  <h3>Check the edges and a round object in the same frame</h3>
+                  <figure className="ss-stack">
+                    <div className="ss-grid">
+                      {[480, 1080].map((height) => (
+                        <div key={height}>
+                          <strong>{height === 480 ? "Original · 640 × 480" : "Tool export · 1920 × 1080"}</strong>
+                          <div style={{ position: "relative" }}>
+                            <img src={`/images/apollo-${height}.webp`} loading="lazy"
+                              width={height === 480 ? 640 : 1920} height={height}
+                              style={{ display: "block", height: "auto" }}
+                              alt={height === 480 ? "Round outline in the center of the Apollo footage" : "The same outline widened into an oval, with the dark margins still visible"} />
+                            <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"
+                              style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
+                              fill="none" stroke="white" strokeWidth="0.7">
+                              <path d="M2 12V3H9 M91 3H98V12 M2 88V97H9 M91 97H98V88" />
+                              <path stroke="#ffdc54" d="M7 50H17L14 46M17 50L14 54 M88 50H77L80 46M77 50L80 54" />
+                            </svg>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                    <figcaption>White brackets mark the frame edges. The dark margins were already in the clip. Follow the yellow arrows to the round outline: it measures about 366 × 369 pixels in the original and 1,099 × 829 in the export.</figcaption>
+                  </figure>
+                  <p>Source: <a href="https://images.nasa.gov/details/KSC-19940705-MH-NAS01-0001-Apollo_11_25th_Historical_Footage_and_Broll-B_0905">NASA Kennedy Space Center, Apollo 11 historical footage</a>. Before loading the clip, we trimmed eight pixels from each side of the 720 × 480 recording and converted the active picture to 640 × 480 square pixels. Both stills show the same moment, with sharpening set to 40% for export.</p>
+                  <p>To upscale video to 1080p on your device, <a href="#tool">choose your own 4:3 clip</a>. Set <strong>Output size</strong> to 1080p and use <strong>Play preview</strong> to find a wheel or clock. Select <strong>Upscale my video</strong>, then <strong>Export result</strong>. Pause both files at the same moment. Are the same details visible at each edge? Is the wheel or clock still round?</p>
+                </div>
+              )}
               {id === "what-1080p-can-do" && (
                 <div className="ss-stack">
                   <h3>What changes when you turn up sharpening?</h3>
