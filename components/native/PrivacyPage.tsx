@@ -49,6 +49,13 @@ export default function PrivacyPage({ route, content, config }: Props) {
             ) : null}
           </Section>
         ))}
+        <nav className="related-links" aria-label="Related pages">
+          <h2>Related pages</h2>
+          <ul>
+            <li><a href="/methodology/">How we test whether upscaling stays local</a></li>
+            <li><a href="/cookies/">Cookie policy</a></li>
+          </ul>
+        </nav>
       </main>
       <SiteFooter config={config} />
     </>

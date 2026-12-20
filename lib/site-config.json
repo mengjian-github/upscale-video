@@ -266,6 +266,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-16"
+    },
+    {
+      "path": "/methodology/",
+      "contentKey": "methodology",
+      "role": "guide",
+      "title": "Local Video Upscaling Methodology: Does Data Leave?",
+      "description": "We ran a licensed clip through 720p upscaling and export with the network log open. See what left the browser, and how to repeat the check with your own clip.",
+      "index": true,
+      "navLabel": "Methodology",
+      "lastModified": "2026-12-20",
+      "canonical": "/methodology/"
     }
   ],
   "nav": [
@@ -276,6 +287,10 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "Methodology",
+      "href": "/methodology/"
     }
   ],
   "navGroups": [],
@@ -1450,6 +1465,10 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
+        },
+        {
+          "label": "Methodology",
+          "href": "/methodology/"
         }
       ]
     },
