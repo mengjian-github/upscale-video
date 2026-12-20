@@ -11,8 +11,31 @@ import { shareCard } from "../lib/share-card";
 // stays pinned and only reads the map.
 import { nativeRoutes } from "./native/registry";
 
-// One reload when a hashed chunk from the page's deploy is gone. The next deploy keeps those files; this covers the open tab.
-const CHUNK_RELOAD_SCRIPT = `(function(){try{var k="shipsite-chunk-reload:"+location.pathname;function once(){try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){return}location.reload()}addEventListener("error",function(e){var t=e.target;if(!t||(t.tagName!=="SCRIPT"&&t.tagName!=="LINK"))return;if(String(t.src||t.href||"").indexOf("/_next/static/")>=0)once()},true);addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.name==="ChunkLoadError"||/ChunkLoadError|Loading chunk .+ failed/.test(String((r&&r.message)||r))))once()})}catch(e){}})();`;
+// When a hashed chunk from the page's deploy is gone, keep the visitor's work:
+// inputs/actions are captured before any handler runs, a chunk failure offers a
+// no-reload retry, and only an initial load (nothing captured yet) auto-reloads once.
+const CHUNK_RELOAD_SCRIPT = `(function(){try{
+var rk="shipsite-chunk-reload:"+location.pathname,wk="shipsite-work:"+location.pathname,failed=[];
+function remember(){try{var f=document.querySelector("main form")||document.querySelector("form");if(!f)return;var d={},els=f.querySelectorAll("input,textarea,select");for(var i=0;i<els.length;i++){var el=els[i],key=el.name||el.id;if(!key)continue;d[key]=el.type==="file"?((el.files&&el.files.length)?el.files[0].name:""):el.value}sessionStorage.setItem(wk,JSON.stringify({at:Date.now(),data:d}))}catch(e){}}
+["input","change","paste","drop"].forEach(function(t){addEventListener(t,remember,{capture:true,passive:true})});
+function hasWork(){try{return !!sessionStorage.getItem(wk)}catch(e){return false}}
+function initial(){try{return !hasWork()&&!window.__shipsiteReady}catch(e){return false}}
+function reloadOnce(){try{if(sessionStorage.getItem(rk))return;sessionStorage.setItem(rk,"1")}catch(e){}location.reload()}
+function notice(){
+ try{if(document.getElementById("shipsite-chunk-notice"))return;var b=document.createElement("div");b.id="shipsite-chunk-notice";
+ b.style.cssText="position:fixed;left:16px;bottom:16px;z-index:99999;background:#101d44;color:#fff;padding:12px 16px;border-radius:12px;font:14px/1.4 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.25);display:flex;gap:12px;align-items:center;flex-wrap:wrap";
+ var s=document.createElement("span");s.textContent="Part of the page failed to load. Your inputs are saved.";
+ var r=document.createElement("button");r.type="button";r.textContent="Retry";r.style.cssText="background:#314fdb;color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:600;cursor:pointer";
+ r.addEventListener("click",function(){var ok=false;failed.forEach(function(u){var el=document.querySelector('script[src="'+u+'"],link[href="'+u+'"]');if(el){el.parentNode.replaceChild(el.cloneNode(),el);ok=true}});window.__shipsiteChunkRetry=true;if(ok){setTimeout(function(){if(!window.__shipsiteChunkOk)location.reload()},4000)}else{location.reload()}});
+ var rl=document.createElement("button");rl.type="button";rl.textContent="Reload page";rl.style.cssText="background:transparent;color:#cdd8f5;border:1px solid #4a5c8f;border-radius:8px;padding:8px 14px;cursor:pointer";
+ rl.addEventListener("click",function(){location.reload()});
+ b.appendChild(s);b.appendChild(r);b.appendChild(rl);document.body.appendChild(b);
+}catch(e){reloadOnce()}}
+function onFail(src){if(initial()){reloadOnce();return}if(src)failed.push(src);notice()}
+addEventListener("error",function(e){var t=e.target;if(!t||(t.tagName!=="SCRIPT"&&t.tagName!=="LINK"))return;var u=String(t.src||t.href||"");if(u.indexOf("/_next/static/")>=0)onFail(u)},true);
+addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.name==="ChunkLoadError"||/ChunkLoadError|Loading chunk .+ failed/.test(String((r&&r.message)||r))))onFail(r&&r.message&&/"([^"]*\\/_next\\/static\\/[^"]+)"/.test(String(r.message))?RegExp.$1:"")});
+addEventListener("load",function(){setTimeout(function(){window.__shipsiteReady=true},1500)});
+}catch(e){}})();`;
 
 function isPlaceholderHost(host: string): boolean {
   return /\.example(?:\.com)?$/i.test(host) || host.endsWith(".example");
