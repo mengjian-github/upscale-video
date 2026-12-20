@@ -176,6 +176,24 @@ async function eventPost(request, env) {
   const name = typeof body?.name === "string" ? body.name.slice(0, 64) : "";
   const path = typeof body?.path === "string" ? body.path.slice(0, 256) : "";
   if (!name || !path) return j(400, { error: "invalid_input" });
+  // Aggregate measurement: no browser identifiers or server-only events.
+  if (request.headers.get("Sec-GPC") === "1" || request.headers.get("DNT") === "1" ||
+      /^(visit|checkout_started|checkout_completed|purchase|refund)$/.test(name)) {
+    return new Response(null, { status: 204 });
+  }
+  const input = body.props ?? {};
+  const props = {};
+  if (typeof input.site_version_id === "string" && /^ver_[a-zA-Z0-9_.-]{1,124}$/.test(input.site_version_id)) {
+    props.site_version_id = input.site_version_id;
+  }
+  if (name === "page_view" && typeof input.entrance === "boolean") props.entrance = input.entrance;
+  if (input.probe === 1) props.probe = 1;
+  for (const key of ["probe", "retry"]) {
+    if (typeof input[key] === "boolean") props[key] = input[key];
+  }
+  for (const key of ["referrer", "utm_source", "utm_medium", "utm_campaign", "utm_content", "reason", "tool_id", "plan_id", "offer_id", "moment", "surface", "variant", "format"]) {
+    if (typeof input[key] === "string" && /^[a-zA-Z0-9_.:-]{1,128}$/.test(input[key])) props[key] = input[key];
+  }
   try {
     await env.DB.prepare(
       "INSERT INTO shipsite_event_counts (name, path, n) VALUES (?, ?, 1) ON CONFLICT(name, path) DO UPDATE SET n = n + 1"
@@ -183,8 +201,8 @@ async function eventPost(request, env) {
     // The event record QA reads: one row per reported event, id "evt_" + 16 hex.
     await env.DB.prepare(
       "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES ('evt_' || lower(hex(randomblob(8))), ?, ?, ?, ?, ?)"
-    ).bind(name, path, JSON.stringify(body.props ?? {}), new Date().toISOString(), typeof body.sid === "string" ? body.sid.slice(0, 64) : "").run();
-    if (name === 'page_view' && body.props?.entrance === true && !body.props.probe) {
+    ).bind(name, path, JSON.stringify(props), new Date().toISOString(), "").run();
+    if (name === 'page_view' && props.entrance === true && !input.probe) {
       await env.DB.prepare("INSERT INTO shipsite_event_counts (name,path,n) VALUES ('visit',?,1) ON CONFLICT(name,path) DO UPDATE SET n=n+1").bind(path).run();
     }
   } catch (err) {
