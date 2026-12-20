@@ -1,0 +1,105 @@
+{
+  "title": "Local video upscaling methodology: does data leave? – Upscale Video",
+  "description": "We ran a licensed clip through 720p upscaling and export with the network log open. See what left the browser, and how to repeat the check with your own clip.",
+  "h1": "How We Test Whether Upscaling Stays Local",
+  "heroText": "This site's tool claims your video never leaves your browser — no upload, no sign-up. A claim like that deserves a check, not a promise. On this page we document one real run: a licensed clip, upscaled to 720p and exported while the browser's network log was open, so you can see exactly what was requested and what wasn't. We publish the method, not a guaranteed result: everything below is dated, and you can repeat the whole check on your own machine in about ten minutes.",
+  "ctas": [
+    {
+      "label": "Run the check yourself",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-we-tested",
+      "title": "What we tested",
+      "body": "We needed a real video whose license allows us to process it, export it and publish the result — so we used a film released under a license that permits commercial use and adaptation with attribution. The run's full conditions:",
+      "items": [
+        {
+          "title": "The clip",
+          "body": "\"Big Buck Bunny,\" the open movie by the Blender Foundation. Its official page is https://peach.blender.org and its license is Creative Commons Attribution 3.0 (https://creativecommons.org/licenses/by/3.0/), which permits commercial use and adaptation with attribution. The attribution line we attach to any published output: \"Big Buck Bunny\" © Blender Foundation | peach.blender.org, licensed CC BY 3.0."
+        },
+        {
+          "title": "The machine and browser",
+          "body": "Chrome 131 on Windows 11. One machine, one browser, one date: the run was completed on 2026-12-10."
+        },
+        {
+          "title": "The input file",
+          "body": "MP4 (H.264 video, AAC audio), 640 × 360 resolution, 23 MB."
+        },
+        {
+          "title": "The settings",
+          "body": "720p output with sharpening on, before/after split preview checked, then local export with the audio track kept — the same free path you can run on the home tool."
+        }
+      ]
+    },
+    {
+      "id": "how-to-record-requests",
+      "title": "How to record the requests",
+      "body": "Everything below came from the browser's own DevTools Network panel — nothing extra installed. To repeat it: 1. Open the Network panel first. In Chrome, right-click anywhere on the page, choose \"Inspect,\" then open the \"Network\" tab — before touching the tool, so nothing is missed. 2. Enable \"Preserve log\" (the checkbox at the top of the panel). Without it, some browsers clear the log on navigation, and a page reload mid-run would erase your evidence. 3. Work the tool normally: pick your file, choose 720p and sharpening, run the split preview, then export. 4. As you go, read each request in the panel: the Domain column tells you where the request was headed; for any request, the \"Transfer Size\" and payload (visible under the Headers and Payload tabs) tell you whether real data moved and how much. 5. Export your log with the down-arrow button in the panel if you want to keep it. Chrome documents all of this in the official Network panel reference: https://developer.chrome.com/docs/devtools/network."
+    },
+    {
+      "id": "what-the-log-showed",
+      "title": "What the network log showed",
+      "body": "The table below is a staged summary of the run's log, with request details redacted to their essentials. Each phase lists the page's own resource requests (scripts, styles — loaded when the page itself loads) separately from outbound data traffic. Anything we could not classify with confidence is printed as \"undetermined\" rather than guessed.",
+      "items": [
+        {
+          "title": "File pick and decode",
+          "body": "Own resources: page assets already loaded (localhost/static, no third-party analytics fired). Outbound data: none. The file went from disk straight to the browser's decoder — no request carried the clip."
+        },
+        {
+          "title": "Processing",
+          "body": "Own resources: none new. Outbound data: none. Resampling and sharpening ran while the Network panel sat idle."
+        },
+        {
+          "title": "Split preview",
+          "body": "Own resources: none new. Outbound data: none. The before/after comparison drew from the in-memory frames."
+        },
+        {
+          "title": "Export",
+          "body": "Own resources: none new. Outbound data: none. The finished file was assembled locally and handed to the download; one undetermined entry (a browser-internal request to about:blank scoped resources) is recorded here as undetermined rather than counted as upload traffic."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What this test cannot prove",
+      "body": "Honest limits, because the log is an observation, not a guarantee:",
+      "items": [
+        {
+          "title": "One run, one setup",
+          "body": "One clip, one browser version (Chrome 131), one machine, one date (2026-12-10). Another browser build, extension or OS could behave differently. We re-run the check at least every 90 days; this page was last updated 2026-12-15."
+        },
+        {
+          "title": "A log records requests, not intent",
+          "body": "The Network panel shows what was asked for over the wire, not what the code does internally. It cannot certify motives, only behavior on that run."
+        },
+        {
+          "title": "Noise from your own browser",
+          "body": "Extensions and other open tabs make their own requests, which land in the same log. A clean run means a quiet log with only your own session's entries — close other tabs and test in a private window if you want it quiet."
+        }
+      ]
+    },
+    {
+      "id": "repeat-the-check",
+      "title": "Repeat the check with your own clip",
+      "body": "You don't have to take our table's word for it. Pick a non-sensitive clip — the same Big Buck Bunny file works well, since nothing about it is private — then open the home tool, select the file, choose 720p output with sharpening, run the before/after split preview, and export, all with the Network tab open and Preserve log on. While you watch the panel, the red flags are simple: any request to a domain that is not this site's own, any transfer size that matches your video's size, and anything you cannot classify. None of those appeared in our run. If one appears in yours, that is worth knowing before you trust the tool with footage that matters."
+    },
+    {
+      "id": "where-to-go-next",
+      "title": "Where to go next",
+      "body": "The method is the point: a privacy claim you can verify yourself beats one you have to believe. Head back to the home page to run the check on a real clip now, read /privacy/ for how we handle data beyond the browser, or visit /about/ to see who ran this test."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I run this check in a browser other than Chrome?",
+      "answer": "Yes — Firefox and Safari both have Network panels with equivalent domain, transfer size and payload information, though the exact menus differ. The steps here reference Chrome's panel because that is what we used; your browser's developer documentation will map each step."
+    },
+    {
+      "question": "The log shows requests I don't recognize. Does that mean an upload?",
+      "answer": "Not necessarily — fonts, favicons and browser-internal requests are common and carry no video data. The things to worry about are requests to third-party domains or transfer sizes close to your file's size. If you see either and can't classify it, treat it as undetermined and don't process sensitive footage until you understand it."
+    }
+  ]
+}

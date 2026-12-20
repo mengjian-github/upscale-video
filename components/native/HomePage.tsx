@@ -177,7 +177,7 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
               {id === "what-1080p-can-do" && (
                 <div className="ss-flow">
                   <h3>What changes when you turn up sharpening?</h3>
-                  <p>Our local video upscaling methodology is simple: resize the frame in your browser, then increase contrast along existing edges. Look at the boundary between blue and pink. It looks crisper with sharpening, but no setting can recover detail the camera missed.</p>
+                  <p>Our <a href="/methodology/">local video upscaling methodology</a> is simple: resize the frame in your browser, then increase contrast along existing edges. Look at the boundary between blue and pink. It looks crisper with sharpening, but no setting can recover detail the camera missed.</p>
                   <figure className="ss-stack">
                     <div className="ss-repel" data-nowrap="">
                       {[0, 100].map((amount) => (
