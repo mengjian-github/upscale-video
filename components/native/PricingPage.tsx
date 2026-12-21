@@ -138,7 +138,7 @@ export default function PricingPage({ route, content, config }: Props) {
                   {comparison.table.rows.map((row) => (
                     <tr key={row.recordKey}>
                       {row.cells.map((cell, i) =>
-                        i === 0 ? <th scope="row" key={i}>{cell}</th> : <td key={i}>{displayCell(row.recordKey, i, cell)}</td>
+                        i === 0 ? <th scope="row" key={i}>{cell}</th> : <td key={i}>{cell}</td>
                       )}
                     </tr>
                   ))}
