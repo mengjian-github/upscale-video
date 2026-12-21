@@ -6,692 +6,396 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Upscale Video – Free Browser Video Upscaler, No Upload",
-    "description": "Upscale video in your browser free: resize to 720p or 1080p with adjustable sharpening, keep the audio, export MP4 or WebM. No upload, no account, no watermark.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Upscale Video",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "9b49b2c534e3c1c86e7040943793375cfa4d09a9a1512cdefb4646a4061936ce",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:7f1ec2c6ab028680fb3fe594ac3a5b2be2632f559cf6926ed390313128e0428d",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-21"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "Pricing – Free Local Upscaling, Pro and Studio AI Plans",
-    "description": "The browser upscaler is free with no upload. AI plans add cloud seconds for 4K, 60fps and batch upscaling: Pro $15/mo, Studio $40/mo, or a $19 one-time pack.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Pricing",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "3184c56d8a69ef916ae0e9ff5f9573a7178cd84bb79f121a3bcad258e641262f",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:47a7b01753132b870e62f3a85cb61b43384e8d012e1516416ebd368fb86380fc",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-21"
-  },
-  {
-    "path": "/methodology/",
-    "contentKey": "methodology",
-    "title": "Local Video Upscaling Methodology: Does Data Leave? – Upscale Video",
-    "description": "How Upscale Video upscales a clip in your browser: local processing step by step, what never leaves your device on the free path, and when paid cloud upscaling is worth it.",
-    "index": true,
-    "canonical": "/methodology/",
-    "navLabel": "Methodology",
-    "role": "guide",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/methodology/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "501e3b5ab621c51152d26fd57ccbee48cbf08faa8473931992557ff75d221860",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:d3774d2bd2dc770aef9dc3ec8faef238b40e52a98c4d8086302f75a54f20732f",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-21"
-  },
-  {
-    "path": "/about/",
-    "contentKey": "about",
-    "title": "About Upscale Video",
-    "description": "Who runs Upscale Video, how the browser tool makes a result, and what it deliberately does not do.",
-    "index": false,
-    "canonical": "/about/",
-    "navLabel": "About",
-    "role": "about",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/about/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "ca7d2add4c91339ee7f4672cb80af485ea5840d327fe454753f2a3c0297a5df8",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:6a7d576a7a8bbfc2c7ff88f90b31974c20f82a64b02ec6de21a49ba26228c731",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-21"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact Upscale Video",
-    "description": "Write to the owner of Upscale Video about a wrong result, billing, privacy or a missing feature, and what to include so it can be acted on.",
-    "index": false,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "9471112635770e73ecef6dd36276d8eb90c0fbdc401e0c136c4796a738f7a7e0",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:dc254021ab38124df7b69946416f91997bc89c5261f9761f111eb100ad779205",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-21"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Privacy Policy – Upscale Video",
-    "description": "What Upscale Video collects: nothing for the free local path, a contact message when you write, and payment records handled by Stripe for paid plans.",
-    "index": false,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:788ec395f2aa8dfa18900c19c72a8171f6d03df81ec799b320346ce58efaf582",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-21"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Terms of Service – Upscale Video",
-    "description": "The terms of Upscale Video: use the free local tool freely, buy cloud seconds on the paid plans, and keep the rights to your own footage.",
-    "index": false,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:254041147f6745ca2e745dec020a79882d1590361f2ac6b1429f21efc5a66c6d",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-21"
-  },
-  {
-    "path": "/refund-policy/",
-    "contentKey": "refund-policy",
-    "title": "Refund Policy – Upscale Video",
-    "description": "When Upscale Video refunds a plan or pack, how cancellation works, and how to request your refund.",
-    "index": false,
-    "canonical": "/refund-policy/",
-    "navLabel": "Refund Policy",
-    "role": "legal",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:3152a3c88a98ea69dd21239c228eed6860947216315be022f8c32628b2e16b0c",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-21"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Cookie Policy – Upscale Video",
-    "description": "The cookies Upscale Video sets: nothing for browsing, a session cookie only for paid checkout, and no advertising or tracking cookies.",
-    "index": false,
-    "canonical": "/cookies/",
-    "navLabel": "Cookies",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:9c2af35fb890fca4f6a59992b60db950acf64524a207593f78b5128f566d63bd",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-21"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "Request a Refund – Upscale Video",
-    "description": "Bought cloud AI seconds on Upscale Video? Send a refund request with your order details and we review it against the refund policy.",
-    "index": false,
-    "canonical": "/refund/",
-    "navLabel": "Request a Refund",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:dbaf4426d234b27ec638caad48fba8896bd439f6560c5a23cc49e576748e0724",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-21"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Upscale Video – Free Browser Video Upscaler, No Upload",
+      "description": "Upscale video in your browser free: resize to 720p or 1080p with adjustable sharpening, keep the audio, export MP4 or WebM. No upload, no account, no watermark.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Upscale Video",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "9b49b2c534e3c1c86e7040943793375cfa4d09a9a1512cdefb4646a4061936ce",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:7f1ec2c6ab028680fb3fe594ac3a5b2be2632f559cf6926ed390313128e0428d",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-21"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Pricing – Free Local Upscaling, Pro and Studio AI Plans",
+      "description": "The browser upscaler is free with no upload. AI plans add cloud seconds for 4K, 60fps and batch upscaling: Pro $15/mo, Studio $40/mo, or a $19 one-time pack.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "3184c56d8a69ef916ae0e9ff5f9573a7178cd84bb79f121a3bcad258e641262f",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:47a7b01753132b870e62f3a85cb61b43384e8d012e1516416ebd368fb86380fc",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-21"
+    },
+    {
+      "path": "/methodology/",
+      "contentKey": "methodology",
+      "title": "Local Video Upscaling Methodology: Does Data Leave? – Upscale Video",
+      "description": "How Upscale Video upscales a clip in your browser: local processing step by step, what never leaves your device on the free path, and when paid cloud upscaling is worth it.",
+      "index": true,
+      "canonical": "/methodology/",
+      "navLabel": "Methodology",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/methodology/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "501e3b5ab621c51152d26fd57ccbee48cbf08faa8473931992557ff75d221860",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:d3774d2bd2dc770aef9dc3ec8faef238b40e52a98c4d8086302f75a54f20732f",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-21"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "title": "About Upscale Video",
+      "description": "Who runs Upscale Video, how the browser tool makes a result, and what it deliberately does not do.",
+      "index": false,
+      "canonical": "/about/",
+      "navLabel": "About",
+      "role": "about",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/about/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "ca7d2add4c91339ee7f4672cb80af485ea5840d327fe454753f2a3c0297a5df8",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:6a7d576a7a8bbfc2c7ff88f90b31974c20f82a64b02ec6de21a49ba26228c731",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-21"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact Upscale Video",
+      "description": "Write to the owner of Upscale Video about a wrong result, billing, privacy or a missing feature, and what to include so it can be acted on.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "9471112635770e73ecef6dd36276d8eb90c0fbdc401e0c136c4796a738f7a7e0",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:dc254021ab38124df7b69946416f91997bc89c5261f9761f111eb100ad779205",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-21"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy – Upscale Video",
+      "description": "What Upscale Video collects: nothing for the free local path, a contact message when you write, and payment records handled by Stripe for paid plans.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:788ec395f2aa8dfa18900c19c72a8171f6d03df81ec799b320346ce58efaf582",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-21"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Service – Upscale Video",
+      "description": "The terms of Upscale Video: use the free local tool freely, buy cloud seconds on the paid plans, and keep the rights to your own footage.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:254041147f6745ca2e745dec020a79882d1590361f2ac6b1429f21efc5a66c6d",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-21"
+    },
+    {
+      "path": "/refund-policy/",
+      "contentKey": "refund-policy",
+      "title": "Refund Policy – Upscale Video",
+      "description": "When Upscale Video refunds a plan or pack, how cancellation works, and how to request your refund.",
+      "index": false,
+      "canonical": "/refund-policy/",
+      "navLabel": "Refund Policy",
+      "role": "legal",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:3152a3c88a98ea69dd21239c228eed6860947216315be022f8c32628b2e16b0c",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-21"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookie Policy – Upscale Video",
+      "description": "The cookies Upscale Video sets: nothing for browsing, a session cookie only for paid checkout, and no advertising or tracking cookies.",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "Cookies",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:9c2af35fb890fca4f6a59992b60db950acf64524a207593f78b5128f566d63bd",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-21"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Request a Refund – Upscale Video",
+      "description": "Bought cloud AI seconds on Upscale Video? Send a refund request with your order details and we review it against the refund policy.",
+      "index": false,
+      "canonical": "/refund/",
+      "navLabel": "Request a Refund",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:dbaf4426d234b27ec638caad48fba8896bd439f6560c5a23cc49e576748e0724",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-21"
+    }
+  ],
   "nav": [
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  },
-  {
-    "label": "Methodology",
-    "href": "/methodology/"
-  }
-],
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    },
+    {
+      "label": "Methodology",
+      "href": "/methodology/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#edf1f4",
-  "surface": "#ffffff",
-  "text": "#161c24",
-  "accent": "#1453b8",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "Full-width optical workbench hero on a deep cinema-slate sta",
-  "navigationModel": "White optical header: split-frame SVG mark and wordmark on t",
-  "heroComposition": "Deep cinema-slate (#182635) first-screen stage holding only",
-  "radiusFamily": "14px workbench and plan cards, 10px viewport and dropzone we",
-  "buttonGeometry": "52px primary solid signal-blue button with white label, 44px",
-  "surfaceTreatment": "Flat tonal layering only: cinema-slate #182635 stage - miner",
-  "backgroundTexture": "none — pure tonal layering without paper grain, grids, or gr",
-  "dataDisplay": "Tabular numerals for resolutions (360p - 1080p), durations,",
-  "iconLanguage": "20px grid, 2px rounded strokes strictly for functional cues",
-  "sectionSequence": [
-    "header",
-    "tool-stage",
-    "short-answer",
-    "pipeline-and-limits",
-    "sharpening-spread",
-    "two-lane-comparison",
-    "faq",
-    "closing-action",
-    "footer"
-  ],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "Split-curtain divider tracks pointer and keyboard drags with",
-    "Primary button deepens on hover (140ms) and steps down 1px o",
-    "Export progress bar fills smoothly in place while Cancel rem"
-  ],
-  "typeScale": 1.5,
-  "headingWeight": 600,
-  "headingCase": "none",
-  "contentMeasure": 72,
-  "maxWidth": 1200,
-  "colors": {
     "background": "#edf1f4",
     "surface": "#ffffff",
     "text": "#161c24",
     "accent": "#1453b8",
-    "secondary": "#182635",
-    "gradient": {
-      "angle": 165,
-      "from": "#d3deed",
-      "to": "#acc2e2"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "Full-width optical workbench hero on a deep cinema-slate sta",
+    "navigationModel": "White optical header: split-frame SVG mark and wordmark on t",
+    "heroComposition": "Deep cinema-slate (#182635) first-screen stage holding only",
+    "radiusFamily": "14px workbench and plan cards, 10px viewport and dropzone we",
+    "buttonGeometry": "52px primary solid signal-blue button with white label, 44px",
+    "surfaceTreatment": "Flat tonal layering only: cinema-slate #182635 stage - miner",
+    "backgroundTexture": "none — pure tonal layering without paper grain, grids, or gr",
+    "dataDisplay": "Tabular numerals for resolutions (360p - 1080p), durations,",
+    "iconLanguage": "20px grid, 2px rounded strokes strictly for functional cues",
+    "sectionSequence": [
+      "header",
+      "tool-stage",
+      "short-answer",
+      "pipeline-and-limits",
+      "sharpening-spread",
+      "two-lane-comparison",
+      "faq",
+      "closing-action",
+      "footer"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "Split-curtain divider tracks pointer and keyboard drags with",
+      "Primary button deepens on hover (140ms) and steps down 1px o",
+      "Export progress bar fills smoothly in place while Cancel rem"
+    ],
+    "typeScale": 1.5,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 72,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#edf1f4",
+      "surface": "#ffffff",
+      "text": "#161c24",
+      "accent": "#1453b8",
+      "secondary": "#182635",
+      "gradient": {
+        "angle": 165,
+        "from": "#d3deed",
+        "to": "#acc2e2"
+      },
+      "font": "'Source Sans 3', system-ui, -apple-system, sans-serif",
+      "headingFont": "'IBM Plex Sans', system-ui, -apple-system, sans-serif"
     },
-    "font": "'Source Sans 3', system-ui, -apple-system, sans-serif",
-    "headingFont": "'IBM Plex Sans', system-ui, -apple-system, sans-serif"
-  },
-  "variantDefaults": {
-    "hero": "Tool home renders one compact single-line H1 in IBM Plex San",
-    "tool": "One full-width bounded white workbench (#FFFFFF) spanning th",
-    "primary": "52px solid signal-blue (#1453B8) button with white label, 8p",
-    "secondary": "44px white button with 2px cinema-slate (#182635) border; sh",
-    "actions": "Closing section carries one underlined verb link pointing to",
-    "faq": "Single-column stacked disclosure with question above answer,"
-  },
-  "aestheticDirection": "broadcast optical calibration bench",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1.4,
-      "section": 1.6
+    "variantDefaults": {
+      "hero": "Tool home renders one compact single-line H1 in IBM Plex San",
+      "tool": "One full-width bounded white workbench (#FFFFFF) spanning th",
+      "primary": "52px solid signal-blue (#1453B8) button with white label, 8p",
+      "secondary": "44px white button with 2px cinema-slate (#182635) border; sh",
+      "actions": "Closing section carries one underlined verb link pointing to",
+      "faq": "Single-column stacked disclosure with question above answer,"
     },
-    "displayFloorBoost": 1.05,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 0.9,
-      "distance": 0.85,
-      "ease": "cubic-bezier(0.25, 0.8, 0.25, 1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "Keep your clip on your own device.",
-    "lede": "Upscale video to 720p or 1080p in your browser with sharpening, before/after split preview, and audio kept — no upload or account."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+    "aestheticDirection": "broadcast optical calibration bench",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.4,
+        "section": 1.6
       },
-      {
-        "type": "tool",
-        "emphasis": "lead",
-        "capability": "local-video-upscaler"
-      },
-      {
-        "type": "stack",
-        "variant": "cinema-slate-stage",
-        "children": [
-          {
-            "type": "hero",
-            "variant": "compact-tool-title",
-            "emphasis": "lead"
-          },
-          {
-            "type": "toast",
-            "variant": "workbench-status-line"
-          }
-        ]
-      },
-      {
-        "type": "prose",
-        "variant": "short-answer-under-tool",
-        "source": "tool"
-      },
-      {
-        "type": "row",
-        "variant": "pipeline-rail-spread",
-        "children": [
-          {
-            "type": "steps",
-            "source": "how-it-works",
-            "span": 7
-          },
-          {
-            "type": "aside",
-            "span": 5,
-            "children": [
-              {
-                "type": "cards",
-                "source": "limits"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "variant": "sharpening-editorial-spread",
-        "children": [
-          {
-            "type": "media",
-            "source": "sharpening",
-            "span": 5
-          },
-          {
-            "type": "prose",
-            "source": "sharpening",
-            "span": 7
-          }
-        ]
-      },
-      {
-        "type": "stack",
-        "variant": "two-lane-comparison-band",
-        "children": [
-          {
-            "type": "prose",
-            "source": "local-vs-ai"
-          },
-          {
-            "type": "table",
-            "source": "local-vs-ai",
-            "mobilePresentation": "cards"
-          }
-        ]
-      },
-      {
-        "type": "faq",
-        "variant": "optical-disclosure-list"
-      },
-      {
-        "type": "actions",
-        "variant": "closing-underlined-verb",
-        "source": "get-started"
-      },
-      {
-        "type": "footer"
+      "displayFloorBoost": 1.05,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.9,
+        "distance": 0.85,
+        "ease": "cubic-bezier(0.25, 0.8, 0.25, 1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav",
-          "variant": "white-optical-header"
-        },
-        {
-          "type": "stack",
-          "variant": "cinema-slate-pricing-stage",
-          "children": [
-            {
-              "type": "hero",
-              "variant": "compact-pricing-title",
-              "emphasis": "lead"
-            },
-            {
-              "type": "cards",
-              "variant": "four-column-plan-spread",
-              "source": "plans"
-            }
-          ]
-        },
-        {
-          "type": "table",
-          "variant": "plan-comparison-table",
-          "source": "comparison",
-          "mobilePresentation": "cards"
-        },
-        {
-          "type": "faq",
-          "variant": "optical-disclosure-list"
-        },
-        {
-          "type": "footer",
-          "variant": "cinema-slate-footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Keep your clip on your own device.",
+      "lede": "Upscale video to 720p or 1080p in your browser with sharpening, before/after split preview, and audio kept — no upload or account."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/methodology/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav",
-          "variant": "white-optical-header"
-        },
-        {
-          "type": "stack",
-          "variant": "cinema-slate-editorial-header",
-          "children": [
-            {
-              "type": "hero",
-              "variant": "compact-page-title",
-              "emphasis": "lead"
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "variant": "method-pipeline-spread",
-          "children": [
-            {
-              "type": "steps",
-              "source": "how-it-works",
-              "span": 7
-            },
-            {
-              "type": "aside",
-              "span": 5,
-              "children": [
-                {
-                  "type": "cards",
-                  "source": "what-stays-local"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "cards",
-          "variant": "honest-limits-rows",
-          "source": "limits"
-        },
-        {
-          "type": "table",
-          "variant": "two-lane-comparison-table",
-          "source": "when-cloud",
-          "mobilePresentation": "cards"
-        },
-        {
-          "type": "actions",
-          "variant": "closing-underlined-verb",
-          "source": "back-to-tool"
-        },
-        {
-          "type": "footer",
-          "variant": "cinema-slate-footer"
-        }
-      ]
-    }
-  },
-  "/about/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav",
-          "variant": "white-optical-header"
-        },
-        {
-          "type": "stack",
-          "variant": "cinema-slate-editorial-header",
-          "children": [
-            {
-              "type": "hero",
-              "variant": "compact-page-title",
-              "emphasis": "lead"
-            }
-          ]
-        },
-        {
-          "type": "prose",
-          "variant": "reading-measure-band",
-          "source": "what-this-is"
-        },
-        {
-          "type": "steps",
-          "variant": "numbered-optical-rail",
-          "source": "how-a-result-is-made"
-        },
-        {
-          "type": "cards",
-          "variant": "honest-limits-rows",
-          "source": "what-it-does-not-do"
-        },
-        {
-          "type": "prose",
-          "variant": "reading-measure-band",
-          "source": "who-runs-it"
-        },
-        {
-          "type": "footer",
-          "variant": "cinema-slate-footer"
-        }
-      ]
-    }
-  },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav",
-          "variant": "white-optical-header"
-        },
-        {
-          "type": "stack",
-          "variant": "cinema-slate-editorial-header",
-          "children": [
-            {
-              "type": "hero",
-              "variant": "compact-page-title",
-              "emphasis": "lead"
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "variant": "contact-workbench-spread",
-          "children": [
-            {
-              "type": "aside",
-              "span": 5,
-              "children": [
-                {
-                  "type": "cards",
-                  "source": "what-to-write"
-                },
-                {
-                  "type": "cards",
-                  "source": "what-we-cannot-help"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer",
-          "variant": "cinema-slate-footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -789,434 +493,753 @@
         }
       ]
     }
-  }
-},
-  "capabilities": [],
-  "toolSpecs": [
-  {
-    "id": "local-video-upscaler",
-    "title": "Browser Local Video Upscaler",
-    "jtbd": "Decode the visitor's local video, resample it to 720p or 1080p with adjustable sharpening entirely in their browser, keep the original audio when the export route supports it, and export a playable MP4 or WebM locally with no upload.",
-    "inputs": [
-      {
-        "id": "video",
-        "kind": "file",
-        "label": "Choose a video file",
-        "required": true
-      },
-      {
-        "id": "resolution",
-        "kind": "select",
-        "label": "Target resolution",
-        "required": true,
-        "options": [
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
           {
-            "value": "720p",
-            "label": "720p (HD)"
+            "type": "nav",
+            "variant": "white-optical-header"
           },
           {
-            "value": "1080p",
-            "label": "1080p (Full HD)"
-          }
-        ]
-      },
-      {
-        "id": "sharpening",
-        "kind": "number",
-        "label": "Sharpening"
-      },
-      {
-        "id": "format",
-        "kind": "select",
-        "label": "Export format",
-        "required": true,
-        "options": [
-          {
-            "value": "mp4",
-            "label": "MP4 (H.264)"
-          },
-          {
-            "value": "webm",
-            "label": "WebM (VP9)"
-          }
-        ]
-      }
-    ],
-    "output": {
-      "label": "Upscaled video file",
-      "description": "Locally resampled and sharpened video at 720p or 1080p with original audio retained when supported, verified playable in the preview monitor and downloadable as MP4 or WebM with no watermark."
-    },
-    "acceptance": [
-      {
-        "id": "upscale-720p-export",
-        "given": {
-          "format": "mp4",
-          "resolution": "720p",
-          "sharpening": "30"
-        },
-        "expect": [
-          {
-            "kind": "non-empty"
-          },
-          {
-            "kind": "json-has-fields",
-            "fields": [
-              "status",
-              "resolution",
-              "format",
-              "downloadUrl"
+            "type": "stack",
+            "variant": "cinema-slate-pricing-stage",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "compact-pricing-title",
+                "emphasis": "lead"
+              },
+              {
+                "type": "cards",
+                "variant": "four-column-plan-spread",
+                "source": "plans"
+              }
             ]
           },
           {
-            "kind": "contains",
-            "value": "720p"
-          }
-        ],
-        "files": {
-          "video": {
-            "base64": "AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDE=",
-            "mimeType": "video/mp4",
-            "name": "sample.mp4"
-          }
-        }
-      },
-      {
-        "id": "upscale-1080p-webm",
-        "given": {
-          "format": "webm",
-          "resolution": "1080p",
-          "sharpening": "50"
-        },
-        "expect": [
-          {
-            "kind": "non-empty"
+            "type": "table",
+            "variant": "plan-comparison-table",
+            "source": "comparison",
+            "mobilePresentation": "cards"
           },
           {
-            "kind": "contains",
-            "value": "1080p"
+            "type": "faq",
+            "variant": "optical-disclosure-list"
           },
           {
-            "kind": "not-contains",
-            "value": "watermark"
+            "type": "footer",
+            "variant": "cinema-slate-footer"
           }
-        ],
-        "files": {
-          "video": {
-            "base64": "GkXfo59ChoEBQveB",
-            "mimeType": "video/webm",
-            "name": "sample.webm"
-          }
-        }
-      },
-      {
-        "id": "reject-invalid-file",
-        "given": {
-          "sharpening": "42"
-        },
-        "expect": [
-          {
-            "kind": "non-empty"
-          },
-          {
-            "kind": "contains",
-            "value": "MP4"
-          }
-        ],
-        "files": {
-          "video": {
-            "base64": "c2FtcGxlIHRleHQ=",
-            "mimeType": "text/plain",
-            "name": "sample.txt"
-          }
-        }
+        ]
       }
+    },
+    "/methodology/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "white-optical-header"
+          },
+          {
+            "type": "stack",
+            "variant": "cinema-slate-editorial-header",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "compact-page-title",
+                "emphasis": "lead"
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "variant": "method-pipeline-spread",
+            "children": [
+              {
+                "type": "steps",
+                "source": "how-it-works",
+                "span": 7
+              },
+              {
+                "type": "aside",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "cards",
+                    "source": "what-stays-local"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "cards",
+            "variant": "honest-limits-rows",
+            "source": "limits"
+          },
+          {
+            "type": "table",
+            "variant": "two-lane-comparison-table",
+            "source": "when-cloud",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "actions",
+            "variant": "closing-underlined-verb",
+            "source": "back-to-tool"
+          },
+          {
+            "type": "footer",
+            "variant": "cinema-slate-footer"
+          }
+        ]
+      }
+    },
+    "/about/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "white-optical-header"
+          },
+          {
+            "type": "stack",
+            "variant": "cinema-slate-editorial-header",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "compact-page-title",
+                "emphasis": "lead"
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "variant": "reading-measure-band",
+            "source": "what-this-is"
+          },
+          {
+            "type": "steps",
+            "variant": "numbered-optical-rail",
+            "source": "how-a-result-is-made"
+          },
+          {
+            "type": "cards",
+            "variant": "honest-limits-rows",
+            "source": "what-it-does-not-do"
+          },
+          {
+            "type": "prose",
+            "variant": "reading-measure-band",
+            "source": "who-runs-it"
+          },
+          {
+            "type": "footer",
+            "variant": "cinema-slate-footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "white-optical-header"
+          },
+          {
+            "type": "stack",
+            "variant": "cinema-slate-editorial-header",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "compact-page-title",
+                "emphasis": "lead"
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "variant": "contact-workbench-spread",
+            "children": [
+              {
+                "type": "aside",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "cards",
+                    "source": "what-to-write"
+                  },
+                  {
+                    "type": "cards",
+                    "source": "what-we-cannot-help"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer",
+            "variant": "cinema-slate-footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "tool",
+            "emphasis": "lead",
+            "capability": "local-video-upscaler"
+          },
+          {
+            "type": "stack",
+            "variant": "cinema-slate-stage",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "compact-tool-title",
+                "emphasis": "lead"
+              },
+              {
+                "type": "toast",
+                "variant": "workbench-status-line"
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "variant": "short-answer-under-tool",
+            "source": "tool"
+          },
+          {
+            "type": "row",
+            "variant": "pipeline-rail-spread",
+            "children": [
+              {
+                "type": "steps",
+                "source": "how-it-works",
+                "span": 7
+              },
+              {
+                "type": "aside",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "cards",
+                    "source": "limits"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "variant": "sharpening-editorial-spread",
+            "children": [
+              {
+                "type": "media",
+                "source": "sharpening",
+                "span": 5
+              },
+              {
+                "type": "prose",
+                "source": "sharpening",
+                "span": 7
+              }
+            ]
+          },
+          {
+            "type": "stack",
+            "variant": "two-lane-comparison-band",
+            "children": [
+              {
+                "type": "prose",
+                "source": "local-vs-ai"
+              },
+              {
+                "type": "table",
+                "source": "local-vs-ai",
+                "mobilePresentation": "cards"
+              }
+            ]
+          },
+          {
+            "type": "faq",
+            "variant": "optical-disclosure-list"
+          },
+          {
+            "type": "actions",
+            "variant": "closing-underlined-verb",
+            "source": "get-started"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [],
+  "toolSpecs": [
+    {
+      "id": "local-video-upscaler",
+      "title": "Browser Local Video Upscaler",
+      "jtbd": "Decode the visitor's local video, resample it to 720p or 1080p with adjustable sharpening entirely in their browser, keep the original audio when the export route supports it, and export a playable MP4 or WebM locally with no upload.",
+      "inputs": [
+        {
+          "id": "video",
+          "kind": "file",
+          "label": "Choose a video file",
+          "required": true
+        },
+        {
+          "id": "resolution",
+          "kind": "select",
+          "label": "Target resolution",
+          "required": true,
+          "options": [
+            {
+              "value": "720p",
+              "label": "720p (HD)"
+            },
+            {
+              "value": "1080p",
+              "label": "1080p (Full HD)"
+            }
+          ]
+        },
+        {
+          "id": "sharpening",
+          "kind": "number",
+          "label": "Sharpening"
+        },
+        {
+          "id": "format",
+          "kind": "select",
+          "label": "Export format",
+          "required": true,
+          "options": [
+            {
+              "value": "mp4",
+              "label": "MP4 (H.264)"
+            },
+            {
+              "value": "webm",
+              "label": "WebM (VP9)"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "label": "Upscaled video file",
+        "description": "Locally resampled and sharpened video at 720p or 1080p with original audio retained when supported, verified playable in the preview monitor and downloadable as MP4 or WebM with no watermark."
+      },
+      "acceptance": [
+        {
+          "id": "upscale-720p-export",
+          "given": {
+            "format": "mp4",
+            "resolution": "720p",
+            "sharpening": "30"
+          },
+          "expect": [
+            {
+              "kind": "non-empty"
+            },
+            {
+              "kind": "json-has-fields",
+              "fields": [
+                "status",
+                "resolution",
+                "format",
+                "downloadUrl"
+              ]
+            },
+            {
+              "kind": "contains",
+              "value": "720p"
+            }
+          ],
+          "files": {
+            "video": {
+              "base64": "AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDE=",
+              "mimeType": "video/mp4",
+              "name": "sample.mp4"
+            }
+          }
+        },
+        {
+          "id": "upscale-1080p-webm",
+          "given": {
+            "format": "webm",
+            "resolution": "1080p",
+            "sharpening": "50"
+          },
+          "expect": [
+            {
+              "kind": "non-empty"
+            },
+            {
+              "kind": "contains",
+              "value": "1080p"
+            },
+            {
+              "kind": "not-contains",
+              "value": "watermark"
+            }
+          ],
+          "files": {
+            "video": {
+              "base64": "GkXfo59ChoEBQveB",
+              "mimeType": "video/webm",
+              "name": "sample.webm"
+            }
+          }
+        },
+        {
+          "id": "reject-invalid-file",
+          "given": {
+            "sharpening": "42"
+          },
+          "expect": [
+            {
+              "kind": "non-empty"
+            },
+            {
+              "kind": "contains",
+              "value": "MP4"
+            }
+          ],
+          "files": {
+            "video": {
+              "base64": "c2FtcGxlIHRleHQ=",
+              "mimeType": "text/plain",
+              "name": "sample.txt"
+            }
+          }
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Decoding, resizing, sharpening, and encoding run entirely in your browser on your own device. Your video is never uploaded to any server."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Decode the visitor's local video, resample it to 720p or 1080p with adjustable sharpening entirely in their browser, keep the original audio when the export route supports it, and export a playable MP4 or WebM locally with no upload."
     ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Decoding, resizing, sharpening, and encoding run entirely in your browser on your own device. Your video is never uploaded to any server."
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Decode the visitor's local video, resample it to 720p or 1080p with adjustable sharpening entirely in their browser, keep the original audio when the export route supports it, and export a playable MP4 or WebM locally with no upload."],"requiresAuth":true,"requiresBilling":true},
+    "requiresAuth": true,
+    "requiresBilling": true
+  },
   "publicSalesAllowed": true,
-  "freeFirstLaunch": null,
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "abaf223a72031ab2f374005a709b354798feb51980daab5ddd3ecad5c64a724b",
   "assetPlan": [
-  {
-    "path": "/images/handheld-clip-source.jpg",
-    "subject": "Hands holding a smartphone filming a handheld video clip outdoors",
-    "purpose": "",
-    "alt": "Close-up of a creator's hands holding a smartphone to record a handheld video clip.",
-    "source": "https://images.pexels.com/photos/20819874/pexels-photo-20819874.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/phone-screen-while-filming-20819874/",
-    "license": "pexels-license",
-    "attribution": "Artur Stec via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "sharpening",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Unframed column-width photograph seated beside the sharpening explanation on the mineral-grey ground, color-muted slightly toward cool daylight so it sits quiet",
-    "caption": "Handheld footage carries natural sensor noise, which is why sharpening works best when judged live on the split preview."
-  },
-  {
-    "path": "/images/entities/tier-free.svg",
-    "subject": "Free",
-    "purpose": "",
-    "alt": "Free",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "tier-free",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/tier-pro.svg",
-    "subject": "Pro",
-    "purpose": "",
-    "alt": "Pro",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "tier-pro",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/tier-pro-annual.svg",
-    "subject": "Pro yearly",
-    "purpose": "",
-    "alt": "Pro yearly",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "tier-pro-annual",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/tier-studio.svg",
-    "subject": "Studio",
-    "purpose": "",
-    "alt": "Studio",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "tier-studio",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/tier-studio-annual.svg",
-    "subject": "Studio yearly",
-    "purpose": "",
-    "alt": "Studio yearly",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "tier-studio-annual",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/tier-pack-160.svg",
-    "subject": "160 AI Seconds",
-    "purpose": "",
-    "alt": "160 AI Seconds",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "tier-pack-160",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/refund-wrong-charge.svg",
-    "subject": "Wrong or duplicate charge",
-    "purpose": "",
-    "alt": "Wrong or duplicate charge",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "refund-wrong-charge",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/refund-renewal.svg",
-    "subject": "Renewal you meant to cancel",
-    "purpose": "",
-    "alt": "Renewal you meant to cancel",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "refund-renewal",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/refund-cloud-result.svg",
-    "subject": "Cloud result below the plans' promise",
-    "purpose": "",
-    "alt": "Cloud result below the plans' promise",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "refund-cloud-result",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/refund-free-tool.svg",
-    "subject": "Problem with the free local tool",
-    "purpose": "",
-    "alt": "Problem with the free local tool",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "refund-free-tool",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/handheld-clip-source.jpg",
+      "subject": "Hands holding a smartphone filming a handheld video clip outdoors",
+      "purpose": "",
+      "alt": "Close-up of a creator's hands holding a smartphone to record a handheld video clip.",
+      "source": "https://images.pexels.com/photos/20819874/pexels-photo-20819874.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/phone-screen-while-filming-20819874/",
+      "license": "pexels-license",
+      "attribution": "Artur Stec via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "sharpening",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Unframed column-width photograph seated beside the sharpening explanation on the mineral-grey ground, color-muted slightly toward cool daylight so it sits quiet",
+      "caption": "Handheld footage carries natural sensor noise, which is why sharpening works best when judged live on the split preview."
+    },
+    {
+      "path": "/images/entities/tier-free.svg",
+      "subject": "Free",
+      "purpose": "",
+      "alt": "Free",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "tier-free",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/tier-pro.svg",
+      "subject": "Pro",
+      "purpose": "",
+      "alt": "Pro",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "tier-pro",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/tier-pro-annual.svg",
+      "subject": "Pro yearly",
+      "purpose": "",
+      "alt": "Pro yearly",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "tier-pro-annual",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/tier-studio.svg",
+      "subject": "Studio",
+      "purpose": "",
+      "alt": "Studio",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "tier-studio",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/tier-studio-annual.svg",
+      "subject": "Studio yearly",
+      "purpose": "",
+      "alt": "Studio yearly",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "tier-studio-annual",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/tier-pack-160.svg",
+      "subject": "160 AI Seconds",
+      "purpose": "",
+      "alt": "160 AI Seconds",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "tier-pack-160",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/refund-wrong-charge.svg",
+      "subject": "Wrong or duplicate charge",
+      "purpose": "",
+      "alt": "Wrong or duplicate charge",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "refund-wrong-charge",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/refund-renewal.svg",
+      "subject": "Renewal you meant to cancel",
+      "purpose": "",
+      "alt": "Renewal you meant to cancel",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "refund-renewal",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/refund-cloud-result.svg",
+      "subject": "Cloud result below the plans' promise",
+      "purpose": "",
+      "alt": "Cloud result below the plans' promise",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "refund-cloud-result",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/refund-free-tool.svg",
+      "subject": "Problem with the free local tool",
+      "purpose": "",
+      "alt": "Problem with the free local tool",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "refund-free-tool",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root {\n  --background: #EDF1F4;\n  --surface: #FFFFFF;\n  --surface-alt: #F3F5F7;\n  --text: #161C24;\n  --text-muted: #485564;\n  --accent: #1453B8;\n  --on-accent: #FFFFFF;\n  --accent-hover: #0F4196;\n  --accent-active: #0B3275;\n  --secondary: #182635;\n  --secondary-soft: #23364A;\n  --on-secondary: #F8FAFC;\n  --line: #CBD5E1;\n  --radius: 14px;\n  --radius-control: 8px;\n  --font-heading: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;\n  --font-body: 'Source Sans 3', system-ui, -apple-system, sans-serif;\n}\n\nbody {\n  background: var(--background);\n  color: var(--text);\n  font-family: var(--font-body);\n  font-size: 17px;\n  line-height: 1.55;\n}\n\nh1, h2, h3, .ss-brand-name, .ss-price, output {\n  font-family: var(--font-heading);\n  letter-spacing: -0.015em;\n}\n\n.ss-header {\n  background: var(--surface);\n  border-bottom: 1px solid #DCE3EA;\n}\n\n.ss-hero {\n  background: var(--secondary);\n  color: var(--on-secondary);\n}\n\n.ss-hero h1 {\n  color: var(--on-secondary);\n  font-weight: 600;\n  text-wrap: balance;\n}\n\n.ss-tool {\n  background: var(--surface);\n  color: var(--text);\n  border-radius: var(--radius);\n  border: 1px solid #D2DBE4;\n}\n\n.ss-tool-monitor {\n  background: var(--secondary);\n  border-radius: 10px;\n  color: var(--on-secondary);\n  position: relative;\n  overflow: hidden;\n}\n\n.ss-frame-stage {\n  position: relative;\n  background: #101923;\n  border-radius: 8px;\n  overflow: hidden;\n}\n\n.ss-curtain-line {\n  position: absolute;\n  top: 0;\n  bottom: 0;\n  left: 50%;\n  width: 3px;\n  background: #FFFFFF;\n  transform: translateX(-50%);\n  pointer-events: none;\n}\n\n.ss-curtain-grip {\n  position: absolute;\n  top: 50%;\n  left: 50%;\n  transform: translate(-50%, -50%);\n  background: var(--accent);\n  color: #FFFFFF;\n  border: 2px solid #FFFFFF;\n  border-radius: 6px;\n  padding: 6px 10px;\n  font-family: var(--font-heading);\n  font-size: 13px;\n  font-weight: 600;\n}\n\n.ss-corner-tag {\n  position: absolute;\n  top: 10px;\n  background: rgba(16, 25, 35, 0.86);\n  color: #F8FAFC;\n  padding: 4px 10px;\n  border-radius: 6px;\n  font-family: var(--font-heading);\n  font-size: 13px;\n  font-weight: 600;\n}\n\n.ss-drop {\n  background: var(--surface-alt);\n  border: 2px dashed #7D92A8;\n  border-radius: 10px;\n  color: var(--text);\n  transition: background-color 140ms ease, border-color 140ms ease;\n}\n\n.ss-drop:hover {\n  background: #E6EDF4;\n  border-color: var(--secondary);\n}\n\n.ss-drop.is-dragover {\n  background: #E1ECFA;\n  border-style: solid;\n  border-color: var(--accent);\n}\n\n.ss-primary {\n  background: var(--accent);\n  color: #FFFFFF;\n  border-radius: var(--radius-control);\n  border: 2px solid var(--accent);\n  font-family: var(--font-heading);\n  font-weight: 600;\n  transition: background-color 140ms ease, transform 100ms ease;\n}\n\n.ss-primary:hover {\n  background: var(--accent-hover);\n  border-color: var(--accent-hover);\n}\n\n.ss-primary:active {\n  background: var(--accent-active);\n  border-color: var(--accent-active);\n  transform: translateY(1px);\n}\n\n.ss-primary:focus-visible, .ss-secondary:focus-visible, .ss-drop:focus-visible,\n.ss-select:focus-visible, .ss-input:focus-visible, .ss-range:focus-visible {\n  outline: 3px solid var(--accent);\n  outline-offset: 2px;\n}\n\n.ss-primary:disabled, .ss-primary[aria-disabled='true'] {\n  background: #6F8196;\n  border-color: #6F8196;\n  color: #F8FAFC;\n  cursor: not-allowed;\n  transform: none;\n}\n\n.ss-secondary {\n  background: var(--surface);\n  color: var(--secondary);\n  border: 2px solid var(--secondary);\n  border-radius: var(--radius-control);\n  font-family: var(--font-heading);\n  font-weight: 600;\n}\n\n.ss-secondary:hover {\n  background: #E6EDF4;\n}\n\n.ss-secondary:active {\n  background: var(--secondary);\n  color: #FFFFFF;\n}\n\n.ss-secondary:disabled, .ss-secondary[aria-disabled='true'] {\n  border-color: #B0BCC9;\n  color: #7B8B9C;\n  background: #F3F5F7;\n  cursor: not-allowed;\n}\n\n.ss-seg-group {\n  display: inline-flex;\n  background: var(--surface-alt);\n  border: 2px solid #7D92A8;\n  border-radius: var(--radius-control);\n  padding: 2px;\n  gap: 2px;\n}\n\n.ss-seg-group label:hover {\n  background: #E6EDF4;\n}\n\n.ss-seg-group input:checked + label {\n  background: var(--secondary);\n  color: #FFFFFF;\n}\n\n.ss-range {\n  accent-color: var(--accent);\n  cursor: pointer;\n}\n\n.ss-range:hover {\n  accent-color: var(--accent-hover);\n}\n\n.ss-range:disabled {\n  accent-color: #B0BCC9;\n  cursor: not-allowed;\n}\n\n.ss-select, .ss-input {\n  background: var(--surface);\n  color: var(--text);\n  border: 1.5px solid #7D92A8;\n  border-radius: var(--radius-control);\n  font-family: var(--font-body);\n}\n\n.ss-select:hover, .ss-input:hover {\n  border-color: var(--secondary);\n}\n\n.ss-select:focus-visible, .ss-input:focus-visible {\n  border-color: var(--accent);\n}\n\n.ss-select:disabled, .ss-input:disabled {\n  background: var(--background);\n  color: #6B7B8C;\n  cursor: not-allowed;\n}\n\n.ss-progress {\n  background: #CBD5E1;\n  border-radius: 4px;\n  overflow: hidden;\n  height: 8px;\n}\n\n.ss-progress-fill {\n  background: var(--accent);\n  height: 100%;\n}\n\n.ss-tool-status {\n  color: var(--text-muted);\n  font-size: 15px;\n}\n\n.ss-tool-status.is-error {\n  color: #A61E24;\n  font-weight: 600;\n}\n\n.ss-section:nth-of-type(even) {\n  background: var(--surface);\n}\n\n.ss-footer {\n  background: var(--secondary);\n  color: #CBD5E1;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  *, *::before, *::after {\n    transition-duration: 0.01ms !important;\n    animation-duration: 0.01ms !important;\n  }\n}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "local-video-upscaler"
+    "executableCapabilityIds": [
+      "local-video-upscaler"
+    ],
+    "authE2E": true,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;700&display=swap"
   ],
-  "authE2E": true,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;700&display=swap"],
   "ogImage": "/images/handheld-clip-source.jpg",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Product",
-    "links": [
-      {
-        "label": "Upscale Video",
-        "href": "/"
-      },
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      },
-      {
-        "label": "Methodology",
-        "href": "/methodology/"
-      }
-    ]
-  },
-  {
-    "title": "Company",
-    "links": [
-      {
-        "label": "About",
-        "href": "/about/"
-      },
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      }
-    ]
-  },
-  {
-    "title": "Billing",
-    "links": [
-      {
-        "label": "Refund Policy",
-        "href": "/refund-policy/"
-      },
-      {
-        "label": "Request a Refund",
-        "href": "/refund/"
-      }
-    ]
-  },
-  {
-    "title": "Legal",
-    "links": [
-      {
-        "label": "Privacy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookies",
-        "href": "/cookies/"
-      }
-    ]
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "Upscale Video",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "Methodology",
+          "href": "/methodology/"
+        }
+      ]
+    },
+    {
+      "title": "Company",
+      "links": [
+        {
+          "label": "About",
+          "href": "/about/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Billing",
+      "links": [
+        {
+          "label": "Refund Policy",
+          "href": "/refund-policy/"
+        },
+        {
+          "label": "Request a Refund",
+          "href": "/refund/"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Upscale Video is an independent site run by its owner. Free local resizing runs on your own device and is not generative AI; paid Cloud AI plans run cloud inference after entitlement verification.",
+  "analyticsTags": {
+    "ga4": "G-HFSKGYRBT7",
+    "clarity": "ztpubxg0ox",
+    "cloudflare": "67f064e0876b4c34a83310ebf95f9311",
+    "gtm": "GTM-K8WD38CG",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "upscalevideo.org"
+    }
   }
-],
-  "footerNote": "Upscale Video is an independent site run by its owner. Free local resizing runs on your own device and is not generative AI; paid Cloud AI plans run cloud inference after entitlement verification."
 }

@@ -813,13 +813,17 @@ async function aiJobStatus(request, env, id) {
 // GET /api/ai/jobs/:id/source/:token — one-hour token, no session; the
 // only way the provider reads the source object.
 async function aiJobSource(request, env, id, token) {
-  if (!env.DB || !env.VIDEO_BUCKET) return j(503, { error: "storage_unavailable" });
+  // Contract order: look the job up in D1 and validate the one-time token
+  // before any storage is touched, so an unknown job or a bad token is never
+  // answered with a storage error.
+  if (!env.DB) return j(404, { error: "not_found" });
   const job = await env.DB.prepare("SELECT source_key, source_type, source_token_hash, source_token_expires_at FROM ai_jobs WHERE id = ?").bind(id).first();
   if (!job || !job.source_key) return j(404, { error: "not_found" });
   const hash = await hashToken(token || "");
   if (!token || job.source_token_hash !== hash || Number(job.source_token_expires_at) < Date.now()) {
     return j(403, { error: "token_invalid_or_expired" });
   }
+  if (!env.VIDEO_BUCKET) return j(503, { error: "storage_unavailable" });
   if (!(await aiAllow(env, "source:" + id, AI_RATE.source))) return j(429, AI_RATE_LIMITED);
   const object = await env.VIDEO_BUCKET.get(job.source_key);
   if (!object) return j(404, { error: "not_found" });
