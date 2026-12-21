@@ -1,60 +1,33 @@
-import SiteEvents from "../SiteEvents";
-import AccountArea from "../AccountArea";
+import { SiteEvents } from "../SiteEvents";
+import { AccountArea } from "../AccountArea";
+import { usePathname } from "next/navigation";
 import type { SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
 
 const t = uiStringsFor("en");
 
-type NavItem = { label: string; href: string };
-type FooterGroup = { heading: string; links: NavItem[] };
-type ChromeProps = { config: SiteConfig };
+type ChromeProps = {
+  config: SiteConfig;
+  /** Optional; when absent, usePathname() supplies the active path. */
+  currentPath?: string;
+  /** Legacy callers pass the route object; the pathname is read itself. */
+  route?: unknown;
+};
 
-/** The chrome contract's nav, straight from the site's config. */
-const navItems: NavItem[] = [
-  { label: "Pricing", href: "/pricing/" },
-  { label: "Methodology", href: "/methodology/" },
-];
+const isActive = (href: string, path: string) =>
+  href === "/" ? path === "/" : path === href || path.startsWith(href);
 
-const footerGroups: FooterGroup[] = [
-  {
-    heading: undefined,
-    links: [
-      { label: "Upscale Video", href: "/" },
-      { label: "Pricing", href: "/pricing/" },
-      { label: "Methodology", href: "/methodology/" },
-    ]
-  },
-  {
-    heading: undefined,
-    links: [
-      { label: "About", href: "/about/" },
-      { label: "Contact", href: "/contact/" },
-    ]
-  },
-  {
-    heading: undefined,
-    links: [
-      { label: "Refund Policy", href: "/refund-policy/" },
-      { label: "Request a Refund", href: "/refund/" },
-    ]
-  },
-  {
-    heading: undefined,
-    links: [
-      { label: "Privacy", href: "/privacy/" },
-      { label: "Terms", href: "/terms/" },
-      { label: "Cookies", href: "/cookies/" },
-    ]
-  },
-];
-
-const navHref = (item: NavItem) => item.href.endsWith("/") && item.href !== "/" ? item.href : item.href;
-const isActive = (href: string, path: string) => (href === "/" ? path === "/" : path.startsWith(href));
-
-/** The shared header: brand left, links grouped, account and menu at the right. */
-export function SiteHeader({ config }: ChromeProps) {
-  const path = typeof window !== "undefined" ? window.location.pathname : "/";
-  const links = navItems.map((item) => ({
+/** The shared header: brand left, links from config.nav, account and menu at the right. */
+export function SiteHeader({ config, currentPath }: ChromeProps) {
+  const pathname = usePathname();
+  const path =
+    typeof currentPath === "string" && currentPath.length > 0
+      ? currentPath
+      : typeof pathname === "string" && pathname.length > 0
+        ? pathname
+        : "/";
+  const nav = config.nav ?? [];
+  const links = nav.map((item) => ({
     ...item,
     current: isActive(item.href, path),
   }));
@@ -76,7 +49,7 @@ export function SiteHeader({ config }: ChromeProps) {
             <a
               key={link.href}
               className="site-navlink"
-              href={navHref(link)}
+              href={link.href}
               aria-current={link.current ? "page" : undefined}
             >
               {link.label}
@@ -85,7 +58,7 @@ export function SiteHeader({ config }: ChromeProps) {
         </nav>
 
         <div className="site-account">
-          <AccountArea layout="header" />
+          <AccountArea />
         </div>
 
         <button
@@ -105,7 +78,21 @@ export function SiteHeader({ config }: ChromeProps) {
  * The shared footer: the footer groups from config, the smallprint, and
  * SiteEvents (mounted once here so every page carries the kit's events).
  */
-export function SiteFooter({ config }: ChromeProps) {
+export function SiteFooter({ config, currentPath }: ChromeProps) {
+  const pathname = usePathname();
+  const path =
+    typeof currentPath === "string" && currentPath.length > 0
+      ? currentPath
+      : typeof pathname === "string" && pathname.length > 0
+        ? pathname
+        : "/";
+  const groups = (config.footerGroups ?? []).map((group) => ({
+    heading: group.title,
+    links: (group.links ?? []).map((item) => ({
+      ...item,
+      current: isActive(item.href, path),
+    })),
+  }));
   return (
     <footer className="site-footer" data-chrome="footer">
       <div className="site-footer-inner">
@@ -113,7 +100,7 @@ export function SiteFooter({ config }: ChromeProps) {
           <p className="site-footer-name">{config.brandName}</p>
           <p className="site-footer-note">{"Upscale Video is an independent site run by its owner. Free local resizing runs on your own device and is not generative AI; paid Cloud AI plans run cloud inference after entitlement verification."}</p>
         </div>
-        {footerGroups.map((group) => (
+        {groups.map((group) => (
           <nav key={group.heading} className="site-footer-group" aria-label={group.heading}>
             <p className="site-footer-heading">{group.heading}</p>
             <ul className="site-footer-links">
