@@ -1,35 +1,27 @@
 {
-  "title": "Cookie Policy – Upscale Video",
-  "description": "The cookies Upscale Video sets: nothing for browsing, a session cookie only for paid checkout, and no advertising or tracking cookies.",
-  "h1": "Cookie policy",
-  "heroText": "This site keeps cookies to a minimum. Browsing the site, using the free tool and reading these pages sets no cookies at all.",
-  "ctas": [],
+  "key": "cookies",
+  "route": "/cookies/",
+  "title": "Cookie Policy — Upscale Video",
+  "description": "Cookie Policy for Upscale Video: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for Upscale Video. Practices change only after this page is updated.",
+  "ctaLabel": "Contact the operator",
+  "ctaHref": "/contact/",
+  "ctas": [
+    { "label": "Contact the operator", "href": "/contact/" }
+  ],
+  "faq": [],
   "sections": [
     {
-      "id": "what-we-set",
-      "title": "What cookies the site sets",
-      "body": "One purpose only: a session cookie during a paid plan's sign-in and checkout, so the purchase can be completed and your entitlement granted. It is removed when the session ends."
-    },
-    {
-      "id": "what-we-do-not-set",
-      "title": "What is not set",
-      "body": "No advertising cookies, no analytics tracking cookies and no third-party trackers are placed on any page. The free local tool needs no cookie to run, which is consistent with the fact that it never sends your video anywhere."
-    },
-    {
-      "id": "managing",
-      "title": "Managing cookies",
-      "body": "Any browser lets you block or delete cookies in its settings. Blocking the checkout session cookie will prevent a paid purchase from completing, but nothing else on the site depends on cookies."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever added, this policy will be updated first and consent will be collected before they are set."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Cookie Policy – Upscale Video",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Upscale Video",
-      "url": "https://upscalevideo.org/"
-    },
-    "mainEntityOfPage": "https://upscalevideo.org/cookies/"
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-21"
   }
 }

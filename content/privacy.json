@@ -21,6 +21,11 @@
       "body": "When you use a paid plan's cloud upscaling, your input file is sent to the site's server to be processed, because a stronger cloud model runs there rather than on your device. Your input is handled to produce your result and is not used for any other purpose."
     },
     {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control sends the file to that storage when on and keeps it on your device when off, which is the default. Files stored in the cloud are kept only while the job runs and then deleted. Files kept on your device are never uploaded unless that switch is on."
+    },
+    {
       "id": "payments",
       "title": "Payments",
       "body": "Payments for paid plans are handled by Stripe. Card details go to Stripe, not to this site, and this site never sees or stores them. Stripe's own privacy policy governs its processing of your payment data."
