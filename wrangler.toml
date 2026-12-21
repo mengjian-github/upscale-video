@@ -21,8 +21,8 @@ binding = "CF_VERSION_METADATA"
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-e949b7c4-d34-upscale-video.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
-SHIPSITE_PROJECT_ID = "prj_e949b7c4-d34"
 
+SHIPSITE_PROJECT_ID = "prj_e949b7c4-d34"
 [env.preview]
 name = "upscale-video-preview"
 workers_dev = true
@@ -44,22 +44,17 @@ binding = "DB"
 database_name = "upscale-video-db-preview"
 database_id = "b7a8de1d-0288-4c71-b812-29cf5e2ee536"
 
-[[env.preview.r2_buckets]]
-binding = "VIDEO_BUCKET"
-bucket_name = "upscale-video-jobs-preview"
-
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-e949b7c4-d34-upscale-video.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
-SHIPSITE_PROJECT_ID = "prj_e949b7c4-d34"
-# Test-mode prices of this site's own Stripe catalogue (metadata shipsite_project_id).
-STRIPE_PRICE_PRO = "price_1Up6CtGILeKe9UoaOBscBJ1w"
-STRIPE_PRICE_PRO_ANNUAL = "price_1Up6CuGILeKe9Uoatjb6yTl9"
-STRIPE_PRICE_STUDIO = "price_1Up6CwGILeKe9UoaiPonFaTc"
-STRIPE_PRICE_STUDIO_ANNUAL = "price_1Up6CxGILeKe9Uoaz5jHunQS"
-STRIPE_PRICE_PACK_160 = "price_1Up6CyGILeKe9UoaGWrplsDY"
-STRIPE_ENTRY_PROMO_ID = "promo_1Up6CzGILeKe9UoaJVUEs0f1"
 
+SHIPSITE_PROJECT_ID = "prj_e949b7c4-d34"
+STRIPE_PRICE_PRO = "[object Object]"
+STRIPE_PRICE_PRO_ANNUAL = "[object Object]"
+STRIPE_PRICE_STUDIO = "[object Object]"
+STRIPE_PRICE_STUDIO_ANNUAL = "[object Object]"
+STRIPE_PRICE_PACK_160 = "[object Object]"
+STRIPE_ENTRY_PROMO_ID = "promo_1Up6CzGILeKe9UoaJVUEs0f1"
 [env.production]
 name = "upscale-video"
 workers_dev = true
@@ -81,18 +76,15 @@ binding = "DB"
 database_name = "upscale-video-db"
 database_id = "1b045fbf-61c2-4b73-8781-5b8020acd1a7"
 
-[[env.production.r2_buckets]]
-binding = "VIDEO_BUCKET"
-bucket_name = "upscale-video-jobs"
-
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://upscalevideo.org"
 SHIPSITE_ENVIRONMENT = "production"
+
+[env.production.vars]
 SHIPSITE_PROJECT_ID = "prj_e949b7c4-d34"
-# Live-mode prices of this site's own Stripe catalogue (metadata shipsite_project_id).
-STRIPE_PRICE_PRO = "price_1Up6D1GILeKe9UoaMnx2KJXf"
-STRIPE_PRICE_PRO_ANNUAL = "price_1Up6D3GILeKe9UoalTeJQx6p"
-STRIPE_PRICE_STUDIO = "price_1Up6D4GILeKe9UoaWXpCFEbS"
-STRIPE_PRICE_STUDIO_ANNUAL = "price_1Up6D5GILeKe9UoaVC15DtEp"
-STRIPE_PRICE_PACK_160 = "price_1Up6D6GILeKe9UoaE3fcV2CI"
+STRIPE_PRICE_PRO = "[object Object]"
+STRIPE_PRICE_PRO_ANNUAL = "[object Object]"
+STRIPE_PRICE_STUDIO = "[object Object]"
+STRIPE_PRICE_STUDIO_ANNUAL = "[object Object]"
+STRIPE_PRICE_PACK_160 = "[object Object]"
 STRIPE_ENTRY_PROMO_ID = "promo_1Up6D8GILeKe9UoaUSJ5w7aO"

@@ -1,14 +1,13 @@
-import { SiteEvents } from "../SiteEvents";
-import { AccountArea } from "../AccountArea";
-import { SignInNotice } from "./SiteAccount";
-import type { SiteConfig, Route } from "../../lib/site-config";
+import SiteEvents from "../SiteEvents";
+import AccountArea from "../AccountArea";
+import type { SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
 
 const t = uiStringsFor("en");
 
 type NavItem = { label: string; href: string };
 type FooterGroup = { heading: string; links: NavItem[] };
-type ChromeProps = { config: SiteConfig; route?: Route };
+type ChromeProps = { config: SiteConfig };
 
 /** The chrome contract's nav, straight from the site's config. */
 const navItems: NavItem[] = [
@@ -18,7 +17,7 @@ const navItems: NavItem[] = [
 
 const footerGroups: FooterGroup[] = [
   {
-    heading: "The tool",
+    heading: undefined,
     links: [
       { label: "Upscale Video", href: "/" },
       { label: "Pricing", href: "/pricing/" },
@@ -26,21 +25,21 @@ const footerGroups: FooterGroup[] = [
     ]
   },
   {
-    heading: "The site",
+    heading: undefined,
     links: [
       { label: "About", href: "/about/" },
       { label: "Contact", href: "/contact/" },
     ]
   },
   {
-    heading: "Refunds",
+    heading: undefined,
     links: [
       { label: "Refund Policy", href: "/refund-policy/" },
       { label: "Request a Refund", href: "/refund/" },
     ]
   },
   {
-    heading: "Legal",
+    heading: undefined,
     links: [
       { label: "Privacy", href: "/privacy/" },
       { label: "Terms", href: "/terms/" },
@@ -49,7 +48,7 @@ const footerGroups: FooterGroup[] = [
   },
 ];
 
-const navHref = (item: NavItem) => item.href;
+const navHref = (item: NavItem) => item.href.endsWith("/") && item.href !== "/" ? item.href : item.href;
 const isActive = (href: string, path: string) => (href === "/" ? path === "/" : path.startsWith(href));
 
 /** The shared header: brand left, links grouped, account and menu at the right. */
@@ -86,8 +85,7 @@ export function SiteHeader({ config }: ChromeProps) {
         </nav>
 
         <div className="site-account">
-          <SignInNotice />
-          <AccountArea />
+          <AccountArea layout="header" />
         </div>
 
         <button
