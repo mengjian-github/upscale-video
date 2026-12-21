@@ -1,108 +1,127 @@
-"use client";
-
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useState } from "react";
-import type { SiteConfig } from "../../lib/site-config";
-import { uiStringsFor } from "../../lib/ui-strings";
 import { SiteEvents } from "../SiteEvents";
+import { AccountArea } from "../AccountArea";
 import { SignInNotice } from "./SiteAccount";
+import type { SiteConfig, Route } from "../../lib/site-config";
+import { uiStringsFor } from "../../lib/ui-strings";
 
 const t = uiStringsFor("en");
 
-function isActive(href: string, path: string): boolean {
-  const norm = (p: string) => (p.length > 1 ? p.replace(/\/$/, "") : p) || "/";
-  return norm(href) === norm(path);
-}
+type NavItem = { label: string; href: string };
+type FooterGroup = { heading: string; links: NavItem[] };
+type ChromeProps = { config: SiteConfig; route?: Route };
 
-export function SiteHeader({ config, route, currentPath }: { config: SiteConfig; route?: unknown; currentPath?: string }) {
-  const path = currentPath ?? usePathname() ?? "/";
-  const [open, setOpen] = useState(false);
-  const nav = config.nav ?? [];
-  const brand = config.brandName;
-  const desktopNav = nav.filter((item) =>
-    item.href !== "/" || item.label.trim().toLowerCase() !== brand.trim().toLowerCase(),
-  );
+/** The chrome contract's nav, straight from the site's config. */
+const navItems: NavItem[] = [
+  { label: "Pricing", href: "/pricing/" },
+  { label: "Methodology", href: "/methodology/" },
+];
+
+const footerGroups: FooterGroup[] = [
+  {
+    heading: "The tool",
+    links: [
+      { label: "Upscale Video", href: "/" },
+      { label: "Pricing", href: "/pricing/" },
+      { label: "Methodology", href: "/methodology/" },
+    ]
+  },
+  {
+    heading: "The site",
+    links: [
+      { label: "About", href: "/about/" },
+      { label: "Contact", href: "/contact/" },
+    ]
+  },
+  {
+    heading: "Refunds",
+    links: [
+      { label: "Refund Policy", href: "/refund-policy/" },
+      { label: "Request a Refund", href: "/refund/" },
+    ]
+  },
+  {
+    heading: "Legal",
+    links: [
+      { label: "Privacy", href: "/privacy/" },
+      { label: "Terms", href: "/terms/" },
+      { label: "Cookies", href: "/cookies/" },
+    ]
+  },
+];
+
+const navHref = (item: NavItem) => item.href;
+const isActive = (href: string, path: string) => (href === "/" ? path === "/" : path.startsWith(href));
+
+/** The shared header: brand left, links grouped, account and menu at the right. */
+export function SiteHeader({ config }: ChromeProps) {
+  const path = typeof window !== "undefined" ? window.location.pathname : "/";
+  const links = navItems.map((item) => ({
+    ...item,
+    current: isActive(item.href, path),
+  }));
   return (
-    <>
-      <a className="skip-link" href="#main">Skip to content</a>
-      <header className="site-header">
+    <header className="site-header" data-chrome="header">
       <div className="site-header-inner">
-        <Link href="/" className="site-brand" aria-label={config.brandName}>
-          {config.brandLogo ? <img className="brand-logo" src={config.brandLogo} width={26} height={26} alt="" /> : <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" className="site-brandmark">
-            <path d="M4 15h4l2-6 2 9 2-6h6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>}
-          <span>{brand}</span>
-        </Link>
+        <a className="site-brand" href="/" aria-label={`${config.brandName} home`}>
+          {config.brandLogo ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={config.brandLogo} alt="" width={34} height={34} className="site-brandmark" />
+          ) : (
+            <span className="site-brandmark site-brandmark--fallback" aria-hidden="true">{config.brandName.slice(0, 1)}</span>
+          )}
+          <span className="site-brandname">{config.brandName}</span>
+        </a>
+
         <nav className="site-nav" aria-label="Main">
-          {desktopNav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
+          {links.map((link) => (
+            <a
+              key={link.href}
               className="site-navlink"
-              aria-current={isActive(item.href, path) ? "page" : undefined}
+              href={navHref(link)}
+              aria-current={link.current ? "page" : undefined}
             >
-              {item.label}
-            </Link>
+              {link.label}
+            </a>
           ))}
         </nav>
+
+        <div className="site-account">
+          <SignInNotice />
+          <AccountArea />
+        </div>
+
         <button
           type="button"
           className="site-menubtn"
-          aria-expanded={open}
+          aria-expanded={false}
           aria-controls="site-mobile-menu"
-          onClick={() => setOpen((v) => !v)}
         >
-          {open ? t.menuClose : t.menu}
+          {t.menu}
         </button>
       </div>
-      {open && (
-        <nav id="site-mobile-menu" className="site-mobilemenu" aria-label="Main menu">
-          <SignInNotice />
-          {nav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="site-mobilelink"
-              aria-current={isActive(item.href, path) ? "page" : undefined}
-              onClick={() => setOpen(false)}
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-      )}
-      </header>
-    </>
+    </header>
   );
 }
 
-export function SiteFooter({ config, route }: { config: SiteConfig; route?: unknown }) {
-  const groups = config.footerGroups ?? [];
+/**
+ * The shared footer: the footer groups from config, the smallprint, and
+ * SiteEvents (mounted once here so every page carries the kit's events).
+ */
+export function SiteFooter({ config }: ChromeProps) {
   return (
-    <footer className="site-footer">
+    <footer className="site-footer" data-chrome="footer">
       <div className="site-footer-inner">
         <div className="site-footer-brand">
-          <p className="site-brand site-brand-footer">
-            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" className="site-brandmark">
-              <path d="M4 15h4l2-6 2 9 2-6h6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-            <span>{config.brandName}</span>
-          </p>
-          <p className="site-footernote">{config.footerNote ?? t.footerNote}</p>
-          {config.contactEmail ? (
-            <p className="site-footer-contact">
-              <a href={`mailto:${config.contactEmail}`}>{config.contactEmail}</a>
-            </p>
-          ) : null}
+          <p className="site-footer-name">{config.brandName}</p>
+          <p className="site-footer-note">{"Upscale Video is an independent site run by its owner. Free local resizing runs on your own device and is not generative AI; paid Cloud AI plans run cloud inference after entitlement verification."}</p>
         </div>
-        {groups.map((g) => (
-          <nav key={g.title} className="site-footergroup" aria-label={g.title}>
-            <h3>{g.title}</h3>
-            <ul>
-              {g.links.map((l) => (
-                <li key={l.href}>
-                  <Link href={l.href}>{l.label}</Link>
+        {footerGroups.map((group) => (
+          <nav key={group.heading} className="site-footer-group" aria-label={group.heading}>
+            <p className="site-footer-heading">{group.heading}</p>
+            <ul className="site-footer-links">
+              {group.links.map((link) => (
+                <li key={link.href}>
+                  <a href={link.href}>{link.label}</a>
                 </li>
               ))}
             </ul>
