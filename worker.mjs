@@ -350,6 +350,13 @@ function redirect(status, url) {
 function wantsHtml(request) {
   return /\btext\/html\b/i.test(request.headers.get("Accept") ?? "");
 }
+// A browser opening a page or a link (a navigation) as against a script calling
+// the route: the navigation is answered with a redirect, the script with JSON.
+function isNavigation(request) {
+  const mode = request.headers.get("Sec-Fetch-Mode");
+  if (mode) return mode.toLowerCase() === "navigate";
+  return wantsHtml(request);
+}
 function siteOrigin(env, requestUrl) {
   // Sign-in start, callback and checkout never leave the host the visitor used:
   // the request's own origin always (a configured NEXT_PUBLIC_SITE_URL must never
@@ -1077,25 +1084,52 @@ async function payStatus(request, env) {
   });
 }
 
-// GET /api/pay/plan — every tier's entitlements as the contract states them,
-// beside the signed-in visitor's own allowance.
+// The numbers the Worker enforces for one tier, in the words GET /api/pay/plan
+// lists them (owner-accounts.md): a paid tier's number is never the free one.
+function payLimits(cfg) {
+  return {
+    ai_seconds_per_month: cfg.seconds,
+    max_output: cfg.maxOutput,
+    ai_4k: cfg.ai4k,
+    max_fps: cfg.maxFps,
+    batch_clips: cfg.batchClips,
+    history_days: cfg.historyDays,
+  };
+}
+
+// GET /api/pay/plan — what the caller's tier allows and has used, every tier's
+// limits, and (with ?session_id=) what became of the purchase that session made.
 async function payPlan(request, env) {
+  const sessionId = new URL(request.url).searchParams.get("session_id");
+  if (sessionId) return payPlanSession(env, sessionId);
   const user = await sessionUser(env, request);
-  const tierId = payTierId(user ? user.tier : "free");
+  const tierId = user ? payTierId(user.tier) : "free";
   const cfg = PAY_TIERS[tierId] || PAY_TIERS.free;
   const plans = {};
-  for (const id in PAY_TIERS) plans[id] = Object.assign({ id }, PAY_TIERS[id]);
+  for (const id in PAY_TIERS) plans[id] = { limits: payLimits(PAY_TIERS[id]) };
+  const remaining = user ? Number(aiSecondsRemaining(user)) || 0 : 0;
   return j(200, {
-    tier: tierId,
-    status: user ? user.tier_status || null : null,
-    credits_remaining: user ? (user.credits_remaining ?? cfg.seconds) : null,
-    monthly_allowance: cfg.seconds,
-    secondsRemaining: user ? aiSecondsRemaining(user) : null,
-    renewsAt: user ? user.plan_renews_at || null : null,
-    max_output: cfg.maxOutput,
-    local_tool_metered: false,
+    paid: Boolean(user && cfg.checkout),
+    plan: tierId,
+    limits: payLimits(cfg),
+    used: { ai_seconds: user ? Math.max(0, cfg.seconds - remaining) : 0 },
     plans,
+    offers: [],
   });
+}
+
+// GET /api/pay/plan?session_id=… — whether the purchase that hosted checkout
+// session made was ever granted, and what became of it.  The session id is the
+// only key: nothing about the buyer or the order is answered with it.
+async function payPlanSession(env, sessionId) {
+  const id = String(sessionId).slice(0, 200);
+  const row = env.DB
+    ? await env.DB.prepare("SELECT tier_id, status FROM pay_orders WHERE provider_session_id = ? LIMIT 1").bind(id).first()
+    : null;
+  const status = !row || row.status === "pending" || row.status === "failed"
+    ? "pending"
+    : row.status === "refunded" ? "refunded" : row.status === "revoked" ? "canceled" : "active";
+  return j(200, { status, plan: row ? payTierId(row.tier_id) : null, paid: status !== "pending" });
 }
 
 // The order is written before the visitor is sent to the hosted page, so a
@@ -1108,7 +1142,11 @@ async function payStart(request, env, rawTier, navigate) {
     : j(status, { error: code }));
   let user;
   try { user = await sessionUser(env, request); } catch (e) { return fail("storage_unavailable", 503); }
-  if (!user) return fail("sign_in_required", 401);
+  // A browser opening the buy link goes to the site's sign-in entry (302); a
+  // script calling the route gets the 401 it asked for.
+  if (!user) return navigate
+    ? redirect(302, origin + "/pricing/?checkout=sign_in_required")
+    : j(401, { error: "unauthorized" });
   const mode = payMode(env);
   if (mode === "setup") return fail("payments_not_connected", 503);
   const projectId = payProjectId(env);
@@ -1430,7 +1468,9 @@ async function payPortal(request, env, navigate) {
     : j(status, { error: code }));
   let user;
   try { user = await sessionUser(env, request); } catch (e) { return fail("storage_unavailable", 503); }
-  if (!user) return fail("sign_in_required", 401);
+  if (!user) return navigate
+    ? redirect(302, origin + "/pricing/?billing=sign_in_required")
+    : j(401, { error: "unauthorized" });
   if (payMode(env) === "setup" || !env.DB) return fail("payments_not_connected", 503);
   let customerId = user.provider_customer_id || null;
   if (!customerId) {
@@ -1457,11 +1497,11 @@ async function handleApiPay(request, env, path, method) {
   if (path === "/api/pay/plan" && method === "GET") return payPlan(request, env);
   if (path === "/api/pay/checkout" && method === "GET") {
     const q = new URL(request.url).searchParams;
-    return payStart(request, env, q.get("plan") || q.get("tier") || "", true);
+    return payStart(request, env, q.get("plan") || q.get("tier") || "", isNavigation(request));
   }
   if (path === "/api/pay/checkout" && method === "POST") return payStartPost(request, env);
   if (path === "/api/pay/return" && method === "GET") return payReturn(request, env);
-  if (path === "/api/pay/portal" && method === "GET") return payPortal(request, env, true);
+  if (path === "/api/pay/portal" && method === "GET") return payPortal(request, env, isNavigation(request));
   if (path === "/api/pay/portal" && method === "POST") return payPortal(request, env, false);
   if (path === "/api/pay/webhook" && method === "POST") return payWebhook(request, env);
   return null;
