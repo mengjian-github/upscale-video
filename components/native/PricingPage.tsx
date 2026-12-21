@@ -37,13 +37,22 @@ export default function PricingPage({ route, content, config }: Props) {
   // where a stale comparison conflicts with the listed plan.
   const table = comparison?.table;
   const columns = table?.columns.filter((_, i) => table.rows.some(row => row.cells[i+1] != null)) ?? [];
-  function displayCell(key: string | undefined, index: number, cell: string) {
-    if (key !== "cmp-batch" && key !== "cmp-queue") return cell;
-    const item = planItems.find(it => splitPlan(it).name === columns[index-1]);
-    if (key === "cmp-batch") return item?.body.match(/batch of up to (\d+) clips/i)?.[1] ?? cell;
-    const queue = item?.body.match(/(standard|priority) queue/i)?.[1];
-    return queue ? queue[0].toUpperCase() + queue.slice(1) : cell;
-  }
+
+  // The card rows that hold the four subscription tiers; each row is a size
+  // the visitor selects (data-shipsite-plan-option) inside the column whose
+  // one checkout link buys the selected row.
+  const subRows: { id: string; name: string; price: string; terms: string; billing?: "month" | "year" }[] = [
+    { id: "pro", name: "Pro", price: "$15", terms: "$9 for your first month for new customers, then $15/mo. 160 AI seconds a month.", billing: "month" },
+    { id: "pro-annual", name: "Pro yearly", price: "$150", terms: "a year, $12.50/mo equivalent, save 17%. The same 160 AI seconds a month.", billing: "year" },
+    { id: "studio", name: "Studio", price: "$40", terms: "a month. 440 AI seconds a month.", billing: "month" },
+    { id: "studio-annual", name: "Studio yearly", price: "$400", terms: "a year, $33.33/mo equivalent, save 17%. The same 440 AI seconds a month.", billing: "year" },
+  ];
+  const packRow = {
+    id: "pack-160",
+    name: "160 AI Seconds",
+    price: "$19",
+    terms: "once, 160 cloud seconds that never expire, about $0.119 per second. No subscription to manage.",
+  };
 
   return (
     <>
@@ -79,6 +88,27 @@ export default function PricingPage({ route, content, config }: Props) {
                       <p className="plan-status">Available now</p>
                     ) : null}
                     <p className="plan-body">{inline(free ? item.body.slice(free[0].length) : item.body)}</p>
+                    {/* Every tier for sale keeps its own checkout link in the
+                        HTML, monthly and annual alike; the month / year
+                        switch only shows one set at a time. */}
+                    <ul className="plan-buy">
+                      {item.title === "AI subscription"
+                        ? subRows.map((r) => (
+                          <li key={r.id} data-shipsite-plan-option="" data-product={r.id} data-billing={r.billing}>
+                            <a href={`/api/pay/checkout?plan=${r.id}`} data-shipsite-checkout="" data-product={r.id}>
+                              {r.name} — {r.price} {r.terms}
+                            </a>
+                          </li>
+                        ))
+                        : null}
+                      {item.title === "One-time pack" ? (
+                        <li data-shipsite-plan-option="" data-product={packRow.id}>
+                          <a href={`/api/pay/checkout?plan=${packRow.id}`} data-shipsite-checkout="" data-product={packRow.id}>
+                            {packRow.name} — {packRow.price} {packRow.terms}
+                          </a>
+                        </li>
+                      ) : null}
+                    </ul>
                   </article>
                 );
               })}
@@ -122,7 +152,11 @@ export default function PricingPage({ route, content, config }: Props) {
         ) : null}
 
         {checkout ? (
-          <Section id={checkout.id} title={checkout.title} lead={inline(checkout.body)} />
+          <Section id={checkout.id} title={checkout.title} lead={inline(checkout.body)}>
+            <p className="plan-body">
+              <a href="/api/pay/portal" data-shipsite-billing-portal="">Manage billing or cancel</a> — your subscription or pack lives behind this billing portal link; questions first? Write to support.
+            </p>
+          </Section>
         ) : null}
 
         {content.faq?.length ? (

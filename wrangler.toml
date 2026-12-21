@@ -80,7 +80,6 @@ database_id = "1b045fbf-61c2-4b73-8781-5b8020acd1a7"
 NEXT_PUBLIC_SITE_URL = "https://upscalevideo.org"
 SHIPSITE_ENVIRONMENT = "production"
 
-[env.production.vars]
 SHIPSITE_PROJECT_ID = "prj_e949b7c4-d34"
 STRIPE_PRICE_PRO = "[object Object]"
 STRIPE_PRICE_PRO_ANNUAL = "[object Object]"

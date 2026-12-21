@@ -153,7 +153,7 @@
     },
     {
       "question": "Can I cancel and get a refund?",
-      "answer": "You can cancel a subscription at any time and keep access until the end of the period you paid for. Refunds follow the refund policy; if a charge looks wrong, write to us first through the contact form."
+      "answer": "Open Manage billing, the billing portal link on this page, to cancel your subscription or update your card; it goes straight to the site's own billing portal. You keep access until the end of the period you paid for. Refunds follow the refund policy; if a charge looks wrong, write to us first through the contact form."
     }
   ],
   "schema": {
@@ -191,7 +191,7 @@
             "name": "Can I cancel and get a refund?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "You can cancel a subscription at any time and keep access until the end of the period you paid for. Refunds follow the refund policy."
+              "text": "Open Manage billing, the billing portal link on this page, to cancel your subscription or update your card; you keep access until the end of the period you paid for. Refunds follow the refund policy."
             }
           }
         ]

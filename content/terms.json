@@ -18,7 +18,7 @@
     {
       "id": "paid-plans",
       "title": "Paid plans",
-      "body": "Paid plans are billed through Stripe, subscriptions renew at the interval you chose until you cancel, and cancelling keeps your remaining cloud seconds until the end of the paid period. Refunds follow the refund policy, and a purchase grants the entitlements shown at checkout and nothing beyond them."
+      "body": "Paid plans are billed through Stripe, subscriptions renew at the interval you chose until you cancel, and cancelling keeps your remaining cloud seconds until the end of the paid period. You cancel or update your card any time through Manage billing, the billing portal link on the pricing page (GET /api/pay/portal). Refunds follow the refund policy, and a purchase grants the entitlements shown at checkout and nothing beyond them."
     },
     {
       "id": "your-content",
