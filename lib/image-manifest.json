@@ -1,1 +1,76 @@
-{}
+{
+  "/images/creator-review-desk.png": {
+    "width": 1128,
+    "height": 332,
+    "variants": [
+      {
+        "src": "/images/derived/creator-review-desk.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/creator-review-desk.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/creator-review-desk.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/creator-review-desk.w960.webp",
+        "width": 960,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/handheld-clip-source.jpg": {
+    "width": 867,
+    "height": 1300,
+    "variants": [
+      {
+        "src": "/images/derived/handheld-clip-source.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/handheld-clip-source.w480.webp",
+        "width": 480,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/sample-720p-0.png": {
+    "width": 128,
+    "height": 80,
+    "variants": [
+      {
+        "src": "/images/derived/sample-720p-0.w128.avif",
+        "width": 128,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/sample-720p-0.w128.webp",
+        "width": 128,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/sample-720p-100.png": {
+    "width": 128,
+    "height": 80,
+    "variants": [
+      {
+        "src": "/images/derived/sample-720p-100.w128.avif",
+        "width": 128,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/sample-720p-100.w128.webp",
+        "width": 128,
+        "format": "webp"
+      }
+    ]
+  }
+}
