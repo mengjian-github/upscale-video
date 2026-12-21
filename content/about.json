@@ -1,41 +1,46 @@
 {
   "title": "About Upscale Video",
-  "description": "Upscale Video is an independent site run by its owner: a free browser video upscaler with no uploads, and an optional paid cloud AI plan.",
+  "description": "Who runs Upscale Video, how the browser tool makes a result, and what it deliberately does not do.",
   "h1": "About Upscale Video",
-  "heroText": "Upscale Video is an independent site run by its owner. It does one job: making soft, low-resolution video clips watchable on modern screens.",
+  "heroText": "Upscale Video is a browser video upscaler for people who want a larger, crisper version of a clip without installing software, creating an account or handing the file to a stranger's server. The free path is free because it runs on your machine.",
   "ctas": [
     {
-      "label": "Try the free upscaler",
+      "label": "Use the tool",
       "href": "/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "what-it-is",
-      "title": "What this site does",
-      "body": "The free tool on the home page resamples a video to 720p or 1080p with adjustable sharpening, shows a before/after comparison and exports a playable file. All of that happens in your browser. The file is decoded, resized and written back on your own device; no video uploads happen in the free path."
+      "id": "what-this-is",
+      "title": "What this site is",
+      "body": "One tool, one job: resample a local video to 720p or 1080p with adjustable sharpening and export it with its audio, entirely on your own device. Visitors who need reconstructed detail beyond resampling can buy cloud seconds on the paid plans."
     },
     {
-      "id": "how-it-works",
-      "title": "How the free tool works",
-      "body": "Your browser decodes the video, the tool resamples each frame to the size you chose and applies the sharpening you set, and the result is saved as an MP4 or WebM locally. Because it runs on your device, there is no queue, no account and no limit tied to a server. The trade-off is your hardware: very long files can meet your browser's memory limits, and codec support depends on the browser you use. The tool checks both before it starts rather than failing halfway."
+      "id": "how-a-result-is-made",
+      "title": "How a result is made",
+      "body": "The tool reads the video file you choose, decodes and resizes it in your browser, and returns the finished file to your downloads. Because the free path runs locally, its limits are your device's limits: a very large or long clip can exceed the memory budget, an unusual codec may not decode in your browser, and sharpening cannot invent detail the source never had. The tool states each of these plainly when it meets one."
     },
     {
       "id": "what-it-does-not-do",
       "title": "What it does not do",
-      "body": "The free tool does not use AI and does not recreate detail the original frames never contained. If a clip needs that kind of rebuild, the site sells a separate paid cloud plan that does it, and the pricing page states exactly what each plan includes. The site promises no guaranteed results: how much a clip improves depends on the source."
+      "body": "The free tool does not claim artificial intelligence, and this page will not dress up resizing and sharpening as reconstruction. It does not edit, cut or convert your video to other purposes, and it does not touch your file until you hand it over."
     },
     {
       "id": "who-runs-it",
       "title": "Who runs it",
-      "body": "An independent site run by its owner, with no company behind it and no affiliation with the tools it mentions — Topaz, Vmake and HitPaw VikPea are named only where their published pricing is cited for comparison. If a result looks wrong, a feature is missing or you have a billing question, the contact page's message form reaches the owner directly."
+      "body": "Upscale Video is an independent site run by its owner, with no parent company or editorial team behind it. If a result looks wrong, a feature is missing or you have a billing or privacy question, the message form on [the contact page](/contact/) is the way to reach them."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
+    "@type": "AboutPage",
     "name": "About Upscale Video",
-    "description": "Independent site run by its owner: a free browser video upscaler with no uploads, and an optional paid cloud AI plan."
+    "publisher": {
+      "@type": "Organization",
+      "name": "Upscale Video",
+      "url": "https://upscalevideo.org/"
+    },
+    "mainEntityOfPage": "https://upscalevideo.org/about/"
   }
 }

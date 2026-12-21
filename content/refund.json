@@ -1,42 +1,110 @@
 {
-  "title": "Request a Refund",
-  "description": "Ask Upscale Video for a refund in one message: what you bought, when, and why. Eligible requests are answered under the refund policy.",
+  "title": "Request a Refund – Upscale Video",
+  "description": "Bought cloud AI seconds on Upscale Video? Send a refund request with your order details and we review it against the refund policy.",
   "h1": "Request a refund",
-  "heroText": "To ask for a refund, send one message through the contact form with three things in it. The owner reads it, checks it against the refund policy, and replies.",
+  "heroText": "This page is for refunds on paid purchases: the Pro or Studio AI plans and one-time packs of cloud AI seconds. The free browser tool charges nothing, so there is nothing to refund there — if your free local export (an upscale video to 1080p with no watermark that retains audio at your chosen video resolution) looks wrong, use the contact page instead.",
   "ctas": [
     {
-      "label": "Open the contact form",
-      "href": "/contact/",
+      "label": "Read the refund policy",
+      "href": "/refund-policy/",
       "primary": true
+    },
+    {
+      "label": "Write to us",
+      "href": "/contact/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "what-to-send",
-      "title": "What to send",
-      "body": "Write what you bought (AI Pro, AI Studio or a Starter Pack), the date of the charge, the email address you paid with, and one line on why. That is everything needed to find the purchase and decide it. The same request can go by email to hello@upscalevideo.org.",
+      "id": "what-to-include",
+      "title": "What to include",
+      "body": "One message with these details, sent through the contact page, is enough to start a request. The more precisely you describe the problem, the faster we can decide it.",
       "items": [
         {
-          "title": "What happens next",
-          "body": "A reply usually goes out within a few days. Approved refunds go back through the payment provider to your original card; the timing of that return is the provider's, not ours."
+          "title": "The email you paid with",
+          "body": "The address on the checkout, so we can find the order. If it differs from the address you use now, say both."
+        },
+        {
+          "title": "Plan or pack",
+          "body": "Pro or Studio, monthly or yearly, or the name of the one-time pack you bought, plus the date of the charge."
+        },
+        {
+          "title": "What went wrong",
+          "body": "A sentence on the problem itself: a charge you did not expect, a renewal you meant to cancel, or cloud results that did not match what the plans promise."
+        },
+        {
+          "title": "What you expected",
+          "body": "For a result that looks wrong, describe the result you expected — for example finer detail in faces or text — and which settings you used."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Where each request goes",
+        "columns": [
+          "Your situation",
+          "What to do"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Wrong or duplicate charge",
+              "Write through the contact page with the order details; it is checked against the refund policy"
+            ],
+            "status": "working",
+            "recordKey": "refund-wrong-charge",
+            "observedAt": "2026-12-21"
+          },
+          {
+            "cells": [
+              "Renewal you meant to cancel",
+              "Cancel first so it does not renew again, then send this form about the charge already made"
+            ],
+            "status": "working",
+            "recordKey": "refund-renewal",
+            "observedAt": "2026-12-21"
+          },
+          {
+            "cells": [
+              "Cloud result below the plans' promise",
+              "Describe the input, the settings and the expected result; unused seconds make a refund easier to grant"
+            ],
+            "status": "working",
+            "recordKey": "refund-cloud-result",
+            "observedAt": "2026-12-21"
+          },
+          {
+            "cells": [
+              "Problem with the free local tool",
+              "Not a refund: no payment was taken. Use the contact form on the contact page"
+            ],
+            "status": "working",
+            "recordKey": "refund-free-tool",
+            "observedAt": "2026-12-21"
+          }
+        ],
+        "lastCheckedAt": "2026-12-21"
+      }
     },
     {
-      "id": "check-first",
-      "title": "Before you write",
-      "body": "Most refund questions are already answered on the refund policy page: cancelling stops the next charge, and a purchase whose credits are barely used is refundable within 14 days. Reading it first often saves a round trip.",
+      "id": "what-happens-next",
+      "title": "What happens next",
+      "body": "Every request is read by a person and answered by email, using the address you gave. Decisions follow the refund policy, which states what qualifies and what does not; that page, not this one, is the authority.",
       "items": [
         {
-          "title": "Not about money",
-          "body": "If the problem is an export that failed, or a result without its audio track, that is a support question, not a refund; describe it in the same form and it goes to the same owner."
+          "title": "How long it takes",
+          "body": "Requests are handled in the order they arrive. You get an answer either way — a refund, a part refund, or the reason it does not qualify."
+        },
+        {
+          "title": "If you dispute instead",
+          "body": "A card chargeback reaches us through the payment provider rather than a message here, and takes longer for everyone. Writing here first usually settles it faster."
         }
       ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Request a refund"
+    "@type": "WebPage",
+    "name": "Request a Refund – Upscale Video",
+    "url": "https://upscalevideo.org/refund/"
   }
 }

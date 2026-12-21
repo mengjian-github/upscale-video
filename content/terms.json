@@ -1,47 +1,50 @@
 {
-  "title": "Upscale Video Terms of Use",
-  "description": "The terms for using Upscale Video: the free browser tool, paid cloud credits, acceptable use, and the limits of our responsibility.",
-  "h1": "Terms of Service",
-  "heroText": "These terms cover both the free tool, which runs on your own device, and the paid plans that sell cloud credits. By using the site you agree to them.",
-  "ctas": [
-    {
-      "label": "See plans and prices",
-      "href": "/pricing/",
-      "primary": true
-    }
-  ],
+  "title": "Terms of Service – Upscale Video",
+  "description": "The terms of Upscale Video: use the free local tool freely, buy cloud seconds on the paid plans, and keep the rights to your own footage.",
+  "h1": "Terms of service",
+  "heroText": "These terms govern your use of the site and its paid plans. By using the site you accept them.",
+  "ctas": [],
   "sections": [
     {
       "id": "the-service",
-      "title": "What the service is",
-      "body": "Upscale Video is an independent site run by its owner. It is not affiliated with any video editor, codec owner or enhancement vendor named on its pages. The free tool resamples your video locally with adjustable sharpening; the paid plans add AI detail reconstruction that runs on our server and spends credits.",
-      "items": [
-        {
-          "title": "Credits and plans",
-          "body": "Cloud credits are sold, never given free. A subscription's credits reset each billing month; pack credits never expire. What each plan includes and what it costs is stated on the pricing page."
-        }
-      ]
+      "title": "The service",
+      "body": "Upscale Video provides a free local upscaling tool that runs in your own browser, and paid plans that sell cloud seconds processed on the site's servers. Plan names, prices and allowances are as shown on the pricing page, and the site does not change a plan's price or allowance after you have bought it for the period you paid for."
     },
     {
-      "id": "acceptable-use",
-      "title": "Acceptable use",
-      "body": "Use the tool only on videos you have the right to process. Do not use the service to make material that is unlawful, or to infringe someone else's rights. We may suspend accounts that abuse checkout, resell credits or hammer the server.",
-      "items": [
-        {
-          "title": "No guarantee of outcome",
-          "body": "The free result depends on your device and its browser compatibility; a very long or unusual video may exceed your device's memory limits. Stopping a job mid-way — the cancel processing control — is expected and costs nothing on the free path."
-        }
-      ]
+      "id": "free-use",
+      "title": "Free use",
+      "body": "The free path is provided as-is, with no account and no guarantee of a specific result, because its output depends on your device, browser codecs and source footage. You may use it as often as your device allows."
+    },
+    {
+      "id": "paid-plans",
+      "title": "Paid plans",
+      "body": "Paid plans are billed through Stripe, subscriptions renew at the interval you chose until you cancel, and cancelling keeps your remaining cloud seconds until the end of the paid period. Refunds follow the refund policy, and a purchase grants the entitlements shown at checkout and nothing beyond them."
+    },
+    {
+      "id": "your-content",
+      "title": "Your content",
+      "body": "You keep all rights to the videos you process and the files you export. The site claims no licence over them beyond what it technically needs to produce your result. You confirm you hold the rights to any footage you process, and you use the service only for lawful purposes."
+    },
+    {
+      "id": "no-affiliation",
+      "title": "Independence",
+      "body": "Upscale Video is an independent site with no affiliation, sponsorship or endorsement from any other upscaler, AI provider or brand named on it. Product names belong to their owners and appear only to describe them."
     },
     {
       "id": "liability",
-      "title": "No warranty",
-      "body": "The service is provided as is. We do not promise a specific result for a specific video, and we are not liable for lost files, lost time or indirect damages. Nothing here removes rights you have under law that cannot be waived. Questions about these terms go through the contact form, or by email to hello@upscalevideo.org."
+      "title": "Liability",
+      "body": "The site is provided without warranties to the extent the law allows, and the owner is not liable for lost footage, wasted time or indirect damages arising from use of the site. Keep your own backups: a local file is yours to protect."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Upscale Video Terms of Use"
+    "@type": "WebPage",
+    "name": "Terms of Service – Upscale Video",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Upscale Video",
+      "url": "https://upscalevideo.org/"
+    },
+    "mainEntityOfPage": "https://upscalevideo.org/terms/"
   }
 }

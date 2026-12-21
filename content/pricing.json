@@ -1,210 +1,197 @@
 {
-  "title": "AI video upscaler pricing – Upscale Video: free local upscaling, paid AI",
-  "description": "Free local video upscaling needs no sign-up. Paid AI plans are coming soon, with a planned $5 first month and $12/month renewal; purchases are not open yet.",
+  "title": "Pricing – Free Local Upscaling, Pro and Studio AI Plans",
+  "description": "The browser upscaler is free with no upload. AI plans add cloud seconds for 4K, 60fps and batch upscaling: Pro $15/mo, Studio $40/mo, or a $19 one-time pack.",
   "h1": "Upscale Video pricing",
-  "heroText": "Upscaling a video locally is free on this site, always, with no account. The plans below sell one extra thing: cloud AI detail enhancement that rebuilds sharpness local resizing cannot. The free local tool is live now. When the plans launch, pick the plan that matches how many clips you have.",
+  "heroText": "",
   "ctas": [
     {
-      "label": "Start free",
-      "href": "/",
-      "primary": false
+      "label": "Start AI upscaling",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
+    },
+    {
+      "label": "Buy 160 AI seconds",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pack-160",
+      "provider": "stripe"
     }
   ],
   "sections": [
     {
-      "id": "overview",
-      "title": "What the money buys",
-      "body": "The free tier is the full local tool: 720p or 1080p output, adjustable sharpening, before/after preview and local export, unmetered and without sign-up. Every paid option below adds cloud AI enhancement measured in credits — one credit is one minute of AI-enhanced video."
-    },
-    {
       "id": "plans",
-      "title": "Plans",
-      "body": "Paid plans are coming soon: checkout is not open yet, and the prices below are the planned launch prices. Yearly prices are shown as their monthly equivalent.",
+      "title": "Three ways to buy",
+      "body": "Upscaling your own footage in the browser is free and needs no plan. The paid tiers are for the work your device cannot do: a stronger cloud model that reconstructs detail and outputs 4K at up to 60fps. Pick a subscription if you upscale weekly, or a one-time pack for a single project.",
       "items": [
         {
           "title": "Free",
-          "body": "$0. The complete local upscaler in your browser: 1080p output, adjustable sharpening, before/after preview, local MP4/WebM export. No upload, no sign-up, no count against you. For anyone who occasionally needs a clip made presentable and wants it to stay on their device."
+          "body": "Local 720p/1080p upscaling with adjustable sharpening, before/after preview, audio retained and no watermark. No account, no upload, nothing to pay. [Open the free upscaler](/)."
         },
         {
-          "title": "AI Pro — $5 for your first month, then $12/mo",
-          "body": "For creators who process a few clips every week and want visibly cleaner results before publishing. 30 AI credits a month (1 credit = 1 minute of AI-enhanced video), 1080p AI output with audio kept, batch of up to 3 clips, standard queue. Runs on our cloud, so no GPU is needed on your machine. The intro price is for first-time customers only."
+          "title": "AI subscription",
+          "body": "Cloud AI seconds, reset each month, cancel anytime. Pro: 160 AI seconds a month — $9 for your first month for new customers, then $15/mo, about $0.094 per second. Pro yearly: the same 160 seconds a month at $12.50/mo equivalent, save 17%, billed $150 a year. Studio: 440 AI seconds a month at $40/mo, about $0.091 per second. Studio yearly: $33.33/mo equivalent, save 17%, billed $400 a year. Paid plans add 4K, 60fps, batch queues and cloud download history; Pro batches 3 clips, Studio 10."
         },
         {
-          "title": "AI Pro yearly — $8.25/mo, billed $99 yearly",
-          "body": "The AI Pro plan on a yearly bill — about two months free against paying monthly. Suited to anyone who knows they will keep sending clips to the cloud past a couple of months."
-        },
-        {
-          "title": "AI Studio — $29/mo",
-          "body": "For small businesses and channel owners processing daily or in batches. 100 AI credits a month, 4K AI output, priority queue, batch of up to 10 clips. Everything in AI Pro, at scale."
-        },
-        {
-          "title": "AI Studio yearly — $24.17/mo, billed $290 yearly",
-          "body": "The AI Studio plan on a yearly bill, at roughly a sixth less than paying monthly, for teams settled into a weekly rhythm."
-        },
-        {
-          "title": "Starter Pack — $12 once",
-          "body": "20 AI credits in one purchase that never expire, 1080p AI output. For the box of old clips you want to rescue once, without a subscription. Works alongside any plan or none."
+          "title": "One-time pack",
+          "body": "160 AI Seconds: $19 once, 160 cloud seconds that never expire, about $0.119 per second. No subscription to manage."
         }
       ]
     },
     {
       "id": "comparison",
-      "title": "Compare the plans",
-      "body": "Each row is a feature or limit that differs between the tiers.",
+      "title": "What each plan buys",
+      "body": "One table, the differences that decide it.",
       "table": {
         "caption": "Plan comparison",
-        "lastCheckedAt": "2026-12-18",
         "columns": [
-          "Free",
-          "AI Pro",
-          "AI Studio",
-          "Starter Pack"
+          "Plan",
+          "Price",
+          "Cloud AI seconds",
+          "4K & 60fps",
+          "Batch clips",
+          "Cloud history"
         ],
         "rows": [
           {
             "cells": [
-              "Price",
+              "Free",
               "$0",
-              "$12/mo (first month $5)",
-              "$29/mo"
-            ],
-            "status": "working",
-            "recordKey": "cmp-price"
-          },
-          {
-            "cells": [
-              "Yearly option",
-              "—",
-              "$99/yr ($8.25/mo)",
-              "$290/yr ($24.17/mo)"
-            ],
-            "status": "working",
-            "recordKey": "cmp-yearly"
-          },
-          {
-            "cells": [
-              "AI credits",
               "0",
-              "30 per month",
-              "100 per month"
-            ],
-            "status": "working",
-            "recordKey": "cmp-credits"
-          },
-          {
-            "cells": [
-              "Max AI output",
               "—",
-              "1080p",
-              "4K"
-            ],
-            "status": "working",
-            "recordKey": "cmp-resolution"
-          },
-          {
-            "cells": [
-              "Local upscaling",
-              "Full tool, unmetered",
-              "Included",
-              "Included"
-            ],
-            "status": "working",
-            "recordKey": "cmp-local"
-          },
-          {
-            "cells": [
-              "Batch clips",
-              "1",
               "—",
-              "3"
-            ],
-            "status": "working",
-            "recordKey": "cmp-batch"
-          },
-          {
-            "cells": [
-              "Queue",
-              "—",
-              "Standard",
               "—"
             ],
             "status": "working",
-            "recordKey": "cmp-queue"
+            "recordKey": "tier-free"
           },
           {
             "cells": [
-              "Credits expiry",
-              "—",
-              "Reset monthly",
-              "Reset monthly"
+              "Pro",
+              "$9 first month, then $15/mo",
+              "160/mo",
+              "Yes",
+              "3",
+              "30 days"
             ],
             "status": "working",
-            "recordKey": "cmp-expiry"
+            "recordKey": "tier-pro"
+          },
+          {
+            "cells": [
+              "Pro yearly",
+              "$150 a year ($12.50/mo)",
+              "160/mo",
+              "Yes",
+              "3",
+              "30 days"
+            ],
+            "status": "working",
+            "recordKey": "tier-pro-annual"
+          },
+          {
+            "cells": [
+              "Studio",
+              "$40/mo",
+              "440/mo",
+              "Yes",
+              "10",
+              "90 days"
+            ],
+            "status": "working",
+            "recordKey": "tier-studio"
+          },
+          {
+            "cells": [
+              "Studio yearly",
+              "$400 a year ($33.33/mo)",
+              "440/mo",
+              "Yes",
+              "10",
+              "90 days"
+            ],
+            "status": "working",
+            "recordKey": "tier-studio-annual"
+          },
+          {
+            "cells": [
+              "160 AI Seconds",
+              "$19 once",
+              "160, never expire",
+              "Yes",
+              "1",
+              "—"
+            ],
+            "status": "working",
+            "recordKey": "tier-pack-160"
           }
-        ]
+        ],
+        "lastCheckedAt": "2026-12-26"
       }
     },
     {
-      "id": "checkout",
-      "title": "Checkout and cancellation",
-      "body": "Purchases are not open yet. When paid plans launch, payments will run through Stripe with card, Apple Pay, Google Pay and Link, and you will be able to cancel a subscription whenever you like. The refund terms are in the FAQ and the refund policy."
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "The things buyers ask before checkout."
     }
   ],
   "faq": [
     {
-      "question": "How do credits work?",
-      "answer": "One credit buys one minute of cloud AI-enhanced video. Subscription credits (30 on AI Pro, 100 on AI Studio) reset at the start of each billing cycle. Starter Pack credits are bought once and never expire. Unused subscription credits do not roll over."
+      "question": "What is an AI second?",
+      "answer": "Cloud AI upscaling is metered by seconds of output video. At 1080p, one second of output costs one AI second; at 4K, one second of output costs four, because 4K is billed at a higher rate. Your allowance is spent only when a cloud job runs."
     },
     {
-      "question": "Can I cancel my subscription?",
-      "answer": "Yes, anytime. Paid plans are not on sale yet, so there is nothing to cancel today. When they launch, cancelling stops the next charge and keeps your plan active, with its credits, until the end of the period you have already paid for; you can also reach us through the form on the contact page."
+      "question": "What happens when my seconds run out?",
+      "answer": "Subscription seconds reset at the start of each billing cycle. If you need more before then, you can buy a one-time pack, move up a plan, or keep using the free local upscaler, which is never metered."
     },
     {
-      "question": "Can I get a refund?",
-      "answer": "The Starter Pack and first subscription charges are refundable within 14 days if you have used fewer than 5 credits; the full terms are on the refund policy page. Contact us through the form on the contact page and include the email you paid with."
+      "question": "Do pack seconds expire?",
+      "answer": "No. The 160 AI Seconds pack never expires, so you can use 20 seconds this month and the rest whenever the next project needs them. Subscription allowances are the ones that reset each month."
     },
     {
-      "question": "What happens when I run out of credits?",
-      "answer": "The tool tells you plainly instead of failing. You can move to AI Studio for more monthly credits, buy a Starter Pack to top up, or keep using the free local tool, which never runs out."
-    },
-    {
-      "question": "Do I need an account for the free tool?",
-      "answer": "No. The local upscaler runs in your browser with no sign-in and no limit on how often you use it. An account will only come with a purchase, for checkout and receipts, once paid plans launch."
+      "question": "Can I cancel and get a refund?",
+      "answer": "You can cancel a subscription at any time and keep access until the end of the period you paid for. Refunds follow the refund policy; if a charge looks wrong, write to us first through the contact form."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "WebPage",
-        "name": "Upscale Video pricing",
-        "description": "Free local upscaling, paid cloud AI plans from $12 a month and a $12 one-time credit pack."
-      },
-      {
         "@type": "FAQPage",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "How do credits work?",
+            "name": "What is an AI second?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "One credit buys one minute of cloud AI-enhanced video. Subscription credits reset each cycle; Starter Pack credits never expire."
+              "text": "Cloud AI upscaling is metered by seconds of output video. At 1080p, one second of output costs one AI second; at 4K, one second of output costs four."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I cancel my subscription?",
+            "name": "What happens when my seconds run out?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, anytime. Paid plans are not on sale yet, so there is nothing to cancel today. When they launch, cancelling stops the next charge and keeps the plan active until the end of the paid period."
+              "text": "Subscription seconds reset at the start of each billing cycle. If you need more before then, you can buy a one-time pack, move up a plan, or keep using the free local upscaler."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I get a refund?",
+            "name": "Do pack seconds expire?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Refundable within 14 days if fewer than 5 credits were used; see the refund policy page."
+              "text": "No. The 160 AI Seconds pack never expires. Subscription allowances are the ones that reset each month."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I cancel and get a refund?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can cancel a subscription at any time and keep access until the end of the period you paid for. Refunds follow the refund policy."
             }
           }
         ]
