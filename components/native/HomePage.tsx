@@ -233,6 +233,17 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
           );
         })}
 
+        {(["sharpening", "local-vs-ai"] as const).map((id) => {
+          const s = c.sections.find((x) => x.id === id);
+          if (!s) return null;
+          return (
+            <section key={id} className="uv-section uv-content" id={s.id} aria-labelledby={`h-${s.id}`}>
+              <h2 id={`h-${s.id}`}>{inline(s.title)}</h2>
+              <p className="uv-sectionlede">{inline(s.body)}</p>
+            </section>
+          );
+        })}
+
         <section className="uv-section uv-content" id="section-faq" aria-labelledby="h-faq">
           <h2 id="h-faq">Questions people ask</h2>
           <div className="uv-faq">

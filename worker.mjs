@@ -420,9 +420,6 @@ function loginReady(request, env) {
   return Boolean(new URL(request.url).protocol === 'https:' &&
     env.DB && env.GOOGLE_CLIENT_ID?.trim() && env.GOOGLE_CLIENT_SECRET?.trim());
 }
-function siteOrigin(request, env) {
-  return env.NEXT_PUBLIC_SITE_URL || new URL(request.url).origin;
-}
 function unavailable(request) {
   return wantsHtml(request) ? redirect(302, new URL('/?sign_in=google_auth_not_configured', request.url).href) : j(409, {error:'google_auth_not_configured'});
 }
@@ -439,7 +436,7 @@ async function googleStart(request, env) {
   const state = randomKey(), nonce = randomKey(), verifier = randomKey();
   const target = localPath(new URL(request.url).searchParams.get('returnTo') || '/');
   const auth = new URL('https://accounts.google.com/o/oauth2/v2/auth');
-  auth.search = new URLSearchParams({client_id:env.GOOGLE_CLIENT_ID, redirect_uri:siteOrigin(request, env) + callbackPath, response_type:'code',
+  auth.search = new URLSearchParams({client_id:env.GOOGLE_CLIENT_ID, redirect_uri:siteOrigin(env, request.url) + callbackPath, response_type:'code',
     scope:'openid email profile', state, nonce, code_challenge_method:'S256',
     code_challenge:b64(await crypto.subtle.digest('SHA-256',utf.encode(verifier)))});
   return new Response(null,{status:302,headers:{Location:auth.href,'Cache-Control':'no-store','Set-Cookie':flowCookie([state,nonce,verifier,Date.now(),target].join('.'))}});
@@ -487,7 +484,7 @@ async function googleCallback(request, env) {
         !(Number(time) <= Date.now() && Date.now()-Number(time)<600000)) throw Error('flow');
     const token = await fetchNoRedirect('https://oauth2.googleapis.com/token',{method:'POST',
       body:new URLSearchParams({code:q.get('code'),client_id:env.GOOGLE_CLIENT_ID,client_secret:env.GOOGLE_CLIENT_SECRET,
-        redirect_uri:siteOrigin(request, env) + callbackPath,grant_type:'authorization_code',code_verifier:verifier})});
+        redirect_uri:siteOrigin(env, request.url) + callbackPath,grant_type:'authorization_code',code_verifier:verifier})});
     if (!token.ok) throw Error('exchange');
     const {sub,email} = await verifiedClaims((await token.json()).id_token,env.GOOGLE_CLIENT_ID,nonce);
     let user = await env.DB.prepare("SELECT id FROM users WHERE google_sub = ?").bind(sub).first();
