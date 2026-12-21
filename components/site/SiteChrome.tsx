@@ -1,3 +1,5 @@
+"use client";
+
 import { SiteEvents } from "../SiteEvents";
 import { AccountArea } from "../AccountArea";
 import { usePathname } from "next/navigation";
