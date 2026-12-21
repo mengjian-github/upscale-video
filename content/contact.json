@@ -1,47 +1,59 @@
 {
   "title": "Contact Upscale Video",
-  "description": "Write to Upscale Video about an export problem, a billing question or a privacy request. Say what went wrong and what you expected, and we reply by email.",
+  "description": "Write to the owner of Upscale Video about a wrong result, billing, privacy or a missing feature, and what to include so it can be acted on.",
   "h1": "Contact Upscale Video",
-  "heroText": "Upscale Video is an independent site run by its owner. The fastest way to reach it is the message form below. Messages are read by the owner, and a reply usually goes out within a few days.",
+  "heroText": "The form on this page reaches the site's owner directly. A short message with the right details gets a useful answer; most replies go out within a few days.",
   "ctas": [
     {
-      "label": "Write us a message",
-      "href": "/contact/",
-      "primary": true
+      "label": "Open the pricing page",
+      "href": "/pricing/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "export-problems",
-      "title": "Export problems",
-      "body": "If a 720p or 1080p export failed, or the result came out without its audio track, write in through the form. Tell us your browser and its version, the video's length and format, what you picked, and what you saw instead of the expected result.",
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "Every message lands with the owner, who answers each kind of question in turn. Include what the section asks for and nothing more is needed.",
       "items": [
         {
-          "title": "What to include",
-          "body": "Your browser compatibility details (browser name and version), the video's file type, the output size you chose, and whether the export stopped partway or finished wrong. If the before and after preview looked right but the saved file did not, say that too."
+          "title": "A result that looks wrong",
+          "body": "Say what you put in, what setting you used, and what you expected instead. The input file's format, resolution and length are what make the report reproducible."
+        },
+        {
+          "title": "Paid plans and billing",
+          "body": "Questions about the plans, a renewal, a refund request or a failed checkout. Name the plan and, for payment problems, roughly when the charge happened so the payment record can be found."
+        },
+        {
+          "title": "Privacy and deletion",
+          "body": "Requests to see or delete a message you sent, or a record tied to a purchase. Say which email address the purchase or message used, and the request is honoured."
+        },
+        {
+          "title": "A missing feature or a suggestion",
+          "body": "What you tried to do and where the tool got in the way. Suggestions that several visitors make move up the list."
         }
       ]
     },
     {
-      "id": "billing-and-credits",
-      "title": "Billing and credits",
-      "body": "Questions about a plan, a credit balance or a charge go here as well. Include the email address you paid with so the purchase can be found. For refunds, read the refund policy first, then send the message through the form on this page.",
-      "items": [
-        {
-          "title": "Refund requests",
-          "body": "State what you bought, when, and why you are asking. The terms that decide it are on the refund policy page, linked in the footer of this site."
-        }
-      ]
+      "id": "what-we-cannot-help",
+      "title": "What this site cannot help with",
+      "body": "The owner can answer for this site only. Support for a third-party service, a player or an editor you used the exported file in is that product's job, and footage rights questions belong to whoever holds the rights."
     },
     {
-      "id": "privacy-requests",
-      "title": "Privacy and deletion requests",
-      "body": "If you want a stored message or a purchase record deleted, say so in the form and name the email address it is tied to. What the site stores, and what it never does, is set out in the privacy policy."
+      "id": "write-form",
+      "title": "Write through the form",
+      "body": "Use the message form on this page and include the details from the section above. Every message the form sends is kept for the owner so your question can actually be answered."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Contact Upscale Video"
+    "@type": "ContactPage",
+    "name": "Contact Upscale Video",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Upscale Video",
+      "url": "https://upscalevideo.org/"
+    },
+    "mainEntityOfPage": "https://upscalevideo.org/contact/"
   }
 }

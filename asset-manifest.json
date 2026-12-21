@@ -1,17 +1,17 @@
 {
   "available": [
-    "/images/entities/free-resampling.svg",
-    "/images/entities/free-sharpening.svg",
-    "/images/entities/free-export.svg",
-    "/images/entities/free-no-upload.svg",
-    "/images/entities/cmp-price.svg",
-    "/images/entities/cmp-yearly.svg",
-    "/images/entities/cmp-credits.svg",
-    "/images/entities/cmp-resolution.svg",
-    "/images/entities/cmp-local.svg",
-    "/images/entities/cmp-batch.svg",
-    "/images/entities/cmp-queue.svg",
-    "/images/entities/cmp-expiry.svg"
+    "/images/handheld-clip-source.jpg",
+    "/images/vision-manifest.json",
+    "/images/entities/tier-free.svg",
+    "/images/entities/tier-pro.svg",
+    "/images/entities/tier-pro-annual.svg",
+    "/images/entities/tier-studio.svg",
+    "/images/entities/tier-studio-annual.svg",
+    "/images/entities/tier-pack-160.svg",
+    "/images/entities/refund-wrong-charge.svg",
+    "/images/entities/refund-renewal.svg",
+    "/images/entities/refund-cloud-result.svg",
+    "/images/entities/refund-free-tool.svg"
   ],
   "missing": []
 }

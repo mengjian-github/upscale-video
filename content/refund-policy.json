@@ -1,47 +1,35 @@
 {
-  "title": "Upscale Video Refund & Cancellation Policy",
-  "description": "Cancel a plan any time and charges stop at the period's end. Unused-credit purchases can be refunded within 14 days through the contact form.",
-  "h1": "Refund & Cancellation Policy",
-  "heroText": "This page says how cancelling works, when a refund is due, and how to ask for one. The short version: you can cancel any time, and a purchase you have barely used is refundable within 14 days.",
-  "ctas": [
-    {
-      "label": "Request a refund",
-      "href": "/refund/",
-      "primary": true
-    }
-  ],
+  "title": "Refund Policy – Upscale Video",
+  "description": "When Upscale Video refunds a plan or pack, how cancellation works, and how to request your refund.",
+  "h1": "Refund policy",
+  "heroText": "Subscriptions can be cancelled at any time, and refunds are handled case by case. This page says when a refund applies and how to ask for one.",
+  "ctas": [],
   "sections": [
     {
       "id": "cancellation",
       "title": "Cancelling a subscription",
-      "body": "Cancelling stops the next charge immediately; you keep your remaining credits until the end of the period you already paid for. You can cancel from your account, or write through the contact form with the email you paid with.",
-      "items": [
-        {
-          "title": "Credits left over",
-          "body": "Credits from a cancelled month stay usable until that period ends. They do not carry into the next month and they are not paid out."
-        }
-      ]
+      "body": "You can cancel a paid subscription at any time. Cancelling stops the next renewal and keeps your remaining monthly cloud seconds usable until the end of the period you paid for; it does not claw back what you already have."
     },
     {
-      "id": "when-a-refund-is-due",
-      "title": "When a refund is due",
-      "body": "Ask within 14 days of a purchase and, if you have spent only a small part of its credits, the unused balance is refunded. A one-time pack's credits never expire, so an unused pack bought more than 14 days ago is not refundable. Where AI detail reconstruction delivered badly on a valid input, say so; the owner judges each case and refunds fairly.",
-      "items": [
-        {
-          "title": "What is not refundable",
-          "body": "Credits you have spent on finished jobs, months you have used well past their start, and chargebacks filed before talking to us."
-        }
-      ]
+      "id": "when-we-refund",
+      "title": "When a refund applies",
+      "body": "A duplicate charge, a charge you did not authorise, or a paid result that failed to deliver are refund targets, and the refund goes back through the original payment method. A month you simply did not use is not refunded as a matter of course, because the seconds stay available to you until the period ends; write anyway and the owner will look at the specifics."
     },
     {
-      "id": "how-to-ask",
-      "title": "How to ask",
-      "body": "Refunds are handled personally by the owner. Go to the refund request page, include what you bought and when, and send it through the site's form or by email to hello@upscalevideo.org. Approved refunds go back through the payment provider to the original card."
+      "id": "how-to-request",
+      "title": "How to request one",
+      "body": "Send the request through the form on [the refund request page](/refund/) with the plan, the approximate charge date and what went wrong. Requests are reviewed and answered within a few days, and approved refunds are returned through Stripe to the card that paid."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Upscale Video Refund & Cancellation Policy"
+    "@type": "WebPage",
+    "name": "Refund Policy – Upscale Video",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Upscale Video",
+      "url": "https://upscalevideo.org/"
+    },
+    "mainEntityOfPage": "https://upscalevideo.org/refund-policy/"
   }
 }

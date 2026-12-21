@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-21T11:56:57.464Z",
+  "assets": {
+    "/images/handheld-clip-source.jpg": {
+      "path": "/images/handheld-clip-source.jpg",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "Two hands hold a smartphone in landscape orientation showing a recording interface, filming a person outdoors at golden hour with a blurred field and trees in the background.",
+      "subjectTags": [
+        "smartphone",
+        "hands",
+        "filming",
+        "video recording",
+        "outdoors",
+        "golden hour"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-21T11:56:57.464Z",
+      "sourceEtag": "45731e89655425d6b0ba213616697e78"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-21T11:56:57.464Z"
+  }
+}

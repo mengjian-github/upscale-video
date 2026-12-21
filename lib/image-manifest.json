@@ -25,6 +25,22 @@
       }
     ]
   },
+  "/images/handheld-clip-source.jpg": {
+    "width": 867,
+    "height": 1300,
+    "variants": [
+      {
+        "src": "/images/derived/handheld-clip-source.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/handheld-clip-source.w480.webp",
+        "width": 480,
+        "format": "webp"
+      }
+    ]
+  },
   "/images/sample-720p-0.png": {
     "width": 128,
     "height": 80,

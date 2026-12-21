@@ -1,16 +1,16 @@
 {
   "title": "Upscale Video – Free Browser Video Upscaler, No Upload",
-  "description": "Upscale video to 720p or 1080p right in your browser. Free local resizing with adjustable sharpening, before/after preview and sound kept where supported — no video uploads, no sign-up.",
-  "h1": "Upscale video in your browser",
-  "heroText": "Drop in a low-resolution clip and this page resamples it to 720p or 1080p with adjustable sharpening, entirely on your own device — no uploads, no account.",
+  "description": "Upscale video in your browser free: resize to 720p or 1080p with adjustable sharpening, keep the audio, export MP4 or WebM. No upload, no account, no watermark.",
+  "h1": "Upscale video in your browser, free",
+  "heroText": "Drop in a clip and Upscale Video resizes it to 720p or 1080p on your own device, with an adjustable sharpening pass and a before/after split preview. The file never leaves your browser, there is no account, no watermark and no length cap beyond your device's memory, and the export keeps your original audio whenever the export route supports it.",
   "ctas": [
     {
-      "label": "Upscale a video now",
+      "label": "Choose a file and upscale it",
       "href": "/",
       "primary": true
     },
     {
-      "label": "See what the paid plan adds",
+      "label": "See the AI plans",
       "href": "/pricing/",
       "primary": false
     }
@@ -18,218 +18,87 @@
   "sections": [
     {
       "id": "tool",
-      "title": "The tool",
-      "body": "This is the whole free product: pick a file, choose the output size and sharpening, compare the result, export — all on your device.",
-      "table": {
-        "caption": "What the free tool gives you",
-        "lastCheckedAt": "2026-12-18",
-        "columns": [
-          "What you get",
-          "Detail"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Resampling",
-              "High-quality resize to 720p or 1080p in your browser"
-            ],
-            "status": "working",
-            "recordKey": "free-resampling"
-          },
-          {
-            "cells": [
-              "Adjustable sharpening",
-              "One control, applied during the resize"
-            ],
-            "status": "working",
-            "recordKey": "free-sharpening"
-          },
-          {
-            "cells": [
-              "Export",
-              "Playable MP4 or WebM, saved locally, audio kept where supported"
-            ],
-            "status": "working",
-            "recordKey": "free-export"
-          },
-          {
-            "cells": [
-              "Privacy",
-              "No video uploads — processing never leaves your device"
-            ],
-            "status": "working",
-            "recordKey": "free-no-upload"
-          }
-        ]
-      }
+      "title": "Your video, upscaled before you scroll",
+      "body": "The tool sits on this screen. Pick a video from your device, choose 720p or 1080p, set how much sharpening you want, and compare the original and upscaled frames side by side before you export. Decoding, resizing, sharpening and encoding all happen on your machine, so the result is ready as fast as your device can render it, and you can cancel at any point if you change your mind."
     },
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "Four steps, all of them on your machine.",
+      "body": "Four steps, and every one of them stays on your device. This is ordinary video upscaling done locally: your browser decodes the file, a high-quality resize brings it to the resolution you picked, and an optional sharpening pass restores crispness before the file is written back out.",
       "steps": [
         {
-          "title": "Pick your video",
-          "body": "Choose a file from your device; Upscale Video tells you if this browser cannot decode it."
+          "title": "Open your clip",
+          "body": "Pick a file from your device. Your browser decodes it locally, and the tool checks which formats your browser can handle straight away, so you know before you start whether the clip will open."
         },
         {
-          "title": "Choose size and sharpness",
-          "body": "Set 720p or 1080p and adjust the sharpening; frames resample as the video plays through."
+          "title": "Choose 720p or 1080p",
+          "body": "Select the target video resolution and the preview updates to show how your clip will look at that size. Small or heavily compressed clips usually gain the most."
         },
         {
-          "title": "Compare before and after",
-          "body": "A split preview shows both frames before you commit to a full export."
+          "title": "Set the sharpening",
+          "body": "Dial in as much or as little sharpening as the footage needs, judging it on the before/after split rather than guessing. You can leave it at zero and take the clean resize alone."
         },
         {
-          "title": "Export and keep the file",
-          "body": "Cancel mid-job and everything the job used is released."
-        }
-      ]
-    },
-    {
-      "id": "examples",
-      "title": "What it is good for",
-      "body": "Typical jobs visitors bring to the page, and what changes in each.",
-      "items": [
-        {
-          "title": "Old 480p clips for a modern screen",
-          "body": "Resampled with light sharpening, a soft 480p clip becomes watchable full-screen."
-        },
-        {
-          "title": "Platform uploads that came back blurry",
-          "body": "A larger, cleaner source gives the platform's encoder more to work with."
-        },
-        {
-          "title": "Client footage that needs to be presentable",
-          "body": "A 1080p export with modest sharpening is usually enough."
+          "title": "Export",
+          "body": "Write out a playable MP4 or WebM at your chosen resolution. The original audio is kept whenever the export route supports it, so the file you save is ready to publish as it is."
         }
       ]
     },
     {
       "id": "limits",
       "title": "Honest limits",
-      "body": "This free tool is local resampling with sharpening. It is not AI, and saying so is the point.",
+      "body": "Local resizing is real work with real boundaries, and we would rather name them than blur them.",
       "items": [
         {
-          "title": "No AI detail rebuild",
-          "body": "Sharpening cannot recreate detail the original frames never contained — that AI rebuild is the paid plan's job ([pricing](/pricing/))."
+          "title": "It is not AI",
+          "body": "The tool resamples pixels and sharpens edges. It cannot invent detail that is not in the file: a blurry face stays a blurry face, just larger and cleaner."
         },
         {
-          "title": "Memory limits on long files",
-          "body": "Very long files can hit your browser's memory; the tool warns you instead of failing silently."
+          "title": "Memory is the limit",
+          "body": "Upscaling happens frame by frame in memory. Long videos and large source files need more of it, so a low-memory device can run out before an export finishes."
         },
         {
-          "title": "Audio depends on the export route",
-          "body": "Where a route cannot carry audio, Upscale Video says so before you start."
+          "title": "Cancellation cleans up",
+          "body": "Stop a job at any time and the tool releases the memory it was holding, leaving nothing waiting on a server because nothing was ever sent."
         }
       ]
     },
     {
-      "id": "before-after-480p-1080p",
-      "title": "480p to 1080p: a real before/after comparison",
-      "body": "Spec-sheet numbers cannot show you what resampling does to your footage, so this page shows it on your own clip instead. Load a 480p video, keep the 1080p output selected, and drag the split handle: one side is your original frame, the other is the resampled and lightly sharpened result at the same display size. Judge edges, text and faces on your own material — no invented benchmark scores.",
-      "items": [
-        {
-          "title": "What to look at",
-          "body": "Edges of objects, on-screen text and fine texture. Where the stretched 480p side looks soft or blocky, the upscaled side should read cleaner and more defined."
-        },
-        {
-          "title": "What you are comparing",
-          "body": "Both sides show the same frame at the same size. The difference comes from the resampling filter and the sharpening pass, not from added detail."
-        },
-        {
-          "title": "Your clip, your verdict",
-          "body": "The preview runs on the file you chose, on your device. Nothing is uploaded, and no stock sample stands in for your footage."
-        }
-      ],
-      "handoff": "See it on your own clip: [upscale a video to 1080p](#tool) in the tool at the top of this page — local resize in your browser, sharpening you adjust, before/after preview and local export."
+      "id": "sharpening",
+      "title": "What sharpening does",
+      "body": "A plain resize makes soft edges softer, which is why upscaled footage often looks slightly mushy. The sharpening pass increases contrast along those edges, restoring a crisp look at the new size. The right amount depends on the source: clean screen recordings tolerate more, noisy handheld clips less, and too much of it starts to look harsh. Judge it on the split preview instead of a fixed number, and step down a notch if halos appear around text or faces."
     },
     {
-      "id": "what-1080p-can-do",
-      "title": "What 1080p upscaling can and cannot improve",
-      "body": "Upscaling is resampling, not reconstruction. It is worth being precise about what that means before you run a file through.",
-      "items": [
-        {
-          "title": "What it improves",
-          "body": "A 480p or 720p clip resampled to 1920 × 1080 fits a Full-HD screen or timeline cleanly, and the sharpening pass makes edges read crisper at full screen. Titles, screen recordings and clean camera footage benefit most."
-        },
-        {
-          "title": "What it cannot do",
-          "body": "It cannot rebuild detail the source never had. A soft, noisy or heavily compressed 480p clip stays soft at 1080p, and sharpening pushed too far can make it look worse. This is not an AI detail-rebuild tool and makes no such claim."
-        }
-      ],
-      "handoff": "Try it and judge for yourself: [choose 1080p output and preview the result](#tool) at the top of the page. Everything runs locally in your browser."
-    },
-    {
-      "id": "set-the-1080p-preset",
-      "title": "How to set the 1080p preset on this page",
-      "body": "Upscale Video starts on the 1080p preset; here is how to check and tune it.",
-      "items": [
-        {
-          "title": "Pick the output size",
-          "body": "In Output size, choose 1080p (1920 × 1080). It is the default; 720p (1280 × 720) is the other option when you want a smaller file."
-        },
-        {
-          "title": "Set sharpening around 40%",
-          "body": "The sharpening slider starts at 40%, a light unsharp mask that suits most clips. Lower it for noisy or compressed footage, raise it gently for clean sources, and watch the preview as you move it."
-        },
-        {
-          "title": "Use the before/after split",
-          "body": "Play the preview, then drag the split handle across the frame. One side is your original, the other the upscaled result, so you can compare the same moment side by side."
-        }
-      ],
-      "handoff": "Ready? [Set your clip up in the tool above](#tool): choose 1080p, adjust sharpening, compare the split preview, then export locally."
-    },
-    {
-      "id": "export-and-check",
-      "title": "How to export and check the result",
-      "body": "Export happens in your browser too: the file is written on your device and never uploaded.",
-      "items": [
-        {
-          "title": "Choose the export route",
-          "body": "Start the job and your browser takes the best route it supports: MP4 where it can, otherwise WebM, with a silent GIF as the last-resort fallback. The result line tells you which one you got."
-        },
-        {
-          "title": "Audio is kept where supported",
-          "body": "MP4 and WebM exports carry your original audio where the browser's export route supports it, and the result line tells you whether sound was kept. The GIF fallback carries no sound, and the tool says so when it applies."
-        },
-        {
-          "title": "Verify the saved file",
-          "body": "Download the result, then play the saved file full screen in your own player. Check that the resolution reads 1920 × 1080, the picture looks the way the preview promised, and the sound is there."
-        }
-      ],
-      "handoff": "Run the whole loop now: [upscale your video to 1080p](#tool) at the top of this page — preview, export and check without leaving your browser."
+      "id": "local-vs-ai",
+      "title": "Free local upscaling versus AI upscaling",
+      "body": "Everything on this page runs on your device and costs nothing, because resampling needs no server. What it cannot do is generate detail: reconstructing faces, text and fine textures, or upscale video 4k and beyond at up to 60fps, takes a stronger cloud model, and that is what the paid AI plans sell. The cloud model behind those plans outputs 720p, 1080p, 2K and 4K video, keeping the source audio ([prunaai/p-video-upscale on Replicate](https://replicate.com/prunaai/p-video-upscale)). Its published pricing bills per second of output ([Pruna endpoint documentation](https://docs.pruna.ai/en/stable/docs_pruna_endpoints/performance_models/p-video-upscale.html)), which is why the plans meter cloud work in AI seconds while the local path has no meter at all. Read [how the two lanes are separated](/methodology/) or [see the AI plans](/pricing/)."
     },
     {
       "id": "get-started",
-      "title": "Try it on a clip now",
-      "body": "The tool is at the top of this page, free to use right now."
+      "title": "Ready when your clip is",
+      "body": "No account to make and nothing to upload, so the fastest way to judge the result is on your own footage."
     }
   ],
   "faq": [
     {
-      "question": "Is my video uploaded anywhere?",
-      "answer": "No. Upscale Video decodes, resamples, sharpens and exports your file entirely inside your browser. Nothing is uploaded, no account is needed, and the file stays on your device from start to finish."
+      "question": "Which file formats can I open?",
+      "answer": "MP4 with H.264 video and WebM with VP9 open in every mainstream desktop browser, and codec support is checked the moment you pick a file. MOV, MKV or clips with unusual codecs depend on the decoder your browser ships, so some will refuse to open; the tool tells you that immediately instead of failing halfway through an export."
     },
     {
-      "question": "Does upscaling really improve the quality?",
-      "answer": "It makes a low-resolution clip fit a modern screen cleanly: 480p or 720p source material is resampled to 1080p with adjustable sharpening, so it reads sharper full-screen. See \u201cHonest limits\u201d above for what it will not do."
+      "question": "How long can my video be?",
+      "answer": "There is no fixed time cap. Work is done frame by frame on your device, so a longer video simply takes longer, and the practical limit is your device's memory. Very long clips, or sources already at high resolution, can exhaust memory on phones and tablets."
     },
     {
-      "question": "Is the free tool actually free?",
-      "answer": "Yes. Local processing costs Upscale Video nothing to run, so the free tier is the full local tool with no sign-up and no daily count."
+      "question": "Does it work on a phone?",
+      "answer": "It runs in mobile browsers, but 1080p upscaling is a heavy job. For anything longer than a short clip, a desktop browser is the more reliable choice; on a phone, expect the largest exports to fail if memory runs out."
     },
     {
-      "question": "Why did a long video fail or run slowly?",
-      "answer": "Upscale Video processes frames in your browser's memory, so very long or high-resolution files can hit your device's memory limits. Try a shorter clip, close other tabs, or split the video."
+      "question": "Can I use the exported video commercially?",
+      "answer": "Yes. Exports carry no watermark and the file is yours to publish wherever you like. Commercial use rights for output made by the cloud AI model are included with the paid AI plans."
     },
     {
-      "question": "Why do other paid upscalers exist if resizing is free?",
-      "answer": "Because they sell a different result. Cloud AI services rebuild detail that resizing cannot, and they charge subscription prices for it — Topaz, for example, lists its web video plan at $29 a month ([Topaz pricing](https://www.topazlabs.com/pricing), as of 18 Dec 2026). This site's free tool covers the resizing job; the paid plan is only for when you want that AI rebuild."
-    },
-    {
-      "question": "Will upscaling to 1080p look blurry?",
-      "answer": "It will not look like native 1080p footage, and no honest tool can promise that. Resampling to 1920 × 1080 with light sharpening reads sharper full-screen than simply stretching 480p, because the scaler interpolates cleaner edges instead of enlarging blocks. But it cannot invent detail the source never captured: a soft 480p clip stays soft. Use the before/after split preview on your own clip to judge the difference before you export."
+      "question": "What if a result looks wrong?",
+      "answer": "Tell us through the form on the contact page, and include the input you gave the tool and the result you expected. That is also the right place for a missing format, a bug, or a billing question. You can also read about who runs the site on the about page."
     }
   ],
   "schema": {
@@ -238,48 +107,78 @@
       {
         "@type": "SoftwareApplication",
         "name": "Upscale Video",
+        "url": "https://upscalevideo.org/",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Web browser",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        },
-        "description": "Free browser video upscaler: local resampling to 720p or 1080p with adjustable sharpening, before/after preview and local export. No uploads."
+        "description": "Free browser video upscaler: local 720p/1080p resizing with adjustable sharpening, no upload, no account, no watermark.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "15",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio",
+            "price": "40",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "160 AI Seconds",
+            "price": "19",
+            "priceCurrency": "USD"
+          }
+        ]
       },
       {
         "@type": "FAQPage",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Is my video uploaded anywhere?",
+            "name": "Which file formats can I open?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Upscale Video decodes, resamples, sharpens and exports your file entirely inside your browser. Nothing is uploaded and no account is needed."
+              "text": "MP4 with H.264 video and WebM with VP9 open in every mainstream desktop browser, and codec support is checked the moment you pick a file. MOV, MKV or clips with unusual codecs depend on the decoder your browser ships, so some will refuse to open; the tool tells you that immediately instead of failing halfway through an export."
             }
           },
           {
             "@type": "Question",
-            "name": "Does upscaling really improve the quality?",
+            "name": "How long can my video be?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "It resamples low-resolution material to 1080p with adjustable sharpening so it reads sharper on a modern screen. It does not invent detail the original never had."
+              "text": "There is no fixed time cap. Work is done frame by frame on your device, so a longer video simply takes longer, and the practical limit is your device's memory."
             }
           },
           {
             "@type": "Question",
-            "name": "Is the free tool actually free?",
+            "name": "Does it work on a phone?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Local processing costs Upscale Video nothing to run, so the free tier is the full local tool with no sign-up and no daily count."
+              "text": "It runs in mobile browsers, but 1080p upscaling is a heavy job. For anything longer than a short clip, a desktop browser is the more reliable choice."
             }
           },
           {
             "@type": "Question",
-            "name": "Will upscaling to 1080p look blurry?",
+            "name": "Can I use the exported video commercially?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Resampling to 1920 × 1080 with light sharpening reads sharper full-screen than simply stretching 480p, but it cannot invent detail the source never captured: a soft 480p clip stays soft. Use the before/after split preview on your own clip to judge the difference before you export."
+              "text": "Yes. Exports carry no watermark and the file is yours to publish wherever you like. Commercial use rights for output made by the cloud AI model are included with the paid AI plans."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if a result looks wrong?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Tell us through the form on the contact page, including the input you gave the tool and the result you expected."
             }
           }
         ]

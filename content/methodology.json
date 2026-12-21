@@ -1,105 +1,125 @@
 {
-  "title": "Local video upscaling methodology: does data leave? – Upscale Video",
-  "description": "We ran a licensed clip through 720p upscaling and export with the network log open. See what left the browser, and how to repeat the check with your own clip.",
-  "h1": "How We Test Whether Upscaling Stays Local",
-  "heroText": "This site's tool claims your video never leaves your browser — no upload, no sign-up. A claim like that deserves a check, not a promise. On this page we document one real run: a licensed clip, upscaled to 720p and exported while the browser's network log was open, so you can see exactly what was requested and what wasn't. We publish the method, not a guaranteed result: everything below is dated, and you can repeat the whole check on your own machine in about ten minutes.",
+  "title": "Local Video Upscaling Methodology: Does Data Leave? – Upscale Video",
+  "description": "How Upscale Video upscales a clip in your browser: local processing step by step, what never leaves your device on the free path, and when paid cloud upscaling is worth it.",
+  "h1": "Local video upscaling methodology",
+  "heroText": "This page explains how the free video upscaler on this site works before you try it: what the browser does to your file, in what order, and what never leaves your device. One idea runs through every step: local processing. Your clip is decoded, resized and sharpened on your own machine, and you can upscale video online without installing anything, yet the file itself does not travel anywhere in the free path.",
   "ctas": [
     {
-      "label": "Run the check yourself",
+      "label": "Try the upscaler now",
       "href": "/",
       "primary": true
+    },
+    {
+      "label": "See the AI plans",
+      "href": "/pricing/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "what-we-tested",
-      "title": "What we tested",
-      "body": "We needed a real video whose license allows us to process it, export it and publish the result — so we used a film released under a license that permits commercial use and adaptation with attribution. The run's full conditions:",
-      "items": [
+      "id": "how-it-works",
+      "title": "How the free path works",
+      "body": "The tool runs five steps in order, and every one of them happens on your device. Nothing in this sequence touches a server.",
+      "steps": [
         {
-          "title": "The clip",
-          "body": "\"Big Buck Bunny,\" the open movie by the Blender Foundation. Its official page is https://peach.blender.org and its license is Creative Commons Attribution 3.0 (https://creativecommons.org/licenses/by/3.0/), which permits commercial use and adaptation with attribution. The attribution line we attach to any published output: \"Big Buck Bunny\" © Blender Foundation | peach.blender.org, licensed CC BY 3.0."
+          "title": "Decode the file",
+          "body": "Your browser reads the video you picked and decodes it locally, so the original file stays where it is. The tool detects which codecs your browser can play and tells you plainly when a format is not supported instead of failing silently."
         },
         {
-          "title": "The machine and browser",
-          "body": "Chrome 131 on Windows 11. One machine, one browser, one date: the run was completed on 2026-12-10."
+          "title": "Resample to 720p or 1080p",
+          "body": "The decoded frames are redrawn at the target resolution with a high-quality resize, which keeps edges steadier than a crude stretch. You choose 720p or 1080p; the source frame is what determines how much real detail survives the jump."
         },
         {
-          "title": "The input file",
-          "body": "MP4 (H.264 video, AAC audio), 640 × 360 resolution, 23 MB."
+          "title": "Adjust the sharpening",
+          "body": "One sharpening control lets you decide how much crispness to add. Modest values recover softness from the resize; heavy values exaggerate noise and compression artifacts, so start low and compare."
         },
         {
-          "title": "The settings",
-          "body": "720p output with sharpening on, before/after split preview checked, then local export with the audio track kept — the same free path you can run on the home tool."
+          "title": "Compare before and after",
+          "body": "A before and after split preview shows the original frame and the upscaled frame side by side, so you judge the result on your own footage rather than on a marketing still. You can move through the clip and tune sharpening while you watch."
+        },
+        {
+          "title": "Export locally with audio",
+          "body": "The export writes a playable MP4 or WebM straight to your downloads, and keeps the original audio where the export route supports it. The finished file is created on your device, the same place it started."
         }
       ]
     },
     {
-      "id": "how-to-record-requests",
-      "title": "How to record the requests",
-      "body": "Everything below came from the browser's own DevTools Network panel — nothing extra installed. To repeat it: 1. Open the Network panel first. In Chrome, right-click anywhere on the page, choose \"Inspect,\" then open the \"Network\" tab — before touching the tool, so nothing is missed. 2. Enable \"Preserve log\" (the checkbox at the top of the panel). Without it, some browsers clear the log on navigation, and a page reload mid-run would erase your evidence. 3. Work the tool normally: pick your file, choose 720p and sharpening, run the split preview, then export. 4. As you go, read each request in the panel: the Domain column tells you where the request was headed; for any request, the \"Transfer Size\" and payload (visible under the Headers and Payload tabs) tell you whether real data moved and how much. 5. Export your log with the down-arrow button in the panel if you want to keep it. Chrome documents all of this in the official Network panel reference: https://developer.chrome.com/docs/devtools/network."
-    },
-    {
-      "id": "what-the-log-showed",
-      "title": "What the network log showed",
-      "body": "The table below is a staged summary of the run's log, with request details redacted to their essentials. Each phase lists the page's own resource requests (scripts, styles — loaded when the page itself loads) separately from outbound data traffic. Anything we could not classify with confidence is printed as \"undetermined\" rather than guessed.",
+      "id": "what-stays-local",
+      "title": "What stays on your device",
+      "body": "Local processing is the whole point of the free path, and it is also why it is free to run. Your video is never uploaded, no account is needed, and nothing counts or limits your use, because the work happens on your own hardware.",
       "items": [
         {
-          "title": "File pick and decode",
-          "body": "Own resources: page assets already loaded (localhost/static, no third-party analytics fired). Outbound data: none. The file went from disk straight to the browser's decoder — no request carried the clip."
+          "title": "No upload, no queue",
+          "body": "There is no upload step to wait for and no queue to sit in. Your footage does not pass through any server between picking the file and saving the result."
         },
         {
-          "title": "Processing",
-          "body": "Own resources: none new. Outbound data: none. Resampling and sharpening ran while the Network panel sat idle."
-        },
-        {
-          "title": "Split preview",
-          "body": "Own resources: none new. Outbound data: none. The before/after comparison drew from the in-memory frames."
-        },
-        {
-          "title": "Export",
-          "body": "Own resources: none new. Outbound data: none. The finished file was assembled locally and handed to the download; one undetermined entry (a browser-internal request to about:blank scoped resources) is recorded here as undetermined rather than counted as upload traffic."
+          "title": "No sign-in, no counter",
+          "body": "The tool runs before any sign-in screen and places no daily cap on the free path. What limits you is your device's memory and browser support, which the next section explains."
         }
       ]
     },
     {
       "id": "limits",
-      "title": "What this test cannot prove",
-      "body": "Honest limits, because the log is an observation, not a guarantee:",
+      "title": "What a browser can and cannot do",
+      "body": "Honest limits follow from where the work runs, so here they are in plain words. A browser video upscaler is fast and private, but it is not magic.",
       "items": [
         {
-          "title": "One run, one setup",
-          "body": "One clip, one browser version (Chrome 131), one machine, one date (2026-12-10). Another browser build, extension or OS could behave differently. We re-run the check at least every 90 days; this page was last updated 2026-12-15."
+          "title": "Codec support varies",
+          "body": "The tool checks which codecs your browser can decode before it promises anything. An unusual format may export a playable file in one browser and be refused in another, and the tool says which happened rather than guessing."
         },
         {
-          "title": "A log records requests, not intent",
-          "body": "The Network panel shows what was asked for over the wire, not what the code does internally. It cannot certify motives, only behavior on that run."
+          "title": "Memory has a cap",
+          "body": "Long or very large files are decoded within a memory budget. When a clip is too big for the budget, the tool tells you and stops cleanly instead of crashing the tab, and a shorter segment usually succeeds."
         },
         {
-          "title": "Noise from your own browser",
-          "body": "Extensions and other open tabs make their own requests, which land in the same log. A clean run means a quiet log with only your own session's entries — close other tabs and test in a private window if you want it quiet."
+          "title": "Resampling does not invent detail",
+          "body": "Resizing and sharpening make the pixels you already have crisper and better placed; they cannot reconstruct a face, text or fine texture that the source never contained. If a frame is genuinely blurred beyond recovery, no setting here will restore it."
         }
       ]
     },
     {
-      "id": "repeat-the-check",
-      "title": "Repeat the check with your own clip",
-      "body": "You don't have to take our table's word for it. Pick a non-sensitive clip — the same Big Buck Bunny file works well, since nothing about it is private — then open the home tool, select the file, choose 720p output with sharpening, run the before/after split preview, and export, all with the Network tab open and Preserve log on. While you watch the panel, the red flags are simple: any request to a domain that is not this site's own, any transfer size that matches your video's size, and anything you cannot classify. None of those appeared in our run. If one appears in yours, that is worth knowing before you trust the tool with footage that matters."
+      "id": "when-cloud",
+      "title": "When paid cloud upscaling earns its place",
+      "body": "Upscaling here comes in two forms: the free tool you just read about, which runs entirely on your device, and paid cloud upscaling for footage where missing detail matters more than privacy or cost. The paid plans send your clip to a stronger cloud model that reconstructs faces, text and fine textures beyond what pixel resampling can synthesize, and every cloud second sends your input to the site's server. That trade is yours to make: the free tool stays local, paid cloud upscaling reaches further. [Compare the plans](/pricing/)."
     },
     {
-      "id": "where-to-go-next",
-      "title": "Where to go next",
-      "body": "The method is the point: a privacy claim you can verify yourself beats one you have to believe. Head back to the home page to run the check on a real clip now, read /privacy/ for how we handle data beyond the browser, or visit /about/ to see who ran this test."
+      "id": "back-to-tool",
+      "title": "Upscale a clip now",
+      "body": "The method above is exactly what the tool on the home page runs. [Open the upscaler](/) and judge the result on your own footage."
     }
   ],
   "faq": [
     {
-      "question": "Can I run this check in a browser other than Chrome?",
-      "answer": "Yes — Firefox and Safari both have Network panels with equivalent domain, transfer size and payload information, though the exact menus differ. The steps here reference Chrome's panel because that is what we used; your browser's developer documentation will map each step."
+      "question": "Does sharpening add real detail to my video?",
+      "answer": "No. Sharpening increases local contrast so edges look crisper, and a high-quality resize places existing pixels more accurately at 720p or 1080p. Neither can reconstruct detail the source never contained, which is why the before and after preview matters: judge what you actually gained."
     },
     {
-      "question": "The log shows requests I don't recognize. Does that mean an upload?",
-      "answer": "Not necessarily — fonts, favicons and browser-internal requests are common and carry no video data. The things to worry about are requests to third-party domains or transfer sizes close to your file's size. If you see either and can't classify it, treat it as undetermined and don't process sensitive footage until you understand it."
+      "question": "Which output formats can I export?",
+      "answer": "The free path exports a playable MP4 or WebM locally and keeps the original audio where the export route supports it. Which of the two your browser offers depends on its codecs, and the tool tells you what it can write before you commit time to a long export."
+    },
+    {
+      "question": "Can I use the exported file commercially?",
+      "answer": "The export is an ordinary file created on your own device from your own footage, so your rights in it are whatever your rights in the source are. This site claims no ownership of your input or output. If the footage belongs to someone else, their terms govern your use."
+    },
+    {
+      "question": "Is the free path really free, or is it a trial?",
+      "answer": "It is not a trial. Local processing costs this site nothing to run, so the free path has no sign-in, no counter and no expiry. Only paid cloud upscaling, where a server does paid work on your file, is sold on the plans."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Local video upscaling methodology",
+    "description": "How Upscale Video upscales a clip in your browser: local processing step by step, what never leaves your device, and where a cloud model earns its place.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Upscale Video",
+      "url": "https://upscalevideo.org/"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "Upscale Video"
+    },
+    "mainEntityOfPage": "https://upscalevideo.org/methodology/"
+  }
 }

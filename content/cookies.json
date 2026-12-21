@@ -1,42 +1,25 @@
 {
-  "title": "Cookie Policy",
-  "description": "Upscale Video uses only the cookies sign-in and checkout need. The free browser tool sets none, and there are no advertising cookies.",
+  "title": "Cookie Policy — Upscale Video",
+  "description": "Cookie Policy for Upscale Video: data practices, commitments, and how to reach the operator.",
   "h1": "Cookie Policy",
-  "heroText": "Short and plain: the free tool sets no cookies at all. Cookies appear only when you sign in or buy a plan, and only for those two jobs.",
-  "ctas": [
-    {
-      "label": "Ask about your data",
-      "href": "/contact/",
-      "primary": true
-    }
-  ],
+  "heroText": "This page states the cookie policy for Upscale Video. Practices change only after this page is updated.",
+  "ctas": [],
   "sections": [
     {
-      "id": "essential-cookies",
-      "title": "The cookies we set",
-      "body": "A session cookie keeps you signed in to a paid plan until you sign out, and the payment provider sets its own cookies during checkout, under its own policy. No analytics cookies, no advertising cookies, no tracking pixels.",
-      "items": [
-        {
-          "title": "Controlling them",
-          "body": "Your browser can block or delete cookies at any time; the free tool keeps working with all cookies blocked, because local processing needs none of them."
-        }
-      ]
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "third-parties",
-      "title": "Third parties",
-      "body": "Two services touch your data on this site: the payment provider, when you buy a plan or pack, and the mail handling behind the contact form. Neither is given your video, because free jobs never upload one, and neither may use what it receives for advertising.",
-      "items": [
-        {
-          "title": "Reading more",
-          "body": "What each service receives, and what we keep, is set out in the privacy policy; questions go through the contact form or by email to hello@upscalevideo.org."
-        }
-      ]
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Upscale Video Cookie Policy"
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-21"
   }
 }
