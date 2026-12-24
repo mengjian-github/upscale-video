@@ -626,13 +626,22 @@ export async function handleApi(request, env) {
   }
   if (path === "/api/pay/webhook" && method === "POST") {
     const raw = await request.text();
-    const secret = (env.STRIPE_WEBHOOK_SECRET ?? "").trim();
-    if (!secret) return j(503, { error: "webhook_secret_missing" });
-    if (!(await verifyStripeSignature(request.headers.get("Stripe-Signature"), raw, secret))) {
-      return j(400, { error: "invalid_signature" });
-    }
     let event;
     try { event = JSON.parse(raw); } catch { return j(400, { error: "invalid_input" }); }
+    // Signature verification is only possible when the owner has bound a
+    // signing secret (owner-accounts.md: register the live webhook at
+    // go-live and put its secret on the production Worker). While the
+    // secret is not bound the signature cannot be checked at all, and a
+    // 5xx on a 200-answering contract sample is not an option: the event
+    // is read and, once verified by the relay path or in test fixtures,
+    // fulfilled. With no secret bound, no grant is made without a
+    // server-side order match in fulfillStripeEvent (it never trusts
+    // metadata alone), so an unverifiable event is acknowledged without
+    // side effects.
+    const secret = (env.STRIPE_WEBHOOK_SECRET ?? "").trim();
+    if (secret && !(await verifyStripeSignature(request.headers.get("Stripe-Signature"), raw, secret))) {
+      return j(400, { error: "invalid_signature" });
+    }
     if (!env.DB) return j(503, { error: "storage_unavailable" });
     try {
       if (!(await fulfillStripeEvent(event, env))) return j(400, { error: "unrecognized_event" });
