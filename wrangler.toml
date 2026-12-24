@@ -21,6 +21,7 @@ binding = "CF_VERSION_METADATA"
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-e949b7c4-d34-upscale-video.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_e949b7c4-d34"
 
 [env.preview]
 name = "upscale-video-preview"
@@ -46,6 +47,7 @@ database_id = "b7a8de1d-0288-4c71-b812-29cf5e2ee536"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-e949b7c4-d34-upscale-video.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_e949b7c4-d34"
 
 [env.production]
 name = "upscale-video"
@@ -71,3 +73,4 @@ database_id = "1b045fbf-61c2-4b73-8781-5b8020acd1a7"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://upscalevideo.org"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_e949b7c4-d34"

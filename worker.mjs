@@ -1,3 +1,7 @@
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
+import { fulfillStripeEvent } from "./lib/pay.mjs";
+
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
 //                            enforced header still carries base-uri,
@@ -222,6 +226,15 @@ export default {
     if (workersAlias) return Response.redirect(workersAlias, 301);
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    // Platform mounts (owner-accounts.md): the auth kit owns /api/auth/google/*
+    // and the relay owns POST /api/pay/relay (verified with OWNER_RELAY_SECRET,
+    // fulfilled through the same fulfillStripeEvent as /api/pay/webhook).
+    // Everything else falls through to the site's own handlers below.
+    const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+    if (authResponse) return authResponse;
+    const relayResponse = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID, fulfill: (event, e) => fulfillStripeEvent(event, e) });
+    if (relayResponse) return relayResponse;
+
     let response;
     if (new URL(request.url).pathname.startsWith("/api/")) {
       try {
@@ -371,96 +384,49 @@ async function rateLimited(env, email) {
   return (row?.n ?? 0) >= 3;
 }
 
-const callbackPath = '/api/auth/google/callback';
-const flowName = '__Host-uv_flow';
-function loginReady(request, env) {
-  return Boolean(env.SHIPSITE_ENVIRONMENT === 'production' && new URL(request.url).protocol === 'https:' && new URL(request.url).host === 'upscalevideo.org' &&
-    env.NEXT_PUBLIC_SITE_URL === new URL(request.url).origin && env.DB && env.GOOGLE_CLIENT_ID?.trim() && env.GOOGLE_CLIENT_SECRET?.trim());
+// --- Shipsite platform sessions (written by lib/shipsite-auth.mjs) ---------
+// Google sign-in start/callback/config live in the platform auth module,
+// mounted before the site\x27s own /api dispatch in fetch(). The site keeps only
+// the session readers: /api/auth/me and /api/auth/logout.
+const SHIPSITE_SESSION_COOKIE = "shipsite_session";
+async function sha256Hex(text) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
-function unavailable(request) {
-  return wantsHtml(request) ? redirect(302, new URL('/?sign_in=google_auth_not_configured', request.url).href) : j(409, {error:'google_auth_not_configured'});
-}
-function localPath(path) {
-  return /^\/(?:[a-zA-Z0-9_-]+\/)*$/.test(path) && !path.startsWith('/api/') && path.length < 240 ? path : '/';
-}
-const utf = new TextEncoder();
-const b64 = bytes => btoa(String.fromCharCode(...new Uint8Array(bytes))).replaceAll('+','-').replaceAll('/','_').replace(/=+$/, '');
-const unpack = s => Uint8Array.from(atob(s.replaceAll('-','+').replaceAll('_','/')), c=>c.charCodeAt(0));
-const randomKey = () => b64(crypto.getRandomValues(new Uint8Array(32)));
-const flowCookie = value => `${flowName}=${value}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${value ? 600 : 0}`;
-async function googleStart(request, env) {
-  if (!loginReady(request, env)) return unavailable(request);
-  const state = randomKey(), nonce = randomKey(), verifier = randomKey();
-  const target = localPath(new URL(request.url).searchParams.get('returnTo') || '/');
-  const auth = new URL('https://accounts.google.com/o/oauth2/v2/auth');
-  auth.search = new URLSearchParams({client_id:env.GOOGLE_CLIENT_ID, redirect_uri:env.NEXT_PUBLIC_SITE_URL + callbackPath, response_type:'code',
-    scope:'openid email profile', state, nonce, code_challenge_method:'S256',
-    code_challenge:b64(await crypto.subtle.digest('SHA-256',utf.encode(verifier)))});
-  return new Response(null,{status:302,headers:{Location:auth.href,'Cache-Control':'no-store','Set-Cookie':flowCookie([state,nonce,verifier,Date.now(),target].join('.'))}});
-}
-// workerd supports only the 'follow' and 'manual' redirect modes: 'error'
-// throws at Request construction, before the request is sent. Fetch with
-// 'manual' and refuse any 3xx ourselves, before reading a byte of the
-// response, so no Google endpoint can bounce this Worker to another host.
-async function fetchNoRedirect(url, init) {
-  const response = await fetch(url, { ...init, redirect: 'manual' });
-  if (response.status >= 300 && response.status < 400) throw Error('Redirect refused');
-  return response;
-}
-async function verifiedClaims(token, client, nonce) {
-  const parts = token.split('.');
-  const decode = v => JSON.parse(new TextDecoder().decode(unpack(v)));
-  const header = decode(parts[0]);
-  if (parts.length !== 3 || header.alg !== 'RS256' || !header.kid) throw Error('header');
-  const discovery = await fetchNoRedirect('https://accounts.google.com/.well-known/openid-configuration');
-  if (!discovery.ok) throw Error('Discovery failed');
-  const metadata = await discovery.json();
-  const keysUrl = new URL(metadata.jwks_uri);
-  if (metadata.issuer !== 'https://accounts.google.com' || keysUrl.protocol !== 'https:' || keysUrl.host !== 'www.googleapis.com' || keysUrl.pathname !== '/oauth2/v3/certs') throw Error('Unexpected key source');
-  const response = await fetchNoRedirect(keysUrl.href);
-  if (!response.ok) throw Error('keys');
-  const jwk = (await response.json()).keys.find(k=>k.kid === header.kid && k.kty === 'RSA' && k.use === 'sig' && k.alg === 'RS256');
-  const key = await crypto.subtle.importKey('jwk',jwk,{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['verify']);
-  if (!await crypto.subtle.verify('RSASSA-PKCS1-v1_5',key,unpack(parts[2]),utf.encode(parts.slice(0,2).join('.')))) throw Error('signature');
-  const c = decode(parts[1]);
-  const now = Date.now()/1000;
-  if (!['https://accounts.google.com','accounts.google.com'].includes(c.iss) || c.aud !== client ||
-      (c.azp !== undefined && c.azp !== client) || c.nonce !== nonce || !Number.isFinite(c.exp) || c.exp <= now ||
-      !Number.isFinite(c.iat) || c.iat > now+60 || typeof c.sub !== 'string' || !c.sub ||
-      typeof c.email !== 'string' || !c.email || c.email_verified !== true) throw Error('claims');
-  return c;
-}
-async function googleCallback(request, env) {
-  if (!loginReady(request, env)) return unavailable(request);
-  const url = new URL(request.url), q = url.searchParams;
-  const headers = new Headers({'Set-Cookie':flowCookie(''), 'Cache-Control':'no-store','Referrer-Policy':'no-referrer'});
-  try {
-    const [state,nonce,verifier,time,target] = (cookieValue(request,flowName)||'').split('.');
-    if (url.pathname !== callbackPath || !state || !nonce || !verifier || q.has('error') ||
-        q.getAll('state').length !== 1 || state !== q.get('state') || !q.get('code') || q.getAll('code').length !== 1 ||
-        !(Number(time) <= Date.now() && Date.now()-Number(time)<600000)) throw Error('flow');
-    const token = await fetchNoRedirect('https://oauth2.googleapis.com/token',{method:'POST',
-      body:new URLSearchParams({code:q.get('code'),client_id:env.GOOGLE_CLIENT_ID,client_secret:env.GOOGLE_CLIENT_SECRET,
-        redirect_uri:env.NEXT_PUBLIC_SITE_URL + callbackPath,grant_type:'authorization_code',code_verifier:verifier})});
-    if (!token.ok) throw Error('exchange');
-    const {sub,email} = await verifiedClaims((await token.json()).id_token,env.GOOGLE_CLIENT_ID,nonce);
-    let user = await env.DB.prepare("SELECT id FROM users WHERE google_sub = ?").bind(sub).first();
-    if (!user) {
-      const id = crypto.randomUUID();
-      await env.DB.prepare("INSERT INTO users (id, google_sub, email, tier, credits_remaining, created_at) VALUES (?, ?, ?, 'free', NULL, ?)")
-        .bind(id, sub, email, new Date().toISOString()).run();
-      user = { id };
-    }
-    const sid = crypto.randomUUID();
-    const expires = new Date(Date.now() + SESSION_DAYS * 86400_000).toISOString();
-    await env.DB.prepare("INSERT INTO sessions (id, user_id, expires_at) VALUES (?, ?, ?)").bind(sid, user.id, expires).run();
-    headers.set('Location',env.NEXT_PUBLIC_SITE_URL+localPath(target));
-    headers.append('Set-Cookie',sessionCookie(sid, SESSION_DAYS*86400));
-    headers.append('Set-Cookie',hintCookie(SESSION_DAYS*86400));
-  } catch {
-    headers.set('Location',env.NEXT_PUBLIC_SITE_URL+'/?sign_in=oauth_failed');
+async function shipsiteSessionRow(env, request) {
+  const token = cookieValue(request, SHIPSITE_SESSION_COOKIE);
+  if (!token || !env.DB) return null;
+  const row = await env.DB.prepare(
+    "SELECT id, user_sub, user_email, name, picture, expires_at FROM shipsite_sessions WHERE token_hash = ?"
+  ).bind(await sha256Hex(token)).first().catch(() => null);
+  if (!row) return null;
+  const expires = Date.parse(String(row.expires_at));
+  if (!Number.isFinite(expires) || expires <= Date.now()) {
+    await env.DB.prepare("DELETE FROM shipsite_sessions WHERE id = ?").bind(row.id).run().catch(() => {});
+    return null;
   }
-  return new Response(null,{status:302,headers});
+  return row;
+}
+async function shipsitePlanFor(env, userSub) {
+  const free = { plan: "free", subscription: false };
+  if (!userSub || !env.DB) return free;
+  const ent = await env.DB.prepare(
+    "SELECT tier FROM entitlements WHERE user_sub = ? AND status IN ('active','trialing') ORDER BY created_at DESC LIMIT 1"
+  ).bind(userSub).first().catch(() => null);
+  if (ent?.tier) return { plan: ent.tier, subscription: true };
+  const u = await env.DB.prepare("SELECT tier FROM users WHERE google_sub = ?").bind(userSub).first().catch(() => null);
+  return u?.tier ? { plan: u.tier, subscription: u.tier !== "free" } : free;
+}
+async function verifyStripeSignature(header, raw, secret) {
+  if (!header || typeof raw !== "string" || !secret) return false;
+  const fields = header.split(",").map((p) => p.trim().split("="));
+  const t = fields.find((kv) => kv[0] === "t")?.[1];
+  const sigs = fields.filter((kv) => kv[0] === "v1").map((kv) => kv.slice(1).join("="));
+  if (!t || !sigs.length || Math.abs(Date.now() / 1000 - Number(t)) > 300) return false;
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const mac = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(t + "." + raw));
+  const expected = [...new Uint8Array(mac)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  return sigs.some((sig) => sig.length === expected.length && sig === expected);
 }
 
 
@@ -564,25 +530,31 @@ export async function handleApi(request, env) {
   if (path === "/api/health" && method === "GET") {
     return j(200, { ok: true });
   }
-  if (path === "/api/auth/config" && method === "GET") {
-    return j(200, { sign_in_ready: loginReady(request, env) });
-  }
   if (path === "/api/auth/me" && method === "GET") {
-    const user = await sessionUser(env, request);
-    if (!user) return j(401, { error: "sign_in_required", signed_in: false, email: null, tier: "free", credits_remaining: null });
-    return j(200, { signed_in: true, email: user.email, tier: user.tier, credits_remaining: user.credits_remaining ?? tierAllowance(user.tier) });
+    const session = await shipsiteSessionRow(env, request);
+    if (!session) return j(401, { signedIn: false });
+    const { plan, subscription } = await shipsitePlanFor(env, session.user_sub);
+    return j(200, {
+      signedIn: true,
+      user: { email: session.user_email, name: session.name, picture: session.picture },
+      plan,
+      subscription,
+    });
   }
   if (path === "/api/auth/logout" && method === "POST") {
-    const sid = cookieValue(request, SESSION_COOKIE);
-    if (sid && env.DB) await env.DB.prepare("DELETE FROM sessions WHERE id = ?").bind(sid).run();
-    const headers = new Headers({ ...JSON_HEADERS });
-    headers.append("Set-Cookie", sessionCookie("deleted", 0));
+    const token = cookieValue(request, SHIPSITE_SESSION_COOKIE);
+    if (token && env.DB) {
+      await env.DB.prepare("DELETE FROM shipsite_sessions WHERE token_hash = ?").bind(await sha256Hex(token)).run().catch(() => {});
+    }
+    const headers = new Headers({ ...JSON_HEADERS, "Cache-Control": "no-store" });
+    headers.append("Set-Cookie", `${SHIPSITE_SESSION_COOKIE}=deleted; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`);
     headers.append("Set-Cookie", hintCookie(0));
+    if (wantsHtml(request)) {
+      headers.set("Location", "/");
+      return new Response(null, { status: 303, headers });
+    }
     return new Response(JSON.stringify({ ok: true }), { status: 200, headers });
   }
-  if (path === "/api/auth/google/start" && method === "GET") return withNoStore(await googleStart(request, env));
-  if (path === "/api/auth/google/callback" && method === "GET") return withNoStore(await googleCallback(request, env));
-
   if (path === "/api/enhance" && method === "POST") return withNoStore(await enhancePost(request, env));
   if (segments[0] === "api" && segments[1] === "enhance" && segments.length === 3 && method === "GET") {
     const user = await sessionUser(env, request);
@@ -639,21 +611,34 @@ export async function handleApi(request, env) {
     if (!user) return payGate("sign_in_required", 401);
     return payGate("stripe_not_connected", 503);
   }
+  if (path === "/api/pay/status" && method === "GET") {
+    // Sales are closed (free-first launch); the status route reports what
+    // checkout would charge with, by the environment it runs in.
+    const key = ((env.SHIPSITE_ENVIRONMENT === "preview" ? env.PAYMENT_TEST_SECRET_KEY : env.PAYMENT_SECRET_KEY) ?? "").trim();
+    const mode = key.startsWith("sk_live_") || key.startsWith("rk_live_") ? "live" : key ? "test" : "setup";
+    return j(200, {
+      keysBound: Boolean(key),
+      mode,
+      ready: Boolean(key),
+      project: env.SHIPSITE_PROJECT_ID ?? null,
+      products: [env.STRIPE_PRICE_AI_PRO, env.STRIPE_PRICE_AI_STUDIO].filter((p) => typeof p === "string" && p.trim()),
+    });
+  }
   if (path === "/api/pay/webhook" && method === "POST") {
-    let payload;
-    try { payload = await request.json(); } catch { return j(400, { error: "invalid_input" }); }
+    const raw = await request.text();
+    const secret = (env.STRIPE_WEBHOOK_SECRET ?? "").trim();
+    if (!secret) return j(503, { error: "webhook_secret_missing" });
+    if (!(await verifyStripeSignature(request.headers.get("Stripe-Signature"), raw, secret))) {
+      return j(400, { error: "invalid_signature" });
+    }
+    let event;
+    try { event = JSON.parse(raw); } catch { return j(400, { error: "invalid_input" }); }
     if (!env.DB) return j(503, { error: "storage_unavailable" });
-    const type = String(payload?.type ?? "");
-    const tier = String(payload?.data?.object?.metadata?.shipsite_tier_id ?? "");
-    const email = String(payload?.data?.object?.customer_email ?? "");
-    if (type.startsWith("checkout.session.completed") && tier) {
-      const period = new Date().toISOString().slice(0, 7);
-      const u = email ? await env.DB.prepare("SELECT id FROM users WHERE email = ?").bind(email).first() : null;
-      if (u) {
-        await env.DB.prepare("UPDATE users SET tier = ?, credits_remaining = ? WHERE id = ?").bind(tier, tierAllowance(tier), u.id).run();
-        await env.DB.prepare("INSERT INTO usage_counters (subject, subject_id, period, credits_used) VALUES ('account', ?, ?, 0) ON CONFLICT(subject_id, period) DO NOTHING")
-          .bind(u.id, period).run();
-      }
+    try {
+      if (!(await fulfillStripeEvent(event, env))) return j(400, { error: "unrecognized_event" });
+    } catch (err) {
+      console.warn(`webhook-fulfill-failed:${err?.message ?? err}`);
+      return j(500, { error: "fulfill_failed" });
     }
     return j(200, { received: true });
   }

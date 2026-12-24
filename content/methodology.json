@@ -82,6 +82,87 @@
       ]
     },
     {
+      "id": "worked-example",
+      "title": "A worked example: deciding whether a request is an upload",
+      "body": "The judgment call in this check is never \"were there requests?\" — there always are. It is \"does any single request carry my video?\" Here is the decision applied to a real-looking log line, so you can copy the reasoning rather than our conclusion.",
+      "items": [
+        {
+          "title": "The line under inspection",
+          "body": "Say the panel shows: POST https://cdn.example-analytics.com/collect, transfer size 1.2 kB, payload a JSON string of page events. That is a request you must classify before you can call the run clean."
+        },
+        {
+          "title": "Question 1 — destination",
+          "body": "Is the domain this site's own? cdn.example-analytics.com is not, so the request needs a second question. A first-party request to the same origin you are already on can stop here: page assets are expected traffic."
+        },
+        {
+          "title": "Question 2 — size",
+          "body": "Does the transfer size plausibly match your video? Our input was 23 MB; a 23 MB outbound POST would be the signature of an upload. 1.2 kB is four orders of magnitude smaller than the file, so no video data moved in it."
+        },
+        {
+          "title": "Question 3 — payload",
+          "body": "Open the Payload tab and read what was actually sent: page-URL strings, timestamps, event names. If the payload contained binary data, a blob URL, or a chunk sized like part of your file, the answer changes to \"undetermined\" and the run is not clean until you can explain it."
+        },
+        {
+          "title": "The verdict, and what it licenses",
+          "body": "Third-party domain, kilobyte-scale, text payload you can read: that is analytics noise, not an upload. You record it as classified, keep the run green, and note it in your own log so a future run can tell a new request from a recurring one."
+        }
+      ]
+    },
+    {
+      "id": "decision-criteria",
+      "title": "Decision criteria: when a run passes",
+      "body": "We call a run clean only when every one of these holds at once. If any fails, the honest output is \"undetermined\", not a pass:",
+      "items": [
+        {
+          "title": "No third-party domain carries your data",
+          "body": "Every request with a payload during pick, process, preview and export goes to the origin serving the page. Requests that fire before you touch the tool (fonts, favicons, browser-internal lookups) are judged separately and never count toward a pass."
+        },
+        {
+          "title": "No transfer size matches the media",
+          "body": "No outbound request moves bytes within an order of magnitude of the input file (ours: 23 MB). A 2 kB telemetry ping and a 20 MB POST are not the same event, and the criteria must tell them apart."
+        },
+        {
+          "title": "The panel is quiet during processing",
+          "body": "Between the file finishing decode and the export finishing encode, the log adds nothing. Processing that phones home has to happen in that window, which is exactly why Preserve log stays on for the whole run."
+        },
+        {
+          "title": "Every entry is classified",
+          "body": "Each line in the final log is first-party, explained noise, or explicitly marked undetermined. A pass with unexplained entries is not a pass; it is an unfinished check."
+        },
+        {
+          "title": "The evidence is dated and repeatable",
+          "body": "The log, the input file and the settings are recorded with the run's date, and the method page says how to reproduce all three. A result another person cannot reproduce is an anecdote, not a check."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Troubleshooting your own run",
+      "body": "These are the failures we have seen (or expect) when repeating the check, and what each one actually means:",
+      "items": [
+        {
+          "title": "The log is full of entries before you touch the tool",
+          "body": "Normal. The page's own scripts and styles, fonts and favicons all load up front. Filter by domain or clear the panel after the page settles, then start the tool run so the interesting window stays readable."
+        },
+        {
+          "title": "Preserve log was off and the export cleared the panel",
+          "body": "The run is void, not suspicious — you lost the recording, not the evidence. Re-run with Preserve log enabled before you pick the file. Do not reconstruct a pass from memory."
+        },
+        {
+          "title": "A large outbound request appears mid-run",
+          "body": "Stop and read it before concluding anything. Check the Payload tab: browser-internal uploads (crash reports, extension sync) exist and can be sizable. If the payload is not your video and the domain is explainable, classify it and continue; if you cannot explain it, mark the run undetermined."
+        },
+        {
+          "title": "Your input file is bigger than the browser wants to decode",
+          "body": "A multi-gigabyte file can stall or crash the decoder, and a crashed run proves nothing. Trim to a short section with ffmpeg or an online trimmer before you start — the privacy question is per-frame, so a shorter clip answers it just as well."
+        },
+        {
+          "title": "Entries from other tabs and extensions mix in",
+          "body": "Close other tabs and run in a private window with extensions disabled. If requests still appear from domains you cannot attribute, name them undetermined in your log — that honesty is the point of the method, not a flaw in it."
+        }
+      ]
+    },
+    {
       "id": "repeat-the-check",
       "title": "Repeat the check with your own clip",
       "body": "You don't have to take our table's word for it. Pick a non-sensitive clip — the same Big Buck Bunny file works well, since nothing about it is private — then open the home tool, select the file, choose 720p output with sharpening, run the before/after split preview, and export, all with the Network tab open and Preserve log on. While you watch the panel, the red flags are simple: any request to a domain that is not this site's own, any transfer size that matches your video's size, and anything you cannot classify. None of those appeared in our run. If one appears in yours, that is worth knowing before you trust the tool with footage that matters."
