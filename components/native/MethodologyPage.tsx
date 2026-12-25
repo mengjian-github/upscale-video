@@ -63,6 +63,7 @@ export default function MethodologyPage({ route, content, config }: Props) {
 
         <nav className="related-links" aria-label="Related pages">
           <ul>
+            <li><a href="/ai-video-upscaler/">AI video upscaler: what it really does</a></li>
             <li><a href="/">The free local upscaler</a></li>
             <li><a href="/privacy/">Privacy policy</a></li>
             <li><a href="/about/">About this site</a></li>

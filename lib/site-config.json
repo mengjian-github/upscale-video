@@ -277,6 +277,17 @@
       "navLabel": "Methodology",
       "lastModified": "2026-12-20",
       "canonical": "/methodology/"
+    },
+    {
+      "path": "/ai-video-upscaler/",
+      "contentKey": "ai-video-upscaler",
+      "role": "feature",
+      "title": "AI Video Upscaler: What AI Does vs. Local Upscaling",
+      "description": "What an AI video upscaler really does, what free in-browser upscaling (local resize plus sharpening) delivers, and how this tool exports 1080p with no upload.",
+      "index": true,
+      "navLabel": "AI upscaler",
+      "lastModified": "2026-12-25",
+      "canonical": "/ai-video-upscaler/"
     }
   ],
   "nav": [
@@ -291,6 +302,10 @@
     {
       "label": "Methodology",
       "href": "/methodology/"
+    },
+    {
+      "label": "AI upscaler",
+      "href": "/ai-video-upscaler/"
     }
   ],
   "navGroups": [],
