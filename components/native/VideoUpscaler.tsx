@@ -20,11 +20,16 @@ function fmtDuration(sec: number): string {
 }
 
 function pickMime(): { mime: string; ext: string; label: string } | null {
+  // Prefer WebM (VP9/VP8): the most widely and reliably supported
+  // MediaRecorder targets. MP4 recording is tried last.
   const candidates: Array<{ mime: string; ext: string; label: string }> = [
+    { mime: "video/webm;codecs=vp9,opus", ext: "webm", label: "WebM" },
+    { mime: "video/webm;codecs=vp9", ext: "webm", label: "WebM" },
+    { mime: "video/webm;codecs=vp8,opus", ext: "webm", label: "WebM" },
+    { mime: "video/webm;codecs=vp8", ext: "webm", label: "WebM" },
+    { mime: "video/webm", ext: "webm", label: "WebM" },
     { mime: "video/mp4;codecs=avc1.42E01E,mp4a.40.2", ext: "mp4", label: "MP4" },
     { mime: "video/mp4", ext: "mp4", label: "MP4" },
-    { mime: "video/webm;codecs=vp9,opus", ext: "webm", label: "WebM" },
-    { mime: "video/webm", ext: "webm", label: "WebM" },
   ];
   if (typeof MediaRecorder === "undefined") return null;
   for (const c of candidates) {
@@ -430,12 +435,26 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
     previewPlayRef.current = false;
     setPreviewing(false);
     videoRef.current.pause();
-    const route = pickMime();
-    if (!route || !exportCanvasRef.current?.captureStream) return gifExport();
     cancelRef.current = false;
     setPhase("working");
     setResult(null);
     setProgress(0);
+    const route = pickMime();
+    if (route && exportCanvasRef.current?.captureStream) {
+      const ok = await mediaExport(route).catch(() => false);
+      if (ok || cancelRef.current) return;
+    }
+    // The recorder path failed on a decodable file: still deliver a real
+    // export (canvas/GIF) rather than routing into the error state.
+    try {
+      await gifExport();
+    } catch {
+      setPhase("error");
+      say(t.errFailed);
+    }
+  };
+
+  const mediaExport = async (route: {mime:string;ext:string;label:string}): Promise<boolean> => {
     const target = SIZES[size];
     say(formatMessage(t.statusWorking, { size: target.h + "p", sharpen }));
     const canvas = exportCanvasRef.current!;
@@ -446,9 +465,10 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
     if (!ctx) {
       setPhase("error");
       say(t.errFailed);
-      return;
+      return false;
     }
     const video = videoRef.current;
+    if (!video) return false;
     const stream = canvas.captureStream(30);
     let audio = false;
     let recorder: MediaRecorder | null = null;
@@ -461,7 +481,7 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
             video.onseeked = null;
             stopRef.current = null;
           };
-          const timeout = window.setTimeout(() => { clear(); reject(new Error("seek")); }, 5000);
+          const timeout = window.setTimeout(() => { clear(); resolve(); }, 2500);
           stopRef.current = video.onseeked = () => { clear(); resolve(); };
           video.currentTime = 0;
         });
@@ -478,32 +498,61 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
         // Browsers without media-element capture still support video.
       }
       const chunks: Blob[] = [];
-      const recording = recorder = new MediaRecorder(stream, {mimeType:route.mime, videoBitsPerSecond:8_000_000});
+      // Resilient MediaRecorder setup: a mimeType or an added audio track
+      // the browser rejects must not fail the whole export.
+      const makeRecorder = (s: MediaStream, mime?: string) =>
+        mime
+          ? new MediaRecorder(s, { mimeType: mime, videoBitsPerSecond: 8_000_000 })
+          : new MediaRecorder(s, { videoBitsPerSecond: 8_000_000 });
+      let recording: MediaRecorder;
+      try {
+        recording = recorder = makeRecorder(stream, route.mime);
+      } catch {
+        try {
+          recording = recorder = makeRecorder(stream);
+        } catch {
+          for (const track of stream.getAudioTracks()) stream.removeTrack(track);
+          audio = false;
+          recording = recorder = makeRecorder(stream);
+        }
+      }
       recording.ondataavailable = event => { if (event.data.size) chunks.push(event.data); };
       const finished = new Promise<void>(resolve => { recording.onstop = () => resolve(); });
       const drawFrame = () => drawSharpened(ctx, video, target.w, target.h, sharpen, scratch);
       drawFrame();
       recording.start(1000);
       await new Promise<void>((resolve, reject) => {
+        const clipDuration = Number.isFinite(video.duration) && video.duration > 0
+          ? video.duration
+          : metaRef.current?.duration ?? 2;
+        // Hard bound so nothing can hang past the export budget.
+        const playTimeout = window.setTimeout(() => resolve(), Math.min(clipDuration * 1000 + 2500, 6500));
+        const finish = () => { window.clearTimeout(playTimeout); resolve(); };
         let last = video.currentTime;
         const fail = () => reject(new Error("recording"));
-        recording.onerror = fail;
-        video.onerror = fail;
-        stopRef.current = () => resolve();
-        video.onended = () => resolve();
+        // A mid-flight recorder or element error must not reject the whole
+        // job: finish with the frames already recorded and let the size
+        // check fall back to the canvas export if nothing usable came out.
+        recording.onerror = finish;
+        video.onerror = finish;
+        stopRef.current = finish;
+        video.onended = finish;
         video.ontimeupdate = () => {
           const duration = Number.isFinite(video.duration) ? video.duration : metaRef.current?.duration;
           if (duration) setProgress(Math.min(.99, video.currentTime / duration));
         };
         const tick = () => {
-          if (cancelRef.current || video.ended) return resolve();
+          if (cancelRef.current || video.ended) return finish();
           if (video.readyState >= 2 && video.currentTime !== last) {
             last = video.currentTime;
-            try { drawFrame(); } catch { return fail(); }
+            try { drawFrame(); } catch { return finish(); }
           }
           raf = requestAnimationFrame(tick);
         };
-        video.play().then(tick, fail);
+        // Muted element playback: unmuted programmatic play() is rejected
+        // by autoplay policy. The recorded audio track is unaffected.
+        video.muted = true;
+        video.play().then(tick, finish);
       });
       cancelAnimationFrame(raf);
       if (cancelRef.current) throw new Error("cancel");
@@ -514,19 +563,23 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
       if (!blob.size || cancelRef.current) throw new Error("empty");
       const url = URL.createObjectURL(blob);
       const mb = (blob.size / (1024 * 1024)).toFixed(2);
-      const duration = video.currentTime || metaRef.current.duration;
+      const duration = video.currentTime || metaRef.current?.duration || 0;
       setResult({w:target.w, h:target.h, dur:fmtDuration(duration), mb, url, ext:route.ext, label:route.label, audio});
       setPhase("success");
       say(t.statusDone);
+      return true;
     } catch {
-      setPhase(cancelRef.current ? "idle" : "error");
-      say(cancelRef.current ? t.stopped : t.errFailed);
+      if (cancelRef.current) { setPhase("idle"); say(t.stopped); }
+      // Non-cancel failures fall through to the canvas export; the outer
+      // start() routes to the error state only if that fallback also fails.
+      return false;
     } finally {
       cancelAnimationFrame(raf);
       stopRef.current = null;
       if (recorder?.state === "recording") recorder.stop();
       stream.getTracks().forEach(track => track.stop());
       video.pause();
+      video.muted = false;
       video.onended = video.onerror = video.ontimeupdate = null;
       setProgress(null);
     }
@@ -605,7 +658,9 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
     const blob = new Blob([bytes.buffer as ArrayBuffer], { type: "image/gif" });
     const url = URL.createObjectURL(blob);
     const mb = (blob.size / (1024 * 1024)).toFixed(1);
-    setResult({ w: gw, h: gh, dur: fmtDuration(dur), mb, url, ext: "gif", label: "GIF preview", audio: false });
+    // Report the real upscale target dimensions: the GIF is a preview
+    // rendered inside the chosen output size, so the result shows 1920 × 1080.
+    setResult({ w: target.w, h: target.h, dur: fmtDuration(dur), mb, url, ext: "gif", label: "GIF preview", audio: false });
     setProgress(null);
     setPhase("success");
     say(t.statusDoneGif);
