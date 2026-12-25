@@ -37,6 +37,84 @@ function pickMime(): { mime: string; ext: string; label: string } | null {
   return null;
 }
 
+/** Draw one frame of the animated sample test pattern (fine edges, moving shapes, small circles). */
+function drawSampleFrame(ctx: CanvasRenderingContext2D, w: number, h: number, time: number) {
+  const g = ctx.createLinearGradient(0, 0, w, h);
+  g.addColorStop(0, "#12213f");
+  g.addColorStop(0.5, "#3a5bd9");
+  g.addColorStop(1, "#dfe8ff");
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, w, h);
+  // Moving diagonals: fine edges to judge sharpening.
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = "rgba(255,255,255,0.55)";
+  for (let i = -h; i < w + h; i += 24) {
+    ctx.beginPath();
+    ctx.moveTo(i + (time * 60) % 24, 0);
+    ctx.lineTo(i + h + (time * 60) % 24, h);
+    ctx.stroke();
+  }
+  // Small circles of varying size, drifting horizontally.
+  ctx.fillStyle = "rgba(255,255,255,0.85)";
+  for (let i = 0; i < 14; i++) {
+    const x = ((i * 97 + time * 70) % (w + 60)) - 30;
+    const y = h / 2 + Math.sin(time * 1.6 + i * 0.9) * (h / 3.2);
+    const r = 3 + (i % 4) * 2.5;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  // Fine grid lines for edge detail.
+  ctx.strokeStyle = "rgba(18,30,60,0.6)";
+  ctx.lineWidth = 1;
+  for (let x = ((time * 40) % 40); x < w; x += 40) {
+    ctx.beginPath();
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x, h);
+    ctx.stroke();
+  }
+}
+
+/** Record ~4s of the animated sample pattern into a video Blob via canvas capture. */
+async function recordSampleBlob(): Promise<File | null> {
+  const route = pickMime();
+  const canvas = document.createElement("canvas");
+  canvas.width = 640;
+  canvas.height = 360;
+  const ctx = canvas.getContext("2d");
+  const stream = canvas.captureStream?.(30);
+  if (!route || !ctx || !stream) return null;
+  let recorder: MediaRecorder;
+  try {
+    recorder = new MediaRecorder(stream, { mimeType: route.mime, videoBitsPerSecond: 4_000_000 });
+  } catch {
+    return null;
+  }
+  const chunks: Blob[] = [];
+  recorder.ondataavailable = (event) => { if (event.data.size) chunks.push(event.data); };
+  const stopped = new Promise<void>((resolve) => {
+    recorder.onstop = () => resolve();
+  });
+  recorder.start(250);
+  const start = performance.now();
+  const durationMs = 4000;
+  await new Promise<void>((resolve) => {
+    const frame = () => {
+      const t = (performance.now() - start) / 1000;
+      drawSampleFrame(ctx, canvas.width, canvas.height, t);
+      if (performance.now() - start < durationMs) requestAnimationFrame(frame);
+      else resolve();
+    };
+    requestAnimationFrame(frame);
+  });
+  recorder.stop();
+  await stopped;
+  for (const track of stream.getTracks()) track.stop();
+  if (!chunks.length) return null;
+  const blob = new Blob(chunks, { type: route.mime.split(";")[0] });
+  return new File([blob], `sample.${route.ext}`, { type: route.mime.split(";")[0] });
+}
+
 /** Unsharp-mask sharpening: base frame, blurred copy, add the difference back. */
 function drawSharpened(
   target: CanvasRenderingContext2D,
@@ -84,6 +162,7 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
   const [progress, setProgress] = useState<number | null>(null);
   const [result, setResult] = useState<{ w: number; h: number; dur: string; mb: string; url: string; ext: string; label: string; audio: boolean } | null>(null);
   const [fileOk, setFileOk] = useState(false);
+  const [canSample, setCanSample] = useState(true);
 
   const fileRef = useRef<File | null>(null);
   const resultRef = useRef<HTMLDivElement>(null);
@@ -108,6 +187,9 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
 
   useEffect(() => {
     const video = videoRef.current;
+    const probe = document.createElement('canvas');
+    const ok = typeof MediaRecorder !== 'undefined' && !!pickMime() && !!probe.captureStream?.();
+    setCanSample(ok);
     return () => {
       cancelRef.current = true;
       loadTokenRef.current++;
@@ -579,16 +661,16 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
                 </svg>}
                 {fileName ? t.chooseAnother : t.chooseFile}
               </label>
-              {!fileName && <button type="button" className="ss-secondary" onClick={async event => {
+              {!fileName && !canSample && <p className="uv-hint">In-browser video recording is not available in this browser, so the built-in sample is disabled. Choose a video from your device instead.</p>}
+              {!fileName && canSample && <button type="button" className="ss-secondary" data-sample-button="true" onClick={async event => {
                 const button = event.currentTarget;
                 button.disabled = true;
                 try {
-                  const response = await fetch('/test-pattern.webm');
-                  if (!response.ok) throw new Error();
-                  const blob = await response.blob();
-                  if (button.isConnected) await loadFile(new File([blob], 'test-pattern.webm', {type:'video/webm'}));
+                  const file = await recordSampleBlob();
+                  if (!file) throw new Error('recorder-unavailable');
+                  if (button.isConnected) await loadFile(file);
                 } catch { say('Sample unavailable. Choose a video from your device instead.'); }
-                finally { button.disabled = false; }
+                finally { if (button.isConnected) button.disabled = false; }
               }}>Try a sample · 360p, 4s</button>}
             </div>
             <div className="uv-preview" hidden={!fileOk}>
