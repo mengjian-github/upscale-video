@@ -1,3 +1,5 @@
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
 //                            enforced header still carries base-uri,
@@ -223,6 +225,25 @@ export default {
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
     let response;
+    const shipsiteAuthResponse = await handleShipsiteAuth(request, env, { projectId: "prj_e949b7c4-d34" });
+    if (shipsiteAuthResponse) return shipsiteAuthResponse;
+    const shipsiteRelayResponse = await handleShipsiteRelay(request, env, { projectId: "prj_e949b7c4-d34", fulfill: async (event, e) => {
+      if (!e.DB) return false;
+      const obj = event.data?.object || {};
+      const tier = String(obj.metadata?.shipsite_tier_id || "");
+      const email = String(obj.customer_email || obj.customer_details?.email || "");
+      if (event.type === "checkout.session.completed" && tier) {
+        const period = new Date().toISOString().slice(0, 7);
+        const u = email ? await e.DB.prepare("SELECT id FROM users WHERE email = ?").bind(email).first() : null;
+        if (u) {
+          await e.DB.prepare("UPDATE users SET tier = ?, credits_remaining = ? WHERE id = ?").bind(tier, tierAllowance(tier), u.id).run();
+          await e.DB.prepare("INSERT INTO usage_counters (subject, subject_id, period, credits_used) VALUES ('account', ?, ?, 0) ON CONFLICT(subject_id, period) DO NOTHING").bind(u.id, period).run();
+        }
+      }
+      return true;
+    } });
+    if (shipsiteRelayResponse) return shipsiteRelayResponse;
+
     if (new URL(request.url).pathname.startsWith("/api/")) {
       try {
         response = await handleApi(request, env);
