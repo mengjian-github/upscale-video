@@ -322,20 +322,22 @@ button.primary:active, .ss-primary:active, .ss-secondary:active, .uv-choosebtn:a
 .uv-section p, .uv-closing p { max-width: 51ch; }
 .uv-tabledate, .uv-tool .uv-smallprint { max-width: 80ch; }
 .plan-body { margin: 0; max-width: 80ch; color: var(--site-ink-soft); line-height: 1.55; }
-.uv-faq details { padding: 7px 0; border-block: 0; }
+/* One FAQ look site-wide (finding A30): the home's .uv-faq style — grid gap,
+   no divider lines, accent +/− toggle — applied to .page-faq too. */
+.uv-faq details, .page-faq details { padding: 7px 0; border-block: 0; }
 
 /* ---------- inner-page head: display title + one reading measure ---------- */
 .page-head h1 { font-size: var(--text-display, clamp(28px, 3.4vw, 38px)); line-height: 1.15; margin: 0 0 12px; }
 .page-lede { max-width: 60ch; }
 .pricing-page .ss-lead, .pricing-page .ss-flow > p, .page-faq p { max-width: 68ch; }
-.uv-faq summary {
+.uv-faq summary, .page-faq summary {
   cursor: pointer; padding: 12px 0; font-weight: 600; font-size: 16px;
   min-height: 24px; list-style: none;
 }
-.uv-faq summary::-webkit-details-marker { display: none; }
-.uv-faq summary::after { content: "+"; float: right; color: var(--site-accent); font-weight: 700; }
-.uv-faq details[open] summary::after { content: "−"; }
-.uv-faq p { color: var(--site-ink-soft); line-height: 1.6; margin: 4px 0 16px; }
+.uv-faq summary::-webkit-details-marker, .page-faq summary::-webkit-details-marker { display: none; }
+.uv-faq summary::after, .page-faq summary::after { content: "+"; float: right; color: var(--site-accent); font-weight: 700; }
+.uv-faq details[open] summary::after, .page-faq details[open] summary::after { content: "−"; }
+.uv-faq p, .page-faq p { color: var(--site-ink-soft); line-height: 1.6; margin: 4px 0 16px; }
 .uv-closing { padding: 40px 0 56px; }
 .uv-closinglink {
   display: inline-block; min-height: 48px; padding: 13px 24px;
@@ -491,8 +493,8 @@ main.uv-support .contact-aside-item { margin-top:20px; padding-top:20px; }
   .contact-form .cf-actions button.ss-primary { width:100%; }
 }
 main > .uv-section.uv-content { width:min(980px,100%); min-width:0; max-width:100%; padding:clamp(32px,4vw,58px) 0; margin:auto; }
-/* Home FAQ: space between questions, no divider lines (lines stay on tables and form fields). */
-.uv-faq { display:grid; gap:var(--space-s); }
+/* FAQ (home + inner pages, A30): space between questions, no divider lines (lines stay on tables and form fields). */
+.uv-faq, .page-faq { display:grid; gap:var(--space-s); }
 .uv-section .uv-tablewrap { max-width:100%; margin:18px auto 0; }
 /* min-width keeps the label column wide enough for its longest term
    ("Adjustable sharpening") on one line at 390px instead of a 104px sliver. */
