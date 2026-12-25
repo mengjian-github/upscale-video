@@ -716,7 +716,16 @@ export async function handleApi(request, env) {
   };
   if (path === "/api/pay/checkout" && method === "GET") {
     const user = await sessionUser(env, request);
-    if (!user) return payGate("sign_in_required", 401);
+    if (!user) {
+      if (wantsHtml(request)) {
+        // Carry the checkout through sign-in: after signing in, the buyer
+        // continues to checkout for the same plan instead of pressing buy again.
+        const plan = String(new URL(request.url).searchParams.get("plan") ?? "");
+        const checkoutBack = `${siteOrigin(env, request.url)}/api/pay/checkout${/^[a-z0-9_-]{1,40}$/i.test(plan) ? `?plan=${encodeURIComponent(plan)}` : ""}`;
+        return redirect(302, `${siteOrigin(env, request.url)}/api/auth/google/start?returnTo=${encodeURIComponent(checkoutBack)}`);
+      }
+      return payGate("sign_in_required", 401);
+    }
     if (!env.PAYMENT_SECRET_KEY && !env.PAYMENT_TEST_SECRET_KEY) return payGate("stripe_not_connected", 503);
     return payGate("plan_not_available", 503);
   }
