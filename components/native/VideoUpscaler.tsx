@@ -20,16 +20,17 @@ function fmtDuration(sec: number): string {
 }
 
 function pickMime(): { mime: string; ext: string; label: string } | null {
-  // Prefer WebM (VP9/VP8): the most widely and reliably supported
-  // MediaRecorder targets. MP4 recording is tried last.
+  // Prefer MP4 (H.264/AAC) when the browser can record it — Chrome 130+
+  // does, and it keeps "export keeps the original audio" honest in the same
+  // container the visitor uploaded. WebM is the widely supported fallback.
   const candidates: Array<{ mime: string; ext: string; label: string }> = [
-    { mime: "video/webm;codecs=vp9,opus", ext: "webm", label: "WebM" },
-    { mime: "video/webm;codecs=vp9", ext: "webm", label: "WebM" },
-    { mime: "video/webm;codecs=vp8,opus", ext: "webm", label: "WebM" },
-    { mime: "video/webm;codecs=vp8", ext: "webm", label: "WebM" },
-    { mime: "video/webm", ext: "webm", label: "WebM" },
     { mime: "video/mp4;codecs=avc1.42E01E,mp4a.40.2", ext: "mp4", label: "MP4" },
     { mime: "video/mp4", ext: "mp4", label: "MP4" },
+    { mime: "video/webm;codecs=vp9,opus", ext: "webm", label: "WebM" },
+    { mime: "video/webm;codecs=vp8,opus", ext: "webm", label: "WebM" },
+    { mime: "video/webm;codecs=vp9", ext: "webm", label: "WebM" },
+    { mime: "video/webm;codecs=vp8", ext: "webm", label: "WebM" },
+    { mime: "video/webm", ext: "webm", label: "WebM" },
   ];
   if (typeof MediaRecorder === "undefined") return null;
   for (const c of candidates) {
