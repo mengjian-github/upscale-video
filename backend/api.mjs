@@ -177,10 +177,12 @@ async function eventPost(request, env) {
   const path = typeof body?.path === "string" ? body.path.slice(0, 256) : "";
   if (!name || !path) return j(400, { error: "invalid_input" });
   // Aggregate measurement: no browser identifiers or server-only events.
+  // trial_task is written only by the server settlement path (backend/trial-task.mjs).
   if (request.headers.get("Sec-GPC") === "1" || request.headers.get("DNT") === "1" ||
       /^(visit|checkout_started|checkout_completed|purchase|refund)$/.test(name)) {
     return new Response(null, { status: 204 });
   }
+  if (name === "trial_task") return j(403, { error: "server_only_event" });
   const input = body.props ?? {};
   const props = {};
   if (typeof input.site_version_id === "string" && /^ver_[a-zA-Z0-9_.-]{1,124}$/.test(input.site_version_id)) {
@@ -232,6 +234,12 @@ function tierAllowance(tier) {
   if (tier === "ai_studio") return 100;
   return null;
 }
+
+// Server-only trial_task settlement: the canonical module is
+// backend/trial-task.mjs; this file imports it (worker.mjs, which must stay
+// import-free for the backend smoke, carries an identical inline copy).
+export { settleCloudJobTrial, TRIAL_PROJECT_ID, trialTaskEventId } from "./trial-task.mjs";
+import { settleCloudJobTrial } from "./trial-task.mjs";
 
 // Cloud AI enhancement: signed-in, metered, Replicate-backed. The free local
 // tool never calls this route.
@@ -295,6 +303,7 @@ export async function handleApi(request, env) {
     const job = await env.DB?.prepare("SELECT id, user_id, status, error FROM cloud_jobs WHERE id = ?").bind(segments[2]).first();
     if (!job) return j(404, { error: "job_not_found" });
     if (job.user_id !== user.id) return j(403, { error: "not_your_job" });
+    if (job.status === "succeeded" || job.status === "failed") await settleCloudJobTrial(env, job, user);
     return j(200, { job_id: job.id, status: job.status, progress: job.status === "succeeded" ? 100 : 0, error: job.error ?? null });
   }
   if (segments[0] === "api" && segments[1] === "enhance" && segments[3] === "result" && method === "GET") {
@@ -303,7 +312,11 @@ export async function handleApi(request, env) {
     const job = await env.DB?.prepare("SELECT id, user_id, status, output_url FROM cloud_jobs WHERE id = ?").bind(segments[2]).first();
     if (!job) return j(404, { error: "job_not_found" });
     if (job.user_id !== user.id) return j(403, { error: "not_your_job" });
-    if (job.status !== "succeeded" || !job.output_url) return j(409, { error: "job_not_finished" });
+    if (job.status !== "succeeded" || !job.output_url) {
+      if (job.status === "failed") await settleCloudJobTrial(env, job, user);
+      return j(409, { error: "job_not_finished" });
+    }
+    await settleCloudJobTrial(env, job, user);
     return j(200, { download_url: job.output_url, expires_in_seconds: 3600 });
   }
 

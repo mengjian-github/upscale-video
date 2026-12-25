@@ -493,10 +493,12 @@ async function eventPost(request, env) {
   const path = typeof body?.path === "string" ? body.path.slice(0, 256) : "";
   if (!name || !path) return j(400, { error: "invalid_input" });
   // Aggregate measurement: no browser identifiers or server-only events.
+  // trial_task is written only by the server settlement path (backend/trial-task.mjs).
   if (request.headers.get("Sec-GPC") === "1" || request.headers.get("DNT") === "1" ||
       /^(visit|checkout_started|checkout_completed|purchase|refund)$/.test(name)) {
     return new Response(null, { status: 204 });
   }
+  if (name === "trial_task") return j(403, { error: "server_only_event" });
   const input = body.props ?? {};
   const props = {};
   if (typeof input.site_version_id === "string" && /^ver_[a-zA-Z0-9_.-]{1,124}$/.test(input.site_version_id)) {
@@ -548,6 +550,67 @@ function tierAllowance(tier) {
   if (tier === "ai_studio") return 100;
   return null;
 }
+
+// ---- Inline copy of backend/trial-task.mjs (worker.mjs cannot resolve static
+// imports; keep this identical to that file, which api.mjs imports). ----
+const TRIAL_PROJECT_ID = "prj_e949b7c4-d34";
+async function trialTaskEventId(projectId, stableJobId) {
+  const bytes = new TextEncoder().encode(JSON.stringify(["trial_task", projectId, stableJobId]));
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  const hex = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  return "evs_" + hex.slice(0, 16);
+}
+async function settleCloudJobTrial(env, job, user) {
+  if (!env?.DB || !job?.id) return false;
+  const outcome = job.status === "succeeded" && job.output_url ? "ok" : "error";
+  const tier = typeof user?.tier === "string" ? user.tier : "free";
+  // Paid = the entitlement actually reserved for this job: a non-free tier or
+  // a purchased credit pack (credits_remaining set), never inferred otherwise.
+  const paid = tier !== "free" || user?.credits_remaining != null;
+  const access = paid ? "paid" : "free";
+  const allowance = paid ? (user?.credits_remaining ?? tierAllowance(tier)) : null;
+  let hit = 0;
+  let subject = null;
+  if (user?.id) {
+    subject = (await trialTaskEventId("subject", user.id)).slice(4);
+    if (allowance !== null) {
+      const period = new Date().toISOString().slice(0, 7);
+      const used = await env.DB
+        .prepare("SELECT credits_used FROM usage_counters WHERE subject = 'account' AND subject_id = ? AND period = ?")
+        .bind(user.id, period)
+        .first();
+      if ((used?.credits_used ?? 0) >= allowance) {
+        const prior = await env.DB
+          .prepare("SELECT 1 AS n FROM shipsite_events WHERE name = 'trial_task' AND sid = ? AND props LIKE '%\"hit\":1%' LIMIT 1")
+          .bind(subject)
+          .first();
+        hit = prior ? 0 : 1;
+      }
+    }
+  }
+  const id = await trialTaskEventId(TRIAL_PROJECT_ID, job.id);
+  const props = {
+    project: TRIAL_PROJECT_ID,
+    job: job.id,
+    access,
+    outcome,
+    cost_micros: null,
+    allowance,
+    hit,
+    covered_from: null,
+  };
+  try {
+    await env.DB
+      .prepare("INSERT OR IGNORE INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, 'trial_task', '/api/enhance/', ?, ?, ?)")
+      .bind(id, JSON.stringify(props), new Date().toISOString(), subject ?? "")
+      .run();
+    return true;
+  } catch (err) {
+    console.warn(`trial-task-settle-failed:${err?.message ?? err}`);
+    return false;
+  }
+}
+// ---- End inline copy of backend/trial-task.mjs ----
 
 // Cloud AI enhancement: signed-in, metered, Replicate-backed. The free local
 // tool never calls this route.
@@ -611,6 +674,7 @@ export async function handleApi(request, env) {
     const job = await env.DB?.prepare("SELECT id, user_id, status, error FROM cloud_jobs WHERE id = ?").bind(segments[2]).first();
     if (!job) return j(404, { error: "job_not_found" });
     if (job.user_id !== user.id) return j(403, { error: "not_your_job" });
+    if (job.status === "succeeded" || job.status === "failed") await settleCloudJobTrial(env, job, user);
     return j(200, { job_id: job.id, status: job.status, progress: job.status === "succeeded" ? 100 : 0, error: job.error ?? null });
   }
   if (segments[0] === "api" && segments[1] === "enhance" && segments[3] === "result" && method === "GET") {
@@ -619,7 +683,11 @@ export async function handleApi(request, env) {
     const job = await env.DB?.prepare("SELECT id, user_id, status, output_url FROM cloud_jobs WHERE id = ?").bind(segments[2]).first();
     if (!job) return j(404, { error: "job_not_found" });
     if (job.user_id !== user.id) return j(403, { error: "not_your_job" });
-    if (job.status !== "succeeded" || !job.output_url) return j(409, { error: "job_not_finished" });
+    if (job.status !== "succeeded" || !job.output_url) {
+      if (job.status === "failed") await settleCloudJobTrial(env, job, user);
+      return j(409, { error: "job_not_finished" });
+    }
+    await settleCloudJobTrial(env, job, user);
     return j(200, { download_url: job.output_url, expires_in_seconds: 3600 });
   }
 
