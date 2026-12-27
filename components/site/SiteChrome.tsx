@@ -47,7 +47,9 @@ export function SiteHeader({ config, route, currentPath }: { config: SiteConfig;
             </Link>
           ))}
         </nav>
-        <AccountArea className="site-account" />
+        {/* Wrapper owns .site-account: its display:none in the ≤760px media rule must beat the child's
+            inline style, which a class on AccountArea's own root could not. */}
+        <div className="site-account"><AccountArea /></div>
         <button
           type="button"
           className="site-menubtn"
