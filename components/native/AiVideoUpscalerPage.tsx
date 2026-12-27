@@ -46,6 +46,12 @@ export default function AiVideoUpscalerPage({ route, content, config }: Props) {
           />
         ) : null}
 
+        <p className="related-note">
+          If your clip is soft rather than simply small — it needs sharper edges more than a bigger
+          frame — the <a href="/video-enhancer/">video enhancer preset</a> walks the same local tool
+          through a sharpen-first setup.
+        </p>
+
         {content.faq?.length ? (
           <section className="page-faq" aria-labelledby="faq-title">
             <h2 id="faq-title">Questions about AI video upscaling</h2>
@@ -62,6 +68,7 @@ export default function AiVideoUpscalerPage({ route, content, config }: Props) {
           <ul>
             <li><a href="/methodology/">How the local upscaling works and what it checks</a></li>
             <li><a href="/">The free browser upscaler</a></li>
+            <li><a href="/video-enhancer/">Video enhancer: sharpen soft clips locally</a></li>
             <li><a href="/pricing/">Pricing</a></li>
           </ul>
         </nav>
