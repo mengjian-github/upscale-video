@@ -48,7 +48,7 @@
       "path": "/pricing/",
       "contentKey": "pricing",
       "title": "Upscale Video Pricing – Free Local Upscaling, Paid AI",
-      "description": "Free local video upscaling needs no sign-up. Paid AI plans are coming soon, with a planned $5 first month and $12/month renewal; purchases are not open yet.",
+      "description": "Free local video upscaling needs no sign-up. Paid AI plans from $5 for your first month, then $12/month — checkout is open, cancel anytime.",
       "index": true,
       "canonical": "/pricing/",
       "navLabel": "Pricing",
@@ -1241,9 +1241,9 @@
       "Decode the visitor's local video, resample it to 720p or 1080p with adjustable sharpening entirely in their browser, keep the original audio when the export route supports it, and export a playable MP4 or WebM locally with no upload."
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1548,12 +1548,6 @@
   "contactEmail": "hello@upscalevideo.org",
   "footerNote": "Upscale Video is an independent site run by its owner; it is not affiliated with any video editor, codec owner or enhancement vendor. The free tool processes your video locally in your browser; a paid cloud job sends its input to our server for AI detail enhancement.",
   "attribution": false,
-  "freeFirstLaunch": {
-    "reason": "accounts_missing",
-    "deferred": [
-      "google_sign_in"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-HFSKGYRBT7",
     "clarity": "ztpubxg0ox",

@@ -1,8 +1,8 @@
 {
   "title": "AI video upscaler pricing – Upscale Video: free local upscaling, paid AI",
-  "description": "Free local video upscaling needs no sign-up. Paid AI plans are coming soon, with a planned $5 first month and $12/month renewal; purchases are not open yet.",
+  "description": "Free local video upscaling needs no sign-up. Paid AI plans from $5 for your first month, then $12/month — checkout is open, cancel anytime.",
   "h1": "Upscale Video pricing",
-  "heroText": "Upscaling a video locally is free on this site, always, with no account. The plans below sell one extra thing: cloud AI detail enhancement that rebuilds sharpness local resizing cannot. The free local tool is live now. When the plans launch, pick the plan that matches how many clips you have.",
+  "heroText": "Upscaling a video locally is free on this site, always, with no account. The plans below sell one extra thing: cloud AI detail enhancement that rebuilds sharpness local resizing cannot. The free local tool is live now; pick the plan that matches how many clips you have.",
   "ctas": [
     {
       "label": "Start free",
@@ -19,7 +19,7 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Paid plans are coming soon: checkout is not open yet, and the prices below are the planned launch prices. Yearly prices are shown as their monthly equivalent.",
+      "body": "Pick a plan and check out straight from its card — payments run through Stripe. Prices are in USD; yearly prices are shown as their monthly equivalent. The first-month intro price is for first-time customers only.",
       "items": [
         {
           "title": "Free",
@@ -147,7 +147,7 @@
     {
       "id": "checkout",
       "title": "Checkout and cancellation",
-      "body": "Purchases are not open yet. When paid plans launch, payments will run through Stripe with card, Apple Pay, Google Pay and Link, and you will be able to cancel a subscription whenever you like. The refund terms are in the FAQ and the refund policy."
+      "body": "Payments run through Stripe with card, Apple Pay, Google Pay and Link, and you can cancel a subscription whenever you like: cancelling stops the next charge and keeps your plan active until the end of the period you have already paid for. The refund terms are in the FAQ and the refund policy."
     }
   ],
   "faq": [
@@ -157,7 +157,7 @@
     },
     {
       "question": "Can I cancel my subscription?",
-      "answer": "Yes, anytime. Paid plans are not on sale yet, so there is nothing to cancel today. When they launch, cancelling stops the next charge and keeps your plan active, with its credits, until the end of the period you have already paid for; you can also reach us through the form on the contact page."
+      "answer": "Yes, anytime. Cancelling stops the next charge and keeps your plan active, with its credits, until the end of the period you have already paid for; you can also reach us through the form on the contact page."
     },
     {
       "question": "Can I get a refund?",
@@ -169,7 +169,7 @@
     },
     {
       "question": "Do I need an account for the free tool?",
-      "answer": "No. The local upscaler runs in your browser with no sign-in and no limit on how often you use it. An account will only come with a purchase, for checkout and receipts, once paid plans launch."
+      "answer": "No. The local upscaler runs in your browser with no sign-in and no limit on how often you use it. An account comes with a purchase, for checkout and receipts."
     }
   ],
   "schema": {
@@ -196,7 +196,7 @@
             "name": "Can I cancel my subscription?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, anytime. Paid plans are not on sale yet, so there is nothing to cancel today. When they launch, cancelling stops the next charge and keeps the plan active until the end of the paid period."
+              "text": "Yes, anytime. Cancelling stops the next charge and keeps the plan active until the end of the paid period."
             }
           },
           {

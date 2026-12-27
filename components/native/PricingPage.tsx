@@ -17,6 +17,16 @@ function splitPlan(item: PlanItem): { name: string; price: string | null } {
   return { name: item.title, price: null };
 }
 
+// Checkout tier ids, matching the approved pricing contract and the
+// /api/pay/checkout handler (data-product is the tier id checkout charges).
+const CHECKOUT_TIER_BY_PLAN: Record<string, string> = {
+  "AI Pro": "ai-pro",
+  "AI Pro yearly": "ai-pro-annual",
+  "AI Studio": "ai-studio",
+  "AI Studio yearly": "ai-studio-annual",
+  "Starter Pack": "starter-pack",
+};
+
 // /pricing/ — a conventional pricing page: the plans side by side first,
 // then the comparison table, checkout terms, FAQ.
 export default function PricingPage({ route, content, config }: Props) {
@@ -79,6 +89,16 @@ export default function PricingPage({ route, content, config }: Props) {
                       <p className="plan-status">Available now</p>
                     ) : null}
                     <p className="plan-body">{inline(free ? item.body.slice(free[0].length) : item.body)}</p>
+                    {!free && !paidComingSoon && CHECKOUT_TIER_BY_PLAN[name] ? (
+                      <a
+                        className="ss-primary plan-cta"
+                        href={`/api/pay/checkout?plan=${CHECKOUT_TIER_BY_PLAN[name]}`}
+                        data-shipsite-checkout="true"
+                        data-product={CHECKOUT_TIER_BY_PLAN[name]}
+                      >
+                        Choose {name}
+                      </a>
+                    ) : null}
                   </article>
                 );
               })}

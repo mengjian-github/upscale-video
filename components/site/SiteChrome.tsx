@@ -7,6 +7,7 @@ import type { SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { SiteEvents } from "../SiteEvents";
 import { SignInNotice } from "./SiteAccount";
+import { AccountArea } from "../AccountArea";
 
 const t = uiStringsFor("en");
 
@@ -46,6 +47,7 @@ export function SiteHeader({ config, route, currentPath }: { config: SiteConfig;
             </Link>
           ))}
         </nav>
+        <AccountArea className="site-account" />
         <button
           type="button"
           className="site-menubtn"
@@ -59,6 +61,7 @@ export function SiteHeader({ config, route, currentPath }: { config: SiteConfig;
       {open && (
         <nav id="site-mobile-menu" className="site-mobilemenu" aria-label="Main menu">
           <SignInNotice />
+          <AccountArea layout="list" className="site-account-menu" />
           {nav.map((item) => (
             <Link
               key={item.href}

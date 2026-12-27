@@ -132,10 +132,10 @@ body:has(.site-header) {
   --site-ink:#101d44; --site-ink-soft:#46587b; --text-muted:#46587b;
   background:var(--background); color:var(--site-ink);
 }
-.site-header .site-header-inner { max-width:1180px; min-height:74px; justify-content:space-between; }
+.site-header .site-header-inner { max-width:1180px; min-height:74px; }
 .site-header .site-brand { font-size:20px; letter-spacing:-.03em; }
 .site-header .site-brandmark { width:34px; height:34px; border-radius:10px; }
-.site-header .site-nav { margin-left:auto; }
+.site-header .site-nav { margin-left:16px; }
 .site-header .site-navlink { font-size:16px; font-weight:600; padding:10px 4px; }
 main > .ss-hero.uv-hero {
   grid-column:full; display:block; background:#eef3ff;
@@ -534,6 +534,7 @@ main .uv-tool[data-state="success"] .uv-start:hover { background:#eef3ff; }
    carries the overflow on narrow screens instead of squeezing the labels. */
 .pricing-page .cmp-table th { min-width:9em; }
 .pricing-page .plan-status { margin:8px 0 0; font-size:13px; font-weight:600; letter-spacing:.02em; text-transform:uppercase; color:#4a6590; }
+.pricing-page .plan-cta { margin:16px 0 0; }
 /* width, not max-width alone: auto inline margins on a grid item shrink it to
    fit-content (the closed summaries' ~389px), so the answers read ~41 chars a
    line when opened. Same idiom as .page-head above. */
