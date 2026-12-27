@@ -573,8 +573,31 @@ async function fulfillStripeEvent(env, event) {
   const now = new Date().toISOString();
 
   if (type === "checkout.session.completed") {
-    const order = await orderById("id", obj.metadata?.order_id);
-    if (!order || order.tier !== obj.metadata?.shipsite_tier_id) return true;
+    // A grant (and even a paid write) needs BOTH: the provider's own word that
+    // money moved (payment_status 'paid') AND a local order that verifies
+    // against this event on site, buyer, tier, currency and amount. Unpaid,
+    // async-capture, foreign, mismatched or unmatched events are left
+    // ungranted so Stripe retries them.
+    if (obj.payment_status !== "paid") return true;
+    const projectTag = String(obj.metadata?.shipsite_project_id ?? "");
+    if (!projectTag || projectTag !== String(env.SHIPSITE_PROJECT_ID ?? "")) return true;
+    if (Boolean(obj.livemode) !== (payMode(env) === "live")) return true;
+    // The local order, by its own id from the event; only when the event
+    // carries no order reference, by the buyer reference plus the exact
+    // session id. Never the last pending row, never a backfilled id.
+    const orderRef = obj.metadata?.order_id ?? obj.metadata?.shipsite_order_id ?? obj.metadata?.shipsite_local_order;
+    let order = await orderById("id", orderRef);
+    if (!order && !orderRef && obj.client_reference_id && obj.id) {
+      order = await env.DB.prepare("SELECT * FROM pay_orders WHERE user_id = ? AND stripe_session_id = ?")
+        .bind(String(obj.client_reference_id), String(obj.id)).first();
+    }
+    if (!order) return true;
+    // Same tier, buyer, currency and amount — or nothing is granted or written.
+    if (order.plan_id !== String(obj.metadata?.shipsite_tier_id ?? "")) return true;
+    if (!obj.client_reference_id && !obj.customer) return true;
+    if (obj.client_reference_id && String(obj.client_reference_id) !== String(order.user_id)) return true;
+    if (obj.customer && order.stripe_customer_id && String(obj.customer) !== String(order.stripe_customer_id)) return true;
+    if (String(obj.currency ?? "") !== String(order.currency ?? "")) return true;
     const paidCents = planPaidCents(order, Math.round(obj.amount_total ?? -1));
     if (paidCents == null) return true;
     if (Math.round(order.amount_usd * 100) !== paidCents) {
@@ -651,10 +674,12 @@ async function payWebhook(env, request) {
   if (!env.DB) return j(503, { error: "storage_unavailable" });
   const eventId = String(event?.id ?? "");
   if (!eventId) return j(400, { error: "invalid_input" });
-  const seen = await env.DB.prepare("INSERT OR IGNORE INTO pay_events (id, event_type, processed_at) VALUES (?, ?, ?)")
-    .bind(eventId, String(event.type ?? "").slice(0, 120), new Date().toISOString()).run();
-  if (seen.meta && seen.meta.changes === 0) return j(200, { received: true, duplicate: true });
+  const seen = await env.DB.prepare("SELECT 1 AS seen FROM pay_events WHERE id = ?").bind(eventId).first();
+  if (seen) return j(200, { received: true, duplicate: true });
   await fulfillStripeEvent(env, event);
+  // The event id is recorded processed only after the grant's D1 writes commit.
+  await env.DB.prepare("INSERT OR IGNORE INTO pay_events (id, event_type, processed_at) VALUES (?, ?, ?)")
+    .bind(eventId, String(event.type ?? "").slice(0, 120), new Date().toISOString()).run();
   return j(200, { received: true });
 }
 // ---- END inline backend/payments.mjs ----
