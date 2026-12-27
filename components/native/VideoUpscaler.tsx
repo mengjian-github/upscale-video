@@ -194,7 +194,7 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
   useEffect(() => {
     const video = videoRef.current;
     const probe = document.createElement('canvas');
-    const ok = typeof MediaRecorder !== 'undefined' && !!pickMime() && !!probe.captureStream?.();
+    const ok = typeof MediaRecorder !== "undefined" && !!pickMime() && typeof probe.captureStream === "function";
     setCanSample(ok);
     return () => {
       cancelRef.current = true;
@@ -443,10 +443,13 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
     const route = pickMime();
     if (route && exportCanvasRef.current?.captureStream) {
       const ok = await mediaExport(route).catch(() => false);
-      if (ok || cancelRef.current) return;
+      if (!ok && !cancelRef.current) {
+        setPhase("error");
+        say(t.errFailed);
+      }
+      return;
     }
-    // The recorder path failed on a decodable file: still deliver a real
-    // export (canvas/GIF) rather than routing into the error state.
+    // Only browsers without video recording use the labelled GIF preview.
     try {
       await gifExport();
     } catch {
@@ -482,7 +485,7 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
             video.onseeked = null;
             stopRef.current = null;
           };
-          const timeout = window.setTimeout(() => { clear(); resolve(); }, 2500);
+          const timeout = window.setTimeout(() => { clear(); reject(new Error("Cannot rewind")); }, 4000);
           stopRef.current = video.onseeked = () => { clear(); resolve(); };
           video.currentTime = 0;
         });
@@ -512,60 +515,132 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
         try {
           recording = recorder = makeRecorder(stream);
         } catch {
-          for (const track of stream.getAudioTracks()) stream.removeTrack(track);
+          for (const track of stream.getAudioTracks()) { stream.removeTrack(track); track.stop(); }
           audio = false;
           recording = recorder = makeRecorder(stream);
         }
       }
       recording.ondataavailable = event => { if (event.data.size) chunks.push(event.data); };
-      const finished = new Promise<void>(resolve => { recording.onstop = () => resolve(); });
-      const drawFrame = () => drawSharpened(ctx, video, target.w, target.h, sharpen, scratch);
-      drawFrame();
+      let recorderFailed = false;
+      let abortRecording: (() => void) | null = null;
+      let releaseRecorder: (() => void) | null = null;
+      recording.onerror = () => {
+        recorderFailed = true;
+        abortRecording?.();
+        releaseRecorder?.();
+      };
+      const drawFrame = () => {
+        drawSharpened(ctx, video, target.w, target.h, sharpen, scratch);
+        const track = stream.getVideoTracks()[0] as CanvasCaptureMediaStreamTrack | undefined;
+        track?.requestFrame?.();
+      };
+      if (!stream.getVideoTracks().some(t => t.readyState === "live")) throw new Error("No video track");
+      // Paint while the recorder is listening. Do not start the source clock
+      // until the first frame has had a chance to reach the canvas track.
       recording.start(1000);
+      drawFrame();
       await new Promise<void>((resolve, reject) => {
-        const clipDuration = Number.isFinite(video.duration) && video.duration > 0
-          ? video.duration
-          : metaRef.current?.duration ?? 2;
-        // Hard bound so nothing can hang past the export budget.
-        const playTimeout = window.setTimeout(() => resolve(), Math.min(clipDuration * 1000 + 2500, 6500));
-        const finish = () => { window.clearTimeout(playTimeout); resolve(); };
-        let last = video.currentTime;
-        const fail = () => reject(new Error("recording"));
-        // A mid-flight recorder or element error must not reject the whole
-        // job: finish with the frames already recorded and let the size
-        // check fall back to the canvas export if nothing usable came out.
-        recording.onerror = finish;
-        video.onerror = finish;
-        stopRef.current = finish;
-        video.onended = finish;
+        let settled = false;
+        let timeout = 0;
+        let last = -1;
+        const finish = (ok: boolean) => {
+          if (settled) return;
+          settled = true;
+          window.clearTimeout(timeout);
+          cancelAnimationFrame(raf);
+          stopRef.current = null;
+          video.onerror = video.onended = video.ontimeupdate = null;
+          abortRecording = null;
+          if (ok) resolve();
+          else reject(new Error("Video recording interrupted"));
+        };
+        const fail = () => finish(false);
+        const progress = () => {
+          if (settled) return;
+          window.clearTimeout(timeout);
+          timeout = window.setTimeout(fail, 12000);
+        };
+        recording.onstop = fail;
+        abortRecording = fail;
+        video.onerror = fail;
+        stopRef.current = fail;
+        video.onended = () => finish(video.ended && last >= 0 && !recorderFailed);
         video.ontimeupdate = () => {
-          const duration = Number.isFinite(video.duration) ? video.duration : metaRef.current?.duration;
-          if (duration) setProgress(Math.min(.99, video.currentTime / duration));
+          if (Number.isFinite(video.duration) && video.duration > 0) {
+            setProgress(Math.min(.99, video.currentTime / video.duration));
+          }
         };
         const tick = () => {
-          if (cancelRef.current || video.ended) return finish();
+          if (settled) return;
+          if (cancelRef.current || recorderFailed) return fail();
+          if (video.ended) return;
           if (video.readyState >= 2 && video.currentTime !== last) {
             last = video.currentTime;
-            try { drawFrame(); } catch { return finish(); }
+            try { drawFrame(); } catch { return fail(); }
+            progress();
           }
           raf = requestAnimationFrame(tick);
         };
-        // Muted element playback: unmuted programmatic play() is rejected
-        // by autoplay policy. The recorded audio track is unaffected.
-        video.muted = true;
-        video.play().then(tick, finish);
+        progress();
+        raf = requestAnimationFrame(() => {
+          if (settled) return;
+          if (cancelRef.current || recorderFailed) return fail();
+          video.muted = true;
+          video.play().then(tick, fail);
+        });
       });
-      cancelAnimationFrame(raf);
-      if (cancelRef.current) throw new Error("cancel");
+      if (cancelRef.current || recorderFailed) throw new Error("Interrupted");
       say(t.statusExporting);
-      recording.stop();
-      await finished;
-      const blob = new Blob(chunks, {type:route.mime.split(";")[0]});
-      if (!blob.size || cancelRef.current) throw new Error("empty");
+      await new Promise<void>((resolve, reject) => {
+        const bail = () => settle(false);
+        const timeout = window.setTimeout(bail, 10000);
+        function settle(ok: boolean) {
+          window.clearTimeout(timeout);
+          releaseRecorder = stopRef.current = null;
+          recording.onstop = null;
+          if (ok) resolve();
+          else reject(new Error("Recording incomplete"));
+        }
+        releaseRecorder = stopRef.current = bail;
+        recording.onstop = () => settle(!recorderFailed);
+        try { recording.stop(); } catch { bail(); }
+      });
+
+      const mime = (chunks[0]?.type || recording.mimeType || route.mime).split(";")[0];
+      const blob = new Blob(chunks, {type:mime});
+      if (!blob.size || cancelRef.current || recorderFailed || !/^video\/(mp4|webm)$/.test(mime)) throw new Error("No playable video");
       const url = URL.createObjectURL(blob);
+      // Nonempty recordings can be audio-only. Ask a second video element
+      // to decode a frame from the exact download before exposing it.
+      try {
+        await new Promise<void>((resolve, reject) => {
+          const test = document.createElement("video");
+          const timeout = window.setTimeout(() => finish(false), 9000);
+          function finish(ok: boolean) {
+            window.clearTimeout(timeout);
+            stopRef.current = null;
+            test.onerror = test.onloadeddata = null;
+            test.removeAttribute("src");
+            test.load();
+            if (ok) resolve();
+            else reject(new Error("Cannot decode recording"));
+          }
+          test.muted = true;
+          test.playsInline = true;
+          test.preload = "auto";
+          stopRef.current = test.onerror = () => finish(false);
+          test.onloadeddata = () => finish(test.videoWidth === target.w && test.videoHeight === target.h);
+          test.src = url;
+        });
+        if (cancelRef.current) throw new Error("cancel");
+      } catch (err) {
+        URL.revokeObjectURL(url);
+        throw err;
+      }
       const mb = (blob.size / (1024 * 1024)).toFixed(2);
       const duration = video.currentTime || metaRef.current?.duration || 0;
-      setResult({w:target.w, h:target.h, dur:fmtDuration(duration), mb, url, ext:route.ext, label:route.label, audio});
+      const ext = mime === "video/mp4" ? "mp4" : "webm";
+      setResult({w:target.w, h:target.h, dur:fmtDuration(duration), mb, url, ext, label:ext === "mp4" ? "MP4" : "WebM", audio});
       setPhase("success");
       say(t.statusDone);
       return true;
