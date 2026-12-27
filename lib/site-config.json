@@ -288,6 +288,17 @@
       "navLabel": "AI upscaler",
       "lastModified": "2026-12-25",
       "canonical": "/ai-video-upscaler/"
+    },
+    {
+      "path": "/video-enhancer/",
+      "contentKey": "video-enhancer",
+      "role": "tool_variant",
+      "title": "Video Enhancer – Sharpen & Upscale Clips Locally, No Upload",
+      "description": "Enhance video quality in your browser: sharpen and upscale soft low-res clips to 1080p with split-preview edge checks, export without uploading.",
+      "index": true,
+      "navLabel": "Video Enhancer",
+      "lastModified": "2026-12-27",
+      "canonical": "/video-enhancer/"
     }
   ],
   "nav": [
@@ -306,6 +317,10 @@
     {
       "label": "AI upscaler",
       "href": "/ai-video-upscaler/"
+    },
+    {
+      "label": "Video Enhancer",
+      "href": "/video-enhancer/"
     }
   ],
   "navGroups": [],
@@ -1484,6 +1499,10 @@
         {
           "label": "Methodology",
           "href": "/methodology/"
+        },
+        {
+          "label": "Video Enhancer",
+          "href": "/video-enhancer/"
         }
       ]
     },

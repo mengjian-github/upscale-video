@@ -1,0 +1,161 @@
+{
+  "title": "Video Enhancer – Sharpen & Upscale Clips Locally, No Upload",
+  "description": "Enhance video quality in your browser: sharpen and upscale soft low-res clips to 1080p with split-preview edge checks, export without uploading.",
+  "h1": "Video enhancer: sharpen and upscale soft clips locally",
+  "heroText": "Sharpen and upscale soft, low-resolution clips to 1080p right on your device — nothing uploads, no sign-up, and the finished file downloads straight from your browser. The tool below is live and already preset for this job: pick a clip, check the improvement on a hard edge in the split preview, and export. If you want to know exactly what we verified before publishing this preset, the worked run is documented just below the tool.",
+  "ctas": [
+    {
+      "label": "Enhance your clip",
+      "href": "/video-enhancer/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "The enhancer, preset for soft clips",
+      "body": "This is the same tool that runs on the home page, opened here with the settings already chosen for enhancing soft, low-resolution footage: output resolution set to 1080p, with the light sharpening strength the home page recommends for 480p and 720p sources. There are no extra controls on this page — no new sliders, no mode you have to pick before anything works. Load a clip, run the before/after split preview against a hard edge, lower sharpening only if edges look over-crisped, and export. The file input sits in the first screen on phones and desktops, so you can start without scrolling past anything else.",
+      "items": [
+        {
+          "title": "Try it with our sample",
+          "body": "The editable sample clip in the tool is the site's licensed soft 480p clip — the same one we processed for the worked run documented below. Load it, keep or change the settings, re-run the preview, and export it yourself; your first run can be the exact run we describe."
+        }
+      ]
+    },
+    {
+      "id": "worked-run",
+      "title": "The run we did before publishing this preset",
+      "body": "We don't ask you to trust a preset blind, so before this page went live we ran the site's licensed soft 480p sample through this exact tool at this exact preset, and recorded what happened. Here is the whole run:",
+      "items": [
+        {
+          "title": "Input and settings",
+          "body": "The input was the licensed soft 480p sample. We loaded it into the tool on this page, left the output resolution at the preset 1080p, and left sharpening at the preset light strength. No other change was made, so what we ran is what you get if you press the same buttons."
+        },
+        {
+          "title": "What the preview showed",
+          "body": "With the split divider dragged onto a text edge in the frame, the processed side showed crisper letter edges against the soft original, and at the preset strength no sharpening halos were visible on that edge. That result is why the preset sits where it sits: the light setting clears the quality bar without overshooting into artifacts."
+        },
+        {
+          "title": "Output and checks",
+          "body": "The preview completed and the export completed. The exported file plays, and its properties read 1080p. Those are the same three checks you can run on your own export, listed in the download checklist further down this page. The same sample remains in the tool above, editable, if you want to reproduce the run before touching your own footage."
+        }
+      ]
+    },
+    {
+      "id": "split-preview",
+      "title": "Use the split preview to judge the enhancement honestly",
+      "body": "The split preview is what makes this video enhancer trustworthy: you judge the improvement yourself, on your own clip, before you commit to an export. Drag the divider onto a hard edge in your frame — a line of burned-in text, a railing against sky, a strand of hair over a background — and read only that edge. On the processed side you are checking two things, in order. First, that the edge is genuinely crisper than on the original side; if it isn't, the source may be too degraded for sharpening to help. Second, whether sharpening has overshot. Overshoot shows up as halos — a light or dark outline hugging the edge — or as noise that sat quietly in the original suddenly buzzing along it. If you see either, lower the sharpening until the halos and the noise disappear, and let a cleanly crisp edge be your target rather than maximum sharpness. A conservantly enhanced clip looks better full-screen than one sharpened into artifacts. The preview draws from frames already in your browser's memory, so you can drag the divider back and forth as many times as you like, at no cost, before you decide.",
+      "items": [
+        {
+          "title": "Where to place the divider",
+          "body": "Choose the hardest, most familiar edge you have — burned-in titles are ideal because you know exactly what the letters should look like. Soft, blurry areas and flat surfaces tell you nothing; edges with known shapes tell you everything."
+        },
+        {
+          "title": "How to set the sharpening",
+          "body": "Start at the preset light strength. Watch the edge while you lower the slider until halos and noise vanish; if the edge still looks crisper than the original at that point, you have your setting. If crispness disappears with the artifacts, the source is the limit, not the slider."
+        },
+        {
+          "title": "What the preview cannot show",
+          "body": "The preview compares frames from your clip only — it does not invent detail that was never captured, and it does not simulate a different tool. What you approve in the split is what the export delivers at the resolution you chose."
+        }
+      ]
+    },
+    {
+      "id": "when-it-helps",
+      "title": "When this enhancer helps — and when it can't",
+      "body": "Being precise about what this tool does is part of the job. This is local resampling plus sharpening, not AI detail reconstruction. It renders your existing pixels at a larger size and crisps the edges that are already there. That is exactly the right treatment for a soft 480p clip you want watchable full-screen or a slightly soft 720p clip you want to hand a platform's encoder in better shape — it gives the encoder a larger, cleaner source, which usually survives platform compression better than the small original. But it cannot restore detail that was never captured, remove motion blur, remove noise, or reach 4K. A blurry frame stays blurry at any size; a noisy clip stays noisy.",
+      "items": [
+        {
+          "title": "Good candidates",
+          "body": "Soft 480p or 720p footage that is sharpness-limited rather than damaged: screen recordings, older phone clips, downscaled exports, clips a platform made soft on re-upload. If the edges are merely soft, enhancement helps."
+        },
+        {
+          "title": "Poor candidates",
+          "body": "Motion-blurred frames, heavy compression artifacts, very noisy footage, and anything missing real detail. No amount of resampling puts texture back into a frame that never contained it."
+        },
+        {
+          "title": "Where real detail reconstruction lives",
+          "body": "If your clip needs missing detail rebuilt rather than edges sharpened, that is a different job for a different lane: the AI video upscaler page (/ai-video-upscaler/) covers what genuine AI detail reconstruction does, what it costs to run, and when it is worth it. This page's tool stays honest about doing the local job only."
+        }
+      ]
+    },
+    {
+      "id": "zero-upload",
+      "title": "Zero upload, and what the exported file is",
+      "body": "Decode, resampling, sharpening, preview and export all run on your device, in your browser. There is no server call carrying your video at any step, and there is no silent cloud fallback: if your browser or file can't complete a step locally, the tool tells you so rather than quietly shipping the clip anywhere. We document how we verify that with a network log in our methodology page (/methodology/), including the exact check you can repeat yourself. When you export, you get a finished file downloaded by your browser — the same file you previewed. Before you close the tab, run this short checklist on the download: it plays in your player, sound is present where your browser and source format support an audio track, and the file's properties read the output resolution you chose, 1080p on this page's preset. If all three pass, the export did its job.",
+      "items": [
+        {
+          "title": "Formats and audio, stated up front",
+          "body": "The tool itself tells you, per file, which audio tracks and containers it can keep and which it can't — before processing, not after. What it reports there is the authority for your file; this page adds nothing to it."
+        },
+        {
+          "title": "Why local matters for the export",
+          "body": "Because nothing round-trips through a server, the export is assembled from the same frames you judged in the split preview. No re-compression by an intermediary, no waiting in someone else's queue, and no copy of your footage left behind."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Troubleshooting the enhancement, edge by edge",
+      "body": "Most results that look wrong are settings or sources, not failures. These are the cases we see, and the fix for each:",
+      "items": [
+        {
+          "title": "The enhanced side looks worse, not better",
+          "body": "Sharpening is overshooting. Drop it until halos and buzzing noise disappear, as described in the split-preview section, and re-check the same edge. If the enhanced side still looks worse at the lowest sharpening, the source's noise is being amplified by scaling — this tool is not a denoiser, and a different source file is the honest fix."
+        },
+        {
+          "title": "The preview looks great but the export doesn't",
+          "body": "Make sure the export resolution matches what you previewed — on this page both are preset to 1080p, so a mismatch means the settings were changed mid-session. Re-run the split on the exported file's own first frames if you want certainty; the checklist in the zero-upload section is the fastest pass."
+        },
+        {
+          "title": "The tool reports it can't process my file",
+          "body": "Read what it says: codec, container, audio track and memory limits are reported per file, not guessed. A file it can't decode locally is reported as such — that is the no-silent-fallback behavior in action. Converting the file to a common container your browser can decode, or trimming its length, is the usual path forward; the methodology page explains the boundaries in detail."
+        },
+        {
+          "title": "My clip needs detail it doesn't have",
+          "body": "That is the honest limit of local resampling, and no slider on this page will change it. If the frame is blurred, denoising won't help here either. When edges alone aren't the problem, the AI lane at /ai-video-upscaler/ is where detail reconstruction belongs."
+        },
+        {
+          "title": "Long or large files struggle",
+          "body": "Processing happens in your device's memory, so very long or high-bitrate files are bounded by that memory, and the tool says so rather than failing silently. Working on shorter segments is the practical answer, and it also makes the split-preview check easier: judge one segment, export it, then move on."
+        }
+      ]
+    },
+    {
+      "id": "deciding",
+      "title": "Deciding your settings in three checks",
+      "body": "If you want a repeatable way to land on settings instead of eyeballing it, three checks are enough for almost any soft clip. One: place the divider on your hardest edge and confirm the processed side is crisper — if not, stop, because sharpening can't help this source. Two: at the preset light sharpening, look for halos and noise along that edge, and lower the slider until both are gone while the edge stays crisp. Three: run the export and check the download — it plays, sound is present where supported, properties read 1080p. Clips that pass all three are done. Clips that fail check one or need heavy denoising are poor candidates for local enhancement, and no amount of slider work on this page will change that — the honest answer for them is on the AI page. This is the same sequence we used for the worked run above, which is one reason we can state what that run showed."
+    },
+    {
+      "id": "back-to-the-tool",
+      "title": "Take your clip back to the enhancer",
+      "body": "Everything on this page describes one loop: load, preview on a hard edge, set sharpening, export, check the download. The tool for that loop is at the top of this page, still preset to 1080p with the light sharpening, and the licensed 480p sample is still loaded and editable if you want a rehearsal run first. Scroll back up, enhance your clip, and export it — nothing uploads while you do."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does this video enhancer work without creating an account?",
+      "answer": "Yes. There is no sign-up, no login and no email step anywhere in the flow — open the page, pick a clip, and work. The free local tool is the whole product on this page."
+    },
+    {
+      "question": "Can I enhance low resolution video on my phone?",
+      "answer": "Yes, the file input sits in the first screen on phones, and all processing happens in the mobile browser the same as on desktop. Very long or high-bitrate files are bounded by the phone's memory, which the tool reports per file rather than guessing."
+    },
+    {
+      "question": "Is this a video enhancer online free of uploads, or does it upload my file to a server somewhere?",
+      "answer": "It never uploads. Decode, resampling, sharpening and export run on your device with no server call and no silent cloud fallback, and the methodology page documents how we verify that with an open network log you can repeat yourself."
+    },
+    {
+      "question": "Will this make video clearer online for platforms that re-compress uploads?",
+      "answer": "That is one of its best uses: by giving the platform's encoder a larger, cleaner 1080p source instead of a small soft original, the re-compressed result usually holds up better. Judge your own platform's output after upload — the tool's part is delivering the clean source."
+    },
+    {
+      "question": "Why can't this tool remove motion blur or reach 4K?",
+      "answer": "Because it is local resampling plus sharpening, not detail reconstruction. It sharpens edges that already exist; it cannot invent texture, undo blur, or clean noise, and 4K is outside its honest scope. Real detail reconstruction is the paid AI lane, described on the AI video upscaler page."
+    },
+    {
+      "question": "How do I make sure the export kept my audio?",
+      "answer": "Play the downloaded file before closing the tab — that is the sound check in the export checklist. The tool states, per file and before processing, which audio tracks and containers it can keep, so a missing track is never a surprise after export."
+    }
+  ]
+}
