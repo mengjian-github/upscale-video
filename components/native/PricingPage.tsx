@@ -142,7 +142,16 @@ export default function PricingPage({ route, content, config }: Props) {
         ) : null}
 
         {checkout ? (
-          <Section id={checkout.id} title={checkout.title} lead={inline(checkout.body)} />
+          <Section id={checkout.id} title={checkout.title} lead={inline(checkout.body)}>
+            {/* Visible for every visitor, server-rendered, never gated on
+                sign-in state or subscription status. */}
+            <div className="ss-set">
+              <p>
+                <a className="ss-primary" href="/api/pay/portal" data-shipsite-billing-portal="true">Manage or cancel subscription</a>
+              </p>
+              <p>Sign in with the Google account you paid with to open your Stripe billing portal and cancel or update your subscription.</p>
+            </div>
+          </Section>
         ) : null}
 
         {content.faq?.length ? (

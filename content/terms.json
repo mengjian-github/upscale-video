@@ -18,7 +18,7 @@
       "items": [
         {
           "title": "Credits and plans",
-          "body": "Cloud credits are sold, never given free. A subscription's credits reset each billing month; pack credits never expire. What each plan includes and what it costs is stated on the pricing page."
+          "body": "Cloud credits are sold, never given free. A subscription's credits reset each billing month; pack credits never expire. What each plan includes and what it costs is stated on the pricing page. Subscriptions can be managed or cancelled at any time in the Stripe billing portal at /api/pay/portal: use \"Manage or cancel subscription\" on the pricing page, the \"Manage subscription\" link in the footer, or the signed-in account menu. Cancelling there stops the next charge and keeps the plan active until the end of the paid period."
         }
       ]
     },

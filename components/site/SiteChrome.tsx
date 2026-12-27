@@ -117,6 +117,7 @@ export function SiteFooter({ config, route }: { config: SiteConfig; route?: unkn
       <div className="site-footer-small">
         <SiteEvents />
         <p>© {new Date().getFullYear()} {config.brandName}</p>
+        <p className="footer-portal"><a href="/api/pay/portal" data-shipsite-billing-portal="true">Manage subscription</a></p>
       </div>
     </footer>
   );

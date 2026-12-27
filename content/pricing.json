@@ -147,7 +147,7 @@
     {
       "id": "checkout",
       "title": "Checkout and cancellation",
-      "body": "Payments run through Stripe with card, Apple Pay, Google Pay and Link, and you can cancel a subscription whenever you like: cancelling stops the next charge and keeps your plan active until the end of the period you have already paid for. The refund terms are in the FAQ and the refund policy."
+      "body": "Payments run through Stripe with card, Apple Pay, Google Pay and Link, and you can manage or cancel a subscription whenever you like: use the \"Manage or cancel subscription\" button on this page (or \"Manage subscription\" in the footer or your signed-in account menu) to open the Stripe billing portal at /api/pay/portal. Cancelling there stops the next charge and keeps your plan active until the end of the period you have already paid for. The refund terms are in the FAQ and the refund policy."
     }
   ],
   "faq": [
@@ -157,7 +157,7 @@
     },
     {
       "question": "Can I cancel my subscription?",
-      "answer": "Yes, anytime. Cancelling stops the next charge and keeps your plan active, with its credits, until the end of the period you have already paid for; you can also reach us through the form on the contact page."
+      "answer": "Yes, anytime. Click \"Manage or cancel subscription\" on the pricing page (or \"Manage subscription\" in the footer or your signed-in account menu) to open the Stripe billing portal at /api/pay/portal and cancel there. Cancelling stops the next charge and keeps your plan active, with its credits, until the end of the period you have already paid for; you can also reach us through the form on the contact page."
     },
     {
       "question": "Can I get a refund?",
@@ -196,7 +196,7 @@
             "name": "Can I cancel my subscription?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, anytime. Cancelling stops the next charge and keeps the plan active until the end of the paid period."
+              "text": "Yes, anytime. Click \"Manage or cancel subscription\" on the pricing page (or \"Manage subscription\" in the footer or the signed-in account menu) to open the Stripe billing portal at /api/pay/portal and cancel there. Cancelling stops the next charge and keeps the plan active until the end of the paid period."
             }
           },
           {
