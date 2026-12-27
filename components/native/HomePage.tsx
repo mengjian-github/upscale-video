@@ -143,6 +143,23 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
                   </li>
                 ))}
               </ul>
+              {id === "export-and-check" && (
+                <figure className="ss-stack">
+                  <div className="ss-table-scroll">
+                  <table className="ss-table">
+                    <thead>
+                      <tr><th scope="col">Export route</th><th scope="col">When your browser picks it</th><th scope="col">Sound in the file</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><th scope="row">MP4</th><td>First choice wherever the browser can write it</td><td>Original audio kept</td></tr>
+                      <tr><th scope="row">WebM</th><td>Where MP4 is not supported</td><td>Original audio kept</td></tr>
+                      <tr><th scope="row">GIF</th><td>Last-resort fallback</td><td>None — the tool says so when it applies</td></tr>
+                    </tbody>
+                  </table>
+                  </div>
+                  <figcaption>The result line names the route you got and whether sound was kept, so check it before you close the tab.</figcaption>
+                </figure>
+              )}
               {id === "before-after-480p-1080p" && (
                 <div className="ss-flow">
                   <h3>Does a 4:3 video keep its shape at 1080p?</h3>

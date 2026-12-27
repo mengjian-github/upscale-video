@@ -14,7 +14,7 @@
     {
       "id": "cancellation",
       "title": "Cancelling a subscription",
-      "body": "Cancelling stops the next charge immediately; you keep your remaining credits until the end of the period you already paid for. You can cancel from your account, or write through the contact form with the email you paid with.",
+      "body": "Cancelling stops the next charge immediately; you keep your remaining credits until the end of the period you already paid for. To cancel, use the \"Manage or cancel subscription\" button on the pricing page (or \"Manage subscription\" in the footer or your account menu) to open the Stripe billing portal at /api/pay/portal, and cancel there. You can also write through the contact form with the email you paid with.",
       "items": [
         {
           "title": "Credits left over",

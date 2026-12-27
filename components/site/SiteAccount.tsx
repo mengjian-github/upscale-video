@@ -1,6 +1,5 @@
 "use client";
 
-import config from "../../lib/site-config.json";
 import { useEffect, useState } from "react";
 
 const MESSAGES: Record<string, string> = {
@@ -22,7 +21,9 @@ export function SignInNotice() {
       window.history.replaceState(null, "", `${window.location.pathname}${rest ? `?${rest}` : ""}`);
     }
   }, []);
-  if (!note) return "freeFirstLaunch" in config ? null : <VisitorAccount />;
+  // The sign-in controls themselves live in AccountArea (header + this menu);
+  // this component only clears the ?sign_in landing notice.
+  if (!note) return null;
   return <p className="site-signin-note" role="status">{note}</p>;
 }
 

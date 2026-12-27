@@ -7,6 +7,7 @@ import type { SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { SiteEvents } from "../SiteEvents";
 import { SignInNotice } from "./SiteAccount";
+import { AccountArea } from "../AccountArea";
 
 const t = uiStringsFor("en");
 
@@ -46,6 +47,9 @@ export function SiteHeader({ config, route, currentPath }: { config: SiteConfig;
             </Link>
           ))}
         </nav>
+        {/* Wrapper owns .site-account: its display:none in the ≤760px media rule must beat the child's
+            inline style, which a class on AccountArea's own root could not. */}
+        <div className="site-account"><AccountArea /></div>
         <button
           type="button"
           className="site-menubtn"
@@ -59,6 +63,7 @@ export function SiteHeader({ config, route, currentPath }: { config: SiteConfig;
       {open && (
         <nav id="site-mobile-menu" className="site-mobilemenu" aria-label="Main menu">
           <SignInNotice />
+          <AccountArea layout="list" className="site-account-menu" />
           {nav.map((item) => (
             <Link
               key={item.href}
@@ -112,6 +117,7 @@ export function SiteFooter({ config, route }: { config: SiteConfig; route?: unkn
       <div className="site-footer-small">
         <SiteEvents />
         <p>© {new Date().getFullYear()} {config.brandName}</p>
+        <p className="footer-portal"><a href="/api/pay/portal" data-shipsite-billing-portal="true">Manage subscription</a></p>
       </div>
     </footer>
   );
