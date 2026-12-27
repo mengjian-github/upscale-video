@@ -27,7 +27,7 @@
         },
         {
           "title": "AI Pro — $5 for your first month, then $12/mo",
-          "body": "For creators who process a few clips every week and want visibly cleaner results before publishing. 30 AI credits a month (1 credit = 1 minute of AI-enhanced video), 1080p AI output with audio kept, batch of up to 3 clips, standard queue. Runs on our cloud, so no GPU is needed on your machine. The intro price is for first-time customers only."
+          "body": "For creators who process a few clips every week and want visibly cleaner results before publishing. 30 AI credits a month (1 credit = 1 minute of AI-enhanced video), 1080p AI output with audio kept, batch of up to 3 clips, standard queue. Runs on our cloud, so no GPU is needed on your machine."
         },
         {
           "title": "AI Pro yearly — $8.25/mo, billed $99 yearly",
@@ -147,7 +147,7 @@
     {
       "id": "checkout",
       "title": "Checkout and cancellation",
-      "body": "Payments run through Stripe with card, Apple Pay, Google Pay and Link, and you can manage or cancel a subscription whenever you like: use the \"Manage or cancel subscription\" button on this page (or \"Manage subscription\" in the footer or your signed-in account menu) to open the Stripe billing portal at /api/pay/portal. Cancelling there stops the next charge and keeps your plan active until the end of the period you have already paid for. The refund terms are in the FAQ and the refund policy."
+      "body": "Payments run through Stripe with card, Apple Pay, Google Pay and Link, and you can manage or cancel a subscription whenever you like: use the \"Manage or cancel subscription\" button on this page (or \"Manage subscription\" in the footer or your signed-in account menu) to open the Stripe billing portal at /api/pay/portal. The refund terms are in the FAQ and the refund policy."
     }
   ],
   "faq": [
