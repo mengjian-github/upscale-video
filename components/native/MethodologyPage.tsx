@@ -52,7 +52,8 @@ export default function MethodologyPage({ route, content, config }: Props) {
         <p className="related-note">
           When the goal is sharper, clearer output from a soft clip rather than a larger frame, the{" "}
           <a href="/video-enhancer/">video enhancer</a> applies this same checked pipeline with
-          sharpening first.
+          sharpening first. For how model-based tools differ from local resizing, see our{" "}
+          <a href="/ai-video-upscaler/">ai video upscaler</a> breakdown.
         </p>
 
         {content.faq?.length ? (
