@@ -285,6 +285,7 @@ button.primary:active, .ss-primary:active, .ss-secondary:active, .uv-choosebtn:a
 .uv-section-split { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
 @media (max-width: 860px) { .uv-section-split { grid-template-columns: 1fr; } }
 .uv-points { margin: 0; padding: 0; list-style: none; }
+.uv-points.ss-grid { --grid-placement: 3; }
 .uv-points li { padding: 8px 0 8px 26px; position: relative; line-height: 1.55; }
 .uv-points li::before {
   content: ""; position: absolute; left: 4px; top: 15px;

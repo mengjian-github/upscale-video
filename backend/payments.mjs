@@ -371,8 +371,8 @@ async function fulfillStripeEvent(env, event) {
 // POST /api/pay/webhook — machine-to-machine; signature verified first.
 async function payWebhook(env, request) {
   const raw = await request.text();
-  // No signing secret (webhook not registered yet): acknowledge with no side effects.
-  if (!env.PAYMENT_WEBHOOK_SECRET) return j(200, { received: true });
+  // No signing secret: nothing can be verified, so nothing may be granted.
+  if (!env.PAYMENT_WEBHOOK_SECRET) return j(400, { error: "signature_unverified" });
   if (!await stripeSignatureValid(request.headers.get("stripe-signature"), raw, env.PAYMENT_WEBHOOK_SECRET)) {
     return j(400, { error: "invalid_signature" });
   }
