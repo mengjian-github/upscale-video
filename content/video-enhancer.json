@@ -40,7 +40,17 @@
           "title": "Output and checks",
           "body": "The preview completed and the export completed. The exported file plays, and its properties read 1080p. Those are the same three checks you can run on your own export, listed in the download checklist further down this page. The same sample remains in the tool above, editable, if you want to reproduce the run before touching your own footage."
         }
-      ]
+      ],
+      "table": {
+        "caption": "The preset run, step by step",
+        "columns": ["Step", "What happened"],
+        "rows": [
+          { "cells": ["Input", "Licensed soft 480p sample, loaded into the tool on this page"] },
+          { "cells": ["Settings", "Output resolution preset 1080p; sharpening left at the preset light strength — no other change"] },
+          { "cells": ["Preview", "Split divider on a text edge: crisper letter edges on the processed side, no sharpening halos at the preset strength"] },
+          { "cells": ["Export", "Completed; the file plays and its properties read 1080p"] }
+        ]
+      }
     },
     {
       "id": "split-preview",

@@ -64,6 +64,21 @@ export default function VideoEnhancerPage({ route, content, config }: Props) {
                 ))}
               </div>
             ) : null}
+            {section.table ? (
+              <figure className="ss-table-wrap">
+                <table className="ss-table">
+                  <caption>{section.table.caption}</caption>
+                  <thead>
+                    <tr>{section.table.columns.map((column) => <th key={column} scope="col">{column}</th>)}</tr>
+                  </thead>
+                  <tbody>
+                    {section.table.rows.map((row, index) => (
+                      <tr key={index}>{row.cells.map((cell, cellIndex) => <td key={cellIndex}>{withLinks(cell)}</td>)}</tr>
+                    ))}
+                  </tbody>
+                </table>
+              </figure>
+            ) : null}
           </Section>
         ))}
 
