@@ -27,6 +27,21 @@ export default function MethodologyPage({ route, content, config }: Props) {
 
         {body.map((section) => (
           <Section key={section.id} id={section.id} title={section.title} lead={inline(section.body)}>
+            {section.table ? (
+              <figure className="ss-table-wrap">
+                <table className="ss-table">
+                  <caption>{section.table.caption}</caption>
+                  <thead>
+                    <tr>{section.table.columns.map((column) => <th key={column} scope="col">{column}</th>)}</tr>
+                  </thead>
+                  <tbody>
+                    {section.table.rows.map((row, index) => (
+                      <tr key={index}>{row.cells.map((cell, cellIndex) => <td key={cellIndex}>{inline(cell)}</td>)}</tr>
+                    ))}
+                  </tbody>
+                </table>
+              </figure>
+            ) : null}
             {section.items?.length ? (
               <div className="info-list">
                 {section.items.map((item) => (

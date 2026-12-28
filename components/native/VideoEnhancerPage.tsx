@@ -44,11 +44,15 @@ export default function VideoEnhancerPage({ route, content, config }: Props) {
         </section>
 
         {body.map((section) => (
-          <Section key={section.id} id={section.id} title={section.title} lead={withLinks(section.body)}>
+          <Section key={section.id} id={section.id} title={section.title}
+            lead={section.id === "tool" ? undefined : withLinks(section.body)}>
             {section.id === "tool" ? (
-              <div className="uv-content">
-                <VideoUpscaler strings={t} />
-              </div>
+              <>
+                <div className="uv-content">
+                  <VideoUpscaler strings={t} />
+                </div>
+                <p className="ss-lead lead">{withLinks(section.body)}</p>
+              </>
             ) : null}
             {section.items?.length ? (
               <div className="info-list">

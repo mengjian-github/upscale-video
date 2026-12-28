@@ -127,19 +127,33 @@
     {
       "id": "before-after-480p-1080p",
       "title": "480p to 1080p: a real before/after comparison",
-      "body": "Spec-sheet numbers cannot show you what resampling does to your footage, so this page shows it on your own clip instead. Load a 480p video, keep the 1080p output selected, and drag the split handle: one side is your original frame, the other is the resampled and lightly sharpened result at the same display size. Judge edges, text and faces on your own material — no invented benchmark scores.",
+      "body": "Spec-sheet numbers cannot show you what resampling does to your footage, so this page shows it on your own clip instead — no invented benchmark scores.",
+          "ledePoints": [
+            "Load a 480p video and keep the 1080p output selected.",
+            "Drag the split handle: one side is your original frame, the other is the resampled and lightly sharpened result at the same display size.",
+            "Judge edges, text and faces on your own material."
+          ],
       "items": [
         {
           "title": "What to look at",
-          "body": "Edges of objects, on-screen text and fine texture. Where the stretched 480p side looks soft or blocky, the upscaled side should read cleaner and more defined."
+          "body": "Edges of objects, on-screen text and fine texture.",
+          "sub": [
+            "Where the stretched 480p side looks soft or blocky, the upscaled side should read cleaner and more defined."
+          ]
         },
         {
           "title": "What you are comparing",
-          "body": "Both sides show the same frame at the same size. The difference comes from the resampling filter and the sharpening pass, not from added detail."
+          "body": "Both sides show the same frame at the same size.",
+          "sub": [
+            "The difference comes from the resampling filter and the sharpening pass, not from added detail."
+          ]
         },
         {
           "title": "Your clip, your verdict",
-          "body": "The preview runs on the file you chose, on your device. Nothing is uploaded, and no stock sample stands in for your footage."
+          "body": "The preview runs on the file you chose, on your device.",
+          "sub": [
+            "Nothing is uploaded, and no stock sample stands in for your footage."
+          ]
         }
       ],
       "handoff": "See it on your own clip: [upscale a video to 1080p](#tool) in the tool at the top of this page — local resize in your browser, sharpening you adjust, before/after preview and local export."

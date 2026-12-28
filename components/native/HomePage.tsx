@@ -85,6 +85,14 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
                 </li>
               ))}
             </ol>
+            <figure className="uv-pipeline">
+              <div className="uv-flow">
+                {["Your file", "Decode", "Resize to output", "Sharpen edges", "Split preview", "Export"].map((label) => (
+                  <span className="uv-flow-step" key={label}>{label}</span>
+                ))}
+              </div>
+              <figcaption>Every step of this pipeline runs inside your browser tab — the clip never leaves your device.</figcaption>
+            </figure>
           </section>
         )}
 
@@ -135,11 +143,25 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
             <section key={id} className="uv-section uv-content" id={s.id} aria-labelledby={`h-${s.id}`}>
               <h2 id={`h-${s.id}`}>{inline(s.title)}</h2>
               <p className="uv-sectionlede">{inline(s.body)}</p>
+              {s.ledePoints?.length ? (
+                <ul className="uv-subpoints">
+                  {s.ledePoints.map((line) => (
+                    <li key={line}>{inline(line)}</li>
+                  ))}
+                </ul>
+              ) : null}
               <ul className="uv-points ss-grid">
                 {(s.items ?? []).map((it) => (
                   <li key={it.title}>
                     <strong>{inline(it.title)}</strong>
                     <span>{inline(it.body)}</span>
+                    {it.sub?.length ? (
+                      <ul className="uv-subpoints">
+                        {it.sub.map((line) => (
+                          <li key={line}>{inline(line)}</li>
+                        ))}
+                      </ul>
+                    ) : null}
                   </li>
                 ))}
               </ul>
@@ -187,7 +209,7 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
                     </div>
                     <figcaption>White brackets mark the frame edges. The dark margins were already in the clip. Follow the yellow arrows to the round outline: it measures about 366 × 369 pixels in the original and 1,099 × 829 in the export.</figcaption>
                   </figure>
-                  <p className="uv-sectionlede">Source: <a href="https://images.nasa.gov/details/KSC-19940705-MH-NAS01-0001-Apollo_11_25th_Historical_Footage_and_Broll-B_0905">NASA Kennedy Space Center, Apollo 11 historical footage</a>. Before loading the clip, we trimmed eight pixels from each side of the 720 × 480 recording and converted the active picture to 640 × 480 square pixels. Both stills show the same moment, with sharpening set to 40% for export.</p>
+                  <p className="uv-sectionlede">Source: <a href="https://images.nasa.gov/details/KSC-19940705-MH-NAS01-0001-Apollo_11_25th_Historical_Footage_and_Broll-B_0905">NASA Kennedy Space Center, Apollo 11 historical footage</a>. Before loading the clip, we trimmed eight pixels from each side of the 720 × 480 recording and converted the active picture to 640 × 480 square pixels. Both stills show the same moment, exported with the light sharpening the preset uses.</p>
                   <p className="uv-sectionlede">To upscale video to 1080p on your device, <a href="#tool">choose your own 4:3 clip</a>. Set <strong>Output size</strong> to 1080p and use <strong>Play preview</strong> to find a wheel or clock. Select <strong>Upscale my video</strong>, then <strong>Export result</strong>. Pause both files at the same moment. Are the same details visible at each edge? Is the wheel or clock still round?</p>
                 </div>
               )}
@@ -238,7 +260,7 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
                       <figcaption>We held the Apollo frame above in a 640 × 480 clip and exported it twice, changing only Output size. Both MP4s show the same oval at 0:00.5. Choosing 1080p doesn’t correct the 4:3 stretch.</figcaption>
                     </figure>
                     <ol className="uv-steps">
-                      <li><a href="#tool">Choose a local video</a>, select 720p and set Sharpening to 40%. Play the preview and pause on a detail like a subtitle.</li>
+                      <li><a href="#tool">Choose a local video</a>, select 720p and leave Sharpening at its starting value. Play the preview and pause on a detail like a subtitle.</li>
                       <li>After exporting the 720p version, switch to 1080p, leave sharpening alone and repeat the preview and export.</li>
                       <li>Pause both files at the same moment in the same player window. Check the letter edges for bright outlines, then play both at normal speed on your intended screen.</li>
                     </ol>

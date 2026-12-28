@@ -293,6 +293,24 @@ button.primary:active, .ss-primary:active, .ss-secondary:active, .uv-choosebtn:a
   width: 10px; height: 10px; border-radius: 3px; background: var(--site-accent);
 }
 .uv-points-quiet li::before { background: #c3cbdf; }
+/* a lone last item in an odd-filled 3-column grid spans the row instead of
+   sitting alone under a full row (two or five items) */
+.uv-points.ss-grid > li:last-child:nth-child(3n + 2) { grid-column: 1 / -1; }
+/* code-drawn pipeline figure: chips chained with arrows, one per stage */
+.uv-pipeline { margin: 0 0 20px; }
+.uv-pipeline figcaption { font-size: 13px; color: var(--site-ink-soft); margin-top: 8px; }
+.uv-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.uv-flow-step {
+  border: 1px solid #c9cede; border-radius: 10px; background: var(--site-surface, #fff);
+  padding: 8px 12px; font-size: 13px; font-weight: 600; color: var(--site-ink);
+}
+.uv-flow-arrow { color: var(--site-ink-soft); font-size: 14px; }
+/* short follow-on points under a lede or inside a point item */
+.uv-subpoints {
+  margin: 6px 0 0; padding-left: 18px; list-style: disc;
+  color: var(--site-ink-soft); font-size: 14px; line-height: 1.55;
+}
+.uv-subpoints li { margin: 2px 0; padding: 0; }
 /* point and step titles stand on their own line, apart from the text they name */
 .uv-points li strong, .uv-steps li strong { display: block; margin-bottom: 2px; }
 .uv-handoff { margin: 18px 0 0; line-height: 1.6; }
