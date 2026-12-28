@@ -286,6 +286,7 @@ button.primary:active, .ss-primary:active, .ss-secondary:active, .uv-choosebtn:a
 @media (max-width: 860px) { .uv-section-split { grid-template-columns: 1fr; } }
 .uv-points { margin: 0; padding: 0; list-style: none; }
 .uv-points.ss-grid { --grid-placement: 3; }
+@media (max-width: 47.99rem) { .uv-points.ss-grid { --grid-placement: 1; } }
 .uv-points li { padding: 8px 0 8px 26px; position: relative; line-height: 1.55; }
 .uv-points li::before {
   content: ""; position: absolute; left: 4px; top: 15px;
@@ -441,6 +442,7 @@ main:has(> .page-head):not(.pricing-page) .ss-closing-action a {
 }
 main:has(> .page-head) .ss-table-wrap { max-width:100%; overflow:auto; }
 main:has(> .page-head) .ss-table :is(th,td) { text-align:left; padding:10px; border-bottom:1px solid #d5deeb; }
+main:has(> .page-head) .ss-table thead th:first-child, main:has(> .page-head) .ss-table th[scope="row"] { min-width: 8.5em; }
 main.uv-support > :is(.page-head,#write,#send) { --uv-reading:1040px; }
 main.uv-support > .page-head :is(h1,.page-lede,.page-actions) { margin-inline:auto; text-align:center; }
 main.uv-support > .page-head .page-actions { justify-content:center; margin-top:12px; }

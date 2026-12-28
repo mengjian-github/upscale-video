@@ -38,6 +38,9 @@ export default function VideoEnhancerPage({ route, content, config }: Props) {
           <PageActions
             ctas={content.ctas.map((cta) => ({ ...cta, href: cta.href === route.path ? "#tool" : cta.href }))}
           />
+          {content.lastCheckedAt ? (
+            <p className="uv-tabledate">Last updated: <time dateTime={content.lastCheckedAt}>{content.lastCheckedAt}</time></p>
+          ) : null}
         </section>
 
         {body.map((section) => (

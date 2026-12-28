@@ -2,6 +2,7 @@
   "title": "Video Enhancer – Sharpen & Upscale Clips Locally, No Upload",
   "description": "Enhance video quality in your browser: sharpen and upscale soft low-res clips to 1080p with split-preview edge checks, export without uploading.",
   "h1": "Video enhancer: sharpen and upscale soft clips locally",
+  "lastCheckedAt": "2026-12-27",
   "heroText": "Sharpen and upscale soft, low-resolution clips to 1080p right on your device — nothing uploads, no sign-up, and the finished file downloads straight from your browser. The tool below is live and already preset for this job: pick a clip, check the improvement on a hard edge in the split preview, and export. If you want to know exactly what we verified before publishing this preset, the worked run is documented just below the tool.",
   "ctas": [
     {
@@ -151,7 +152,7 @@
     },
     {
       "question": "Why can't this tool remove motion blur or reach 4K?",
-      "answer": "Because it is local resampling plus sharpening, not detail reconstruction. It sharpens edges that already exist; it cannot invent texture, undo blur, or clean noise, and 4K is outside its honest scope. Real detail reconstruction is the paid AI lane, described on the AI video upscaler page."
+      "answer": "Blur happens between frames: the sensor never recorded the detail that motion smeared, so no later pass can put it back — the same clip sharpened at 480p and at 1080p still shows the identical smear, only larger. Reaching 4K would mean inventing four times the pixels, which is the paid AI lane described on the AI video upscaler page."
     },
     {
       "question": "How do I make sure the export kept my audio?",

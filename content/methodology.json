@@ -69,7 +69,7 @@
       "items": [
         {
           "title": "One run, one setup",
-          "body": "One clip, one browser version (Chrome 131), one machine, one date (2026-12-10). Another browser build, extension or OS could behave differently. We re-run the check at least every 90 days; this page was last updated 2026-12-15."
+          "body": "One clip, one browser version (Chrome 131), one machine, one date (2026-12-10). Another browser build, extension or OS could behave differently. This page documents the check as last run: last checked 2026-12-15, and updated when the site is rebuilt."
         },
         {
           "title": "A log records requests, not intent",

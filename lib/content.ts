@@ -73,6 +73,8 @@ export type PageContent = {
   eyebrow?: string;
   h1: string;
   heroText: string;
+  /** Date the page's data was last checked, rendered as a visible marker. */
+  lastCheckedAt?: string;
   ctas: PageCta[];
   sections: PageSection[];
   faq?: { question: string; answer: string }[];

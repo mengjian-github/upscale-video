@@ -26,7 +26,7 @@
         },
         {
           "title": "Set 1080p and sharpening",
-          "body": "Set the output resolution to 1080p, then adjust sharpening. A larger frame gives your display or platform encoder more pixels to work with. Sharpening changes edge contrast in the resized image; it does not recover texture that disappeared before you opened the file. If an early pass looks harsh, reduce sharpening rather than assuming a stronger setting will add detail."
+          "body": "Set the output resolution to 1080p, then adjust sharpening. A larger frame gives your display or platform encoder more pixels to work with. A concrete check: pause the split preview on a lettering or hair detail, and lower the slider one step whenever flat areas next to it start to ring. If an early pass looks harsh, reduce sharpening rather than assuming a stronger setting will add detail."
         },
         {
           "title": "Check the before and after split preview",

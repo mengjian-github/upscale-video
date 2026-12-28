@@ -8,6 +8,8 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
+- 2026-12-28 · 沿用原检查自动发布，修复只针对匿名导出问题，桌面增强页默认1080p。 — owner's words: "沿视频增强原功能与登录收款稿，按现役同版单独修复匿名导出。" — examples, not rules: 默认1080p; 9.4秒原片提前结束; 三个入口桌面与手机 — why: 操作者要求按现役同版单独修复匿名导出，不动其他流程。 (from owner)
+- 2026-12-28 · 保留原免费路径、登录、定价、收款、迁移与权益不变。 — owner's words: "保留原免费路径、登录、定价、收款、迁移与权益。" — why: 修复范围严格限于导出缺陷，商业与权益结构保持原样。 (from owner)
 - 2026-12-25 · Mount the platform's unified Google sign-in bridge and verified Stripe relay modules into worker.mjs on the current Upscale Video code, sharing the site fulfillment logic, without creating pages or changing pricing. — owner's words: "Mount the platform unified Google sign-in bridge and verified Stripe relay modules in worker.mjs on the current code (exact provided files), sharing the site fulfillment logic; never create pages or change pricing." — examples, not rules: exact provided files; never create pages or change pricing — why: The operator wants the existing sign-in and payment infrastructure wired into this site's worker without altering its structure or prices. (from owner)
 
 ## Never do
@@ -20,6 +22,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 - 2026-12-17 · Google sign-in is production-only by design: GOOGLE_CLIENT_ID/SECRET live only on the production Worker (upscale-video); the preview Worker must stay without Google secrets (loginReady gate keeps sign_in_ready:false ther — why: Owner task 2026-12-17: applied both secrets via wrangler secret bulk stdin to production only; verified production start redirects to accounts.google.com with the site's own client and https://upscalevideo.org/api/auth/google/callback while preview answers 409 (from run_03ca1325-180)
 
 ## Open issues
+- 2026-12-28 · Open issue "home anchors #sharpening/#local-vs-ai missing" is closed: no content or page links to those anchors any more (searched all ](# references and plan); home now uses what-1080p-can-do/limits sections. — why: Post-launch re-check 2026-12-27, run ver_8074eee0 finding "1 other ask still open": the anchor ids were removed with the sections they pointed to; nothing references them, nothing to restore. (from run_3e69b120-ae0)
 - 2026-12-21 · Home page anchors #sharpening and #local-vs-ai are missing from the rendered page (build-check advice on ver_6d2d9af3-632, not on the launch floor): if the sections still render they lost their id attributes — restore th — why: Reported by the sandbox gate as advice only; left open because the blocking line was the source-token route. (from run_6d2d9af3-632)
 
 ## Lessons

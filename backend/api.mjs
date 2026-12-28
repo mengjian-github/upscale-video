@@ -364,12 +364,12 @@ async function payStatus(env) {
     const priceId = planPriceId(plan, env);
     if (priceId) products[planId] = priceId;
   }
-  return {
+  return j(200, {
     keysBound: Boolean(payKey(env)),
     mode: payKey(env) ? payMode(env) : "setup",
     project: env.SHIPSITE_PROJECT_ID ?? null,
     products,
-  };
+  });
 }
 
 // Grant the entitlement once, atomically: the order row flips pending ->
@@ -378,19 +378,22 @@ async function payStatus(env) {
 // never grant twice.
 async function payGrant(env, order, via) {
   const now = new Date().toISOString();
-  const claim = await env.DB.prepare(
-    "UPDATE pay_orders SET status = 'granted', granted_at = ?, updated_at = ?, provider_order = ? WHERE id = ? AND status = 'pending'"
-  ).bind(now, now, via, order.id).run();
-  if (!claim.meta || claim.meta.changes !== 1) return false;
   const plan = PAY_PLANS[order.plan_id];
-  if (plan.period === "once") {
+  const access = plan.period === "once"
     // Starter Pack: credits on top, tier unchanged; never expire.
-    await env.DB.prepare("UPDATE users SET credits_remaining = COALESCE(credits_remaining, 0) + ? WHERE id = ?")
-      .bind(plan.credits, order.user_id).run();
-  } else {
-    await env.DB.prepare("UPDATE users SET tier = ?, credits_remaining = ? WHERE id = ?")
-      .bind(plan.tier, plan.credits, order.user_id).run();
-  }
+    ? env.DB.prepare("UPDATE users SET credits_remaining = COALESCE(credits_remaining, 0) + ? WHERE id = ?")
+      .bind(plan.credits, order.user_id)
+    : env.DB.prepare("UPDATE users SET tier = ?, credits_remaining = ? WHERE id = ?")
+      .bind(plan.tier, plan.credits, order.user_id);
+  // One transaction: the order flips pending -> granted and the buyer's
+  // account is written together, so neither can succeed without the other.
+  const claim = await env.DB.batch([
+    env.DB.prepare(
+      "UPDATE pay_orders SET status = 'granted', granted_at = ?, updated_at = ?, provider_order = ? WHERE id = ? AND status = 'pending'"
+    ).bind(now, now, via, order.id),
+    access,
+  ]);
+  if (!claim[0]?.meta || claim[0].meta.changes !== 1) return false;
   await payEventInsert(env, "checkout_completed", {
     plan_id: order.plan_id, tier: order.tier, period: order.period,
     order_id: order.id, order_id_digest: await orderDigest(order.id),
@@ -759,7 +762,7 @@ async function handleApi(request, env) {
       return j(status, { error });
     },
   };
-  if (path === "/api/pay/status" && method === "GET") return withNoStore(await payStatus(env));
+  if (path === "/api/pay/status" && method === "GET") return await payStatus(env);
   if (path === "/api/pay/checkout" && method === "GET") return withNoStore(await payCheckout(env, request, payHelpers));
   if (path === "/api/pay/return" && method === "GET") return withNoStore(await payReturn(env, request, payHelpers));
   if (path === "/api/pay/portal" && method === "GET") return withNoStore(await payPortal(env, request, payHelpers));
