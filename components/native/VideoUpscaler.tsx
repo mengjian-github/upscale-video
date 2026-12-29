@@ -442,7 +442,18 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
     setProgress(0);
     const route = pickMime();
     if (route && exportCanvasRef.current?.captureStream) {
-      const ok = await mediaExport(route).catch(() => false);
+      const ATTEMPTS = 3;
+      let ok = false;
+      for (let attempt = 1; attempt <= ATTEMPTS && !ok; attempt++) {
+        if (attempt > 1) {
+          if (cancelRef.current) break;
+          // Let a failed attempt settle and reset the source before trying again.
+          say(formatMessage(t.statusRetrying, { attempt, total: ATTEMPTS }));
+          await new Promise(r => setTimeout(r, 800 * Math.pow(2, attempt - 2)));
+          if (cancelRef.current) break;
+        }
+        ok = await mediaExport(route).catch(() => false);
+      }
       if (!ok && !cancelRef.current) {
         setPhase("error");
         say(t.errFailed);
@@ -558,7 +569,7 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
         const progress = () => {
           if (settled) return;
           window.clearTimeout(timeout);
-          timeout = window.setTimeout(fail, 12000);
+          timeout = window.setTimeout(fail, 20000);
         };
         recording.onstop = fail;
         abortRecording = fail;
@@ -886,6 +897,13 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
           className={phase === "error" ? "uv-status uv-status-error" : "uv-status"}
         >
           {status}
+          {fileOk && phase === "error" && (
+            <>{" "}
+              <button type="button" className="ss-secondary" data-retry-export="1" onClick={() => void start().catch(() => { setPhase("error"); setProgress(null); say(t.errFailed); })}>
+                {t.retryExport}
+              </button>
+            </>
+          )}
         </p>
         {result && (
           <div ref={resultRef} className="uv-result" data-tool-output="1" data-state="done">
