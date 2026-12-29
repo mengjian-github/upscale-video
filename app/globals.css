@@ -296,6 +296,8 @@ button.primary:active, .ss-primary:active, .ss-secondary:active, .uv-choosebtn:a
 /* a lone last item in an odd-filled 3-column grid spans the row instead of
    sitting alone under a full row (two or five items) */
 .uv-points.ss-grid > li:last-child:nth-child(3n + 2) { grid-column: 1 / -1; }
+/* one reading measure for every body paragraph (and one for headings) */
+.uv-content h2, .uv-content h3 { max-width: 40ch; }
 /* code-drawn pipeline figure: chips chained with arrows, one per stage */
 .uv-pipeline { margin: 0 0 20px; }
 .uv-pipeline figcaption { font-size: 13px; color: var(--site-ink-soft); margin-top: 8px; }
@@ -339,7 +341,7 @@ button.primary:active, .ss-primary:active, .ss-secondary:active, .uv-choosebtn:a
 .plan-card-featured { border-color: var(--site-accent); }
 .plan-card h3 { margin: 0 0 4px; font-size: 17px; }
 .plan-price { font-size: 22px; font-weight: 700; margin: 0 0 10px; color: var(--site-accent); }
-.uv-section p, .uv-closing p { max-width: 51ch; }
+.uv-section p, .uv-closing p { max-width: 62ch; }
 .uv-tabledate, .uv-tool .uv-smallprint { max-width: 80ch; }
 .plan-body { margin: 0; max-width: 80ch; color: var(--site-ink-soft); line-height: 1.55; }
 /* One FAQ look site-wide (finding A30): the home's .uv-faq style — grid gap,
