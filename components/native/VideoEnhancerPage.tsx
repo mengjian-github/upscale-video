@@ -34,13 +34,9 @@ export default function VideoEnhancerPage({ route, content, config }: Props) {
       <main id="main">
         <section className="page-head" aria-labelledby="page-title">
           <h1 id="page-title">{content.h1}</h1>
-          <p className="page-lede">{inline(content.heroText)}</p>
           <PageActions
             ctas={content.ctas.map((cta) => ({ ...cta, href: cta.href === route.path ? "#tool" : cta.href }))}
           />
-          {content.lastCheckedAt ? (
-            <p className="uv-tabledate">Last updated: <time dateTime={content.lastCheckedAt}>{content.lastCheckedAt}</time></p>
-          ) : null}
         </section>
 
         {body.map((section) => (
@@ -51,6 +47,10 @@ export default function VideoEnhancerPage({ route, content, config }: Props) {
                 <div className="uv-content">
                   <VideoUpscaler strings={t} />
                 </div>
+                {content.lastCheckedAt ? (
+                  <p className="uv-tabledate">Last updated: <time dateTime={content.lastCheckedAt}>{content.lastCheckedAt}</time></p>
+                ) : null}
+                <p className="ss-lead lead">{withLinks(content.heroText)}</p>
                 <p className="ss-lead lead">{withLinks(section.body)}</p>
               </>
             ) : null}
