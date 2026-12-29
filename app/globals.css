@@ -530,6 +530,9 @@ main > .uv-section.uv-content { width:min(980px,100%); min-width:0; max-width:10
 .uv-section .uv-points li::before { background:var(--site-accent); }
 main > .uv-section.uv-closing { text-align:center; }
 .uv-closing p { margin:12px auto; }
+/* the closing heading carries the 40ch reading measure like every other h2:
+   centre the block itself so its centred text sits on the container's centre */
+main > .uv-section.uv-closing h2 { margin-inline:auto; }
 main.pricing-page > .page-head { width:min(800px,100%); margin:0 auto; padding-top:clamp(32px,4vw,68px); text-align:center; }
 main.pricing-page .page-lede { max-width:66ch; margin:12px auto 18px; font-size:17px; color:var(--site-ink-soft); }
 main.pricing-page .ss-section { padding-block:clamp(28px,3.4vw,48px); }
