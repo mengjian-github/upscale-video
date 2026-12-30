@@ -299,6 +299,17 @@
       "navLabel": "Video Enhancer",
       "lastModified": "2026-12-30",
       "canonical": "/video-enhancer/"
+    },
+    {
+      "path": "/sora-2-video-upscaler/",
+      "contentKey": "sora-2-video-upscaler",
+      "role": "tool_adjacent",
+      "title": "Sora 2 Video Upscaler: 1080p Local Browser Guide",
+      "description": "Upscale a Sora 2 clip to 720p or 1080p in your browser. Export it first, then resize and sharpen locally with no upload and honest quality limits.",
+      "index": true,
+      "navLabel": "Sora 2 Upscaler",
+      "lastModified": "2026-12-30",
+      "canonical": "/sora-2-video-upscaler/"
     }
   ],
   "nav": [
@@ -321,6 +332,10 @@
     {
       "label": "Video Enhancer",
       "href": "/video-enhancer/"
+    },
+    {
+      "label": "Sora 2 Upscaler",
+      "href": "/sora-2-video-upscaler/"
     }
   ],
   "navGroups": [],

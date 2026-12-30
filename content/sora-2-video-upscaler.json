@@ -1,0 +1,96 @@
+{
+  "title": "Sora 2 Video Upscaler: 1080p Local Browser Guide",
+  "description": "Upscale a Sora 2 clip to 720p or 1080p in your browser. Export it first, then resize and sharpen locally with no upload and honest quality limits.",
+  "h1": "Sora 2 Video Upscaler: 720p and 1080p in Your Browser",
+  "heroText": "The working Sora 2 video upscaler above turns a Sora 2 clip you have already exported into a 720p or 1080p video. Choose the file, pick either output size, adjust sharpening, inspect the split before/after preview and export. Decoding, resizing, sharpening, preview and export all happen locally in your browser, with no video upload. This independent Sora 2 video upscaler is not affiliated with OpenAI.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "worked-example",
+      "title": "Worked example you can edit and check",
+      "body": "Keep the tool above fully visible while you work through this example. It uses one clip you export yourself, so every check compares files on your own device rather than relying on sample-quality claims. You can edit the settings to suit the content and keep notes as you go.\n\nEditable starting settings: use a non-sensitive clip containing a person speaking, a moving object and a text card. Start at 1080p with low, modest sharpening and leave the composition unchanged. If lettering or moving edges acquire bright outlines, reduce sharpening and preview again. If fine detail remains weak but edges look clean, try the other output size for comparison rather than raising sharpening repeatedly. That comparison changes scale; it does not reconstruct detail.\n\nChecked output: after export finishes, open the downloaded file in a player outside the browser page. Watch from the first frame to the last, and write down playback completion, resolution reported by the player, and audio results as separate checks. Listen to a spoken passage and a quieter passage, then compare both with the source file in the same player. This distinguishes a missing sound in the source from a sound problem introduced during export. A completed download by itself proves only that a file arrived.\n\nLimitations to expect: cleaner-looking edges do not establish restored texture. A malformed letter stays malformed, blurred facial features remain blurred, and fine surfaces can look nearly unchanged. Modest sharpening usually looks more presentable than aggressive sharpening, which can emphasize noise, create halos and make compression artifacts easier to see.\n\nTroubleshooting: if selection or decoding fails, try another export format or codec that your browser supports. If the preview appears unchanged, pause on a frame with hard edges, enlarge the preview and move the split divider across the lettering and object boundary. If export stops, shorten the clip, close demanding tabs and retry on the same browser. If the downloaded file plays but is silent, test it in a second player and compare with the source before repeating the run. A reader looking for broader local enhancement options can also read the [video enhancer](/video-enhancer/) page.",
+      "items": [
+        {
+          "title": "Preview record",
+          "body": "Record the chosen size, sharpening setting, paused frame and split-divider position. Note three observations: clean alignment between before and after, edge improvement at your chosen setting, and any outline or noise introduced. A crop mismatch or an obviously shifted split makes that preview unsuitable for judging sharpness."
+        },
+        {
+          "title": "Export record",
+          "body": "Record that the download finished, then separately record whether the file opened, played to its end, reported 720p or 1080p as selected, and carried intelligible audio. These are reproducible checks of workflow success, not promises about visual transformation or processing time."
+        }
+      ]
+    },
+    {
+      "id": "export-first",
+      "title": "Export the clip from Sora first",
+      "body": "The tool accepts a video file on your device, not a link to a generation or an open project in Sora. Before using the Sora 2 video upscaler, sign in to your own account, open the clip you have permission to save and use the export or download control available in your session. Save the result to a folder you can find easily.\n\nInterface wording and download availability can vary, so follow the controls actually shown in your Sora session rather than an exact menu path here. Once the download has finished, locate the file in your device's folder and confirm that your normal video player can open it. Playing the source once is a useful baseline: note its picture resolution, whether sound is present and whether the beginning and end play normally. Those observations become your comparison for the processed download.\n\nKeep the original file unchanged and work on a copy if you want a tidy project folder. Give the source and processed versions recognizable names, especially when comparing 720p and 1080p runs of the same scene. Exporting first also gives you a concrete file to reselect if a browser refresh clears the tool's current selection."
+    },
+    {
+      "id": "five-steps",
+      "title": "Run the five tool steps in order",
+      "body": "The labels in the working tool describe a short sequence. Complete one pass before changing several settings at once; otherwise you will not know which change caused a difference in the result.",
+      "items": [
+        {
+          "title": "1. Choose a video",
+          "body": "Select the exported video file from your device. Use the source playback notes from the previous step as your baseline, including whether audio played there."
+        },
+        {
+          "title": "2. Set 720p or 1080p",
+          "body": "Pick 720p or 1080p as the output size. These are the only two output sizes offered here. Neither setting adds information that was absent from the generated source; they change the output frame dimensions and the scale at which edges are presented."
+        },
+        {
+          "title": "3. Adjust sharpening",
+          "body": "Begin with a modest setting, then raise or lower it in small increments. Judge lettering, object outlines and noisy regions together. Stop increasing it when outlines look clearer but texture becomes gritty or halos appear."
+        },
+        {
+          "title": "4. Inspect the split before/after preview",
+          "body": "Move the divider across the same frame features on both sides. Check pauses with text, areas with fine texture and moments containing motion. Confirm that you are comparing aligned content, not a framing difference."
+        },
+        {
+          "title": "5. Export, then verify",
+          "body": "Export and wait for the download to complete. Open the downloaded file outside the page, play it to the end, check the player's reported resolution and listen for audio. Repeat the sequence on another clip only after this pass has produced a usable file."
+        }
+      ]
+    },
+    {
+      "id": "local-processing",
+      "title": "What stays in your browser, and what can vary",
+      "body": "For the local path on this page, decoding, resizing, sharpening, preview and export happen in your browser. Your video file is not uploaded for those steps. The preview uses locally decoded frames, and the finished file is assembled on your device before it is handed to your browser's download process.\n\nThat local operation does not make every file or device equally capable. Supported codecs determine whether your browser can decode the source and produce a playable result. Reliable completion also depends on the device, available memory, browser behavior and demands from other open tabs and applications. A format that works in a media player outside the browser may still be unsupported by the browser's decoder.\n\nIf you want to inspect local-processing claims and compatibility details yourself, read the [methodology page](/methodology/). It explains the site's testing approach and the boundaries of what an observation can prove. You can repeat a similar check on your own exported clip by watching your browser's network activity while using this Sora 2 video upscaler, using a non-sensitive file first and treating any unexplained outbound traffic as something to investigate rather than assume away.\n\nNo-upload operation also means there is no silent server fallback described here if local processing fails. A failure is a reason to troubleshoot the file, browser or device, not evidence that your clip was sent somewhere else. Plan information, including what any separate paid offering covers, belongs on the [pricing page](/pricing/); the local workflow above does not depend on a paid-tier promise.",
+      "items": [
+        {
+          "title": "Codec compatibility check",
+          "body": "Test the source in the browser before judging sharpening. If it cannot decode cleanly, obtain another export format or codec from a source you are permitted to convert, then repeat playback on the source before starting over."
+        },
+        {
+          "title": "Completion check",
+          "body": "Keep the page open until export and download complete. Do not treat a progress indication, preview or selected output setting as proof of a finished file; the downloaded file and its playback are the evidence."
+        }
+      ]
+    },
+    {
+      "id": "quality-limits",
+      "title": "Quality limits: resampling is not reconstruction",
+      "body": "Local resampling changes the dimensions of the picture. Sharpening increases the contrast around existing edges. Neither process is AI detail reconstruction, and neither can recover detail that is absent from the generated source. Calling this a Sora 2 video upscaler describes the task and input, not a promise that new scene detail will appear.\n\nConsider a shot of a storefront with a small sign. If the source letters are soft but individually visible, resampling and modest sharpening may make their shapes easier to follow. If several letters merged into one bright shape, sharpening can produce a harsher bright shape without separating the letters. The same distinction applies to eyelashes in a soft close-up, leaves in distant trees and fabric texture on a moving sleeve: existing structure may look clearer, while missing structure cannot be retrieved from nothing.\n\nMotion and compression add their own constraints. A fast-moving object can carry blurred edges from the source, and generated frames can contain unstable texture that sharpening makes more noticeable. Preview several moments rather than judging one flattering still. A setting that looks good on a static text card can look too harsh when the camera moves.\n\nA practical stopping rule is to reduce sharpening as soon as artifacts draw your attention away from the subject. If you specifically need a different approach to AI-based processing, the [AI video upscaler](/ai-video-upscaler/) page explains that separate workflow. For this page's tool, honest success means a playable file at your selected size, an improvement you can see in the split comparison and no new artifact severe enough to outweigh it.",
+      "items": [
+        {
+          "title": "A useful improvement",
+          "body": "Edges of existing lettering, outlines of objects and separation between simple shapes can look cleaner, especially when the source already contains visible structure and sharpening is restrained."
+        },
+        {
+          "title": "Not a reliable outcome",
+          "body": "Recovering obscured faces, inventing readable signage, removing source motion blur, repairing malformed generated anatomy or stabilizing changing surface texture are outside what local resampling and sharpening can guarantee."
+        }
+      ]
+    },
+    {
+      "id": "reproducible-checks",
+      "title": "Repeatable examples without quality hype",
+      "body": "Use small experiments that another person with your two files could repeat. The point is to document what happened on your device, not to supply a universal verdict from one attractive frame.\n\nExample A: export one dialogue scene, process it at 720p with modest sharpening and export. Then process the unchanged source again at 1080p using the same sharpening setting. Open both results in the same player and compare identical moments. Record the reported dimensions, playback completion and audio for each file. For visual comparison, pause on the speaker's face, a text card and a background edge, noting which setting looks cleaner without referring to an abstract claim that one is always better.\n\nExample B: keep output size fixed and compare two sharpening settings on one clip. Use a quiet scene and a moving scene from your own export. At each setting, record the same three observations from the preview: legibility of existing lettering, visibility of edge outlines and presence of halos or gritty noise. Export only the setting you would actually publish, then run the full playback and audio checks on that file.\n\nExample C: test reliability separately from appearance. Choose a short, non-sensitive portion of an exported clip that your browser can decode. Process and download it, then verify resolution and audio in a desktop player and in a second playback application available to you. This does not certify every longer clip or browser, but it gives you evidence about that exact file on that setup. When a longer scene fails, shorten it for diagnosis and keep notes on browser, device and source format rather than assuming all failures have one cause."
+    },
+    {
+      "id": "final-run",
+      "title": "Upscale your own exported clip",
+      "body": "Your source file, a modest starting setting and the five-step sequence are enough to begin. Use the split preview to reject aggressive sharpening, and treat the downloaded file's playback, resolution and audio as the final test rather than the preview alone. When you are ready, use this action to return to the working Sora 2 video upscaler above and complete your own run."
+    }
+  ]
+}

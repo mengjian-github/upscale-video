@@ -109,7 +109,7 @@
         },
         {
           "title": "Where real detail reconstruction lives",
-          "body": "If your clip needs missing detail rebuilt rather than edges sharpened, that is a different job for a different lane: the AI video upscaler page (/ai-video-upscaler/) covers what genuine AI detail reconstruction does, what it costs to run, and when it is worth it. This page's tool stays honest about doing the local job only."
+          "body": "If your clip needs missing detail rebuilt rather than edges sharpened, that is a different job for a different lane: the AI video upscaler page (/ai-video-upscaler/) covers what genuine AI detail reconstruction does, what it costs to run, and when it is worth it. For an exported Sora 2 clip, the [Sora 2 video upscaler](/sora-2-video-upscaler/) applies this same local workflow to that source. This page's tool stays honest about doing the local job only."
         }
       ]
     },

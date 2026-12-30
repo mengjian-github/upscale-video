@@ -69,6 +69,7 @@ export default function AiVideoUpscalerPage({ route, content, config }: Props) {
             <li><a href="/methodology/">How the local upscaling works and what it checks</a></li>
             <li><a href="/">The free browser upscaler</a></li>
             <li><a href="/video-enhancer/">Video enhancer: sharpen soft clips locally</a></li>
+            <li><a href="/sora-2-video-upscaler/">Sora 2 Video Upscaler</a></li>
             <li><a href="/pricing/">Pricing</a></li>
           </ul>
         </nav>
