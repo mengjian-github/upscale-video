@@ -1,5 +1,5 @@
 import type { Route, SiteConfig, PageContent } from "@/lib/content";
-import { Section, Closing, inline } from "@/components/Layout";
+import { Section, Closing } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import PageActions from "@/components/site/PageActions";
 import VideoUpscaler from "./VideoUpscaler";
@@ -8,16 +8,17 @@ import { Fragment, type ReactNode } from "react";
 
 type Props = { route: Route; content: PageContent; config: SiteConfig };
 
-// The copy names its own internal pages with bare paths —
-// "the AI video upscaler page (/ai-video-upscaler/)". Rendering turns
-// exactly those paths into their links; the words stay as written.
+// The copy names its own internal pages with bare paths and Markdown links.
+// Render both forms as anchors while leaving all other words exactly as written.
 const PAGE_PATHS = ["/ai-video-upscaler/", "/methodology/", "/video-enhancer/"];
 function withLinks(text: string): ReactNode {
-  const pattern = new RegExp(`(${PAGE_PATHS.join("|")})`, "g");
+  const pattern = new RegExp(`(\\[[^\\]]+\\]\\([^)]+\\)|${PAGE_PATHS.join("|")})`, "g");
   const parts = text.split(pattern);
-  return parts.map((part, i) =>
-    PAGE_PATHS.includes(part) ? <a key={i} href={part}>{part}</a> : <Fragment key={i}>{part}</Fragment>,
-  );
+  return parts.map((part, i) => {
+    const markdownLink = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    if (markdownLink) return <a key={i} href={markdownLink[2]}>{markdownLink[1]}</a>;
+    return PAGE_PATHS.includes(part) ? <a key={i} href={part}>{part}</a> : <Fragment key={i}>{part}</Fragment>;
+  });
 }
 
 // /video-enhancer/ — tool_variant in the same family as /methodology/ and
