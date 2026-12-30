@@ -482,25 +482,32 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
       say(t.errFailed);
       return false;
     }
-    const video = videoRef.current;
-    if (!video) return false;
+    const selected = videoRef.current;
+    const input = fileRef.current;
+    if (!selected?.src || !input) return false;
+    // Replaying an ended element can produce a new picture with a dead audio track.
+    // Every attempt reads the same local file through a fresh playback element.
+    const video = document.createElement("video");
     const stream = canvas.captureStream(30);
     let audio = false;
     let recorder: MediaRecorder | null = null;
     let raf = 0;
     try {
-      if (video.currentTime > 0 || video.ended) {
-        await new Promise<void>((resolve, reject) => {
-          const clear = () => {
-            window.clearTimeout(timeout);
-            video.onseeked = null;
-            stopRef.current = null;
-          };
-          const timeout = window.setTimeout(() => { clear(); reject(new Error("Cannot rewind")); }, 4000);
-          stopRef.current = video.onseeked = () => { clear(); resolve(); };
-          video.currentTime = 0;
-        });
-      }
+      await new Promise<void>((resolve, reject) => {
+        const finish = (ready: boolean) => {
+          window.clearTimeout(timer);
+          video.onloadeddata = video.onerror = null;
+          stopRef.current = null;
+          if (ready) resolve();
+          else reject(new Error("Cannot open source"));
+        };
+        const timer = window.setTimeout(() => finish(false), 6000);
+        stopRef.current = video.onerror = () => finish(false);
+        video.onloadeddata = () => finish(video.videoWidth > 0);
+        video.playsInline = true;
+        video.preload = "auto";
+        video.src = selected.src;
+      });
       if (cancelRef.current) throw new Error("cancel");
       try {
         const source = (video as HTMLVideoElement & { captureStream?: () => MediaStream }).captureStream?.();
@@ -548,6 +555,7 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
       if (!stream.getVideoTracks().some(t => t.readyState === "live")) throw new Error("No video track");
       // Paint while the recorder is listening. Do not start the source clock
       // until the first frame has had a chance to reach the canvas track.
+      let lastFrame = -1;
       recording.start(1000);
       drawFrame();
       await new Promise<void>((resolve, reject) => {
@@ -586,7 +594,7 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
           if (cancelRef.current || recorderFailed) return fail();
           if (video.ended) return;
           if (video.readyState >= 2 && video.currentTime !== last) {
-            last = video.currentTime;
+            last = lastFrame = video.currentTime;
             try { drawFrame(); } catch { return fail(); }
             progress();
           }
@@ -621,13 +629,18 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
       const blob = new Blob(chunks, {type:mime});
       if (!blob.size || cancelRef.current || recorderFailed || !/^video\/(mp4|webm)$/.test(mime)) throw new Error("No playable video");
       const url = URL.createObjectURL(blob);
-      // Nonempty recordings can be audio-only. Ask a second video element
-      // to decode a frame from the exact download before exposing it.
+      // A full audio track can hide a truncated video track. Check the
+      // downloaded recording itself before exposing it or using the retry budget.
       try {
         await new Promise<void>((resolve, reject) => {
           const test = document.createElement("video");
+          let pendingFrame: number | undefined;
+          let checked = false;
           const timeout = window.setTimeout(() => finish(false), 9000);
           function finish(ok: boolean) {
+            if (checked) return;
+            checked = true;
+            if (pendingFrame !== undefined) test.cancelVideoFrameCallback(pendingFrame);
             window.clearTimeout(timeout);
             stopRef.current = null;
             test.onerror = test.onloadeddata = null;
@@ -640,9 +653,54 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
           test.playsInline = true;
           test.preload = "auto";
           stopRef.current = test.onerror = () => finish(false);
-          test.onloadeddata = () => finish(test.videoWidth === target.w && test.videoHeight === target.h);
+          test.onloadeddata = () => {
+            test.onloadeddata = null;
+            if (test.videoWidth !== target.w || test.videoHeight !== target.h) return finish(false);
+            const expected = video.duration;
+            // A streaming WebM may lack a seekable duration. Preserve playback
+            // checks on browsers without frame callbacks and on unindexed files.
+            if (!Number.isFinite(expected) || expected <= 0 || !Number.isFinite(test.duration)) {
+              return finish(mime === "video/webm" && lastFrame > 0);
+            }
+            const tolerance = Math.min(0.45, expected * 0.4);
+            if (Math.abs(test.duration - expected) >= tolerance) return finish(false);
+            if (typeof test.requestVideoFrameCallback !== "function" || expected < 0.4) return finish(true);
+            const end = Math.min(expected, test.duration);
+            // currentTime tracks the audio clock too. Only the presented
+            // frame's timestamp tells us whether the picture reached the end.
+            const inspectFrame: VideoFrameRequestCallback = (_, frame) => {
+              pendingFrame = undefined;
+              if (checked) return;
+              if (test.seeking && frame.mediaTime < expected - tolerance) {
+                pendingFrame = test.requestVideoFrameCallback(inspectFrame);
+                return;
+              }
+              finish(frame.mediaTime >= expected - tolerance);
+            };
+            try {
+              test.currentTime = Math.max(0, end - Math.min(0.10, tolerance / 3));
+              pendingFrame = test.requestVideoFrameCallback(inspectFrame);
+            } catch { finish(false); }
+          };
           test.src = url;
         });
+        // The container and last video frame can both outlast a cut-off AAC track.
+        // Keep the extra decode bounded on phones. Check the source only if needed:
+        // a short soundtrack may be deliberate. Silence is valid audio.
+        const maxCheckBytes = 64 * 1024 * 1024;
+        if (audio && mime === "video/mp4" && blob.size <= maxCheckBytes &&
+            typeof OfflineAudioContext !== "undefined" && Number.isFinite(video.duration)) {
+          const readDuration = async (data: Blob) => {
+            const context = new OfflineAudioContext(1, 1, 8000);
+            return (await context.decodeAudioData(await data.arrayBuffer())).duration;
+          };
+          const actual = await readDuration(blob);
+          const short = (seconds: number) => actual + Math.min(0.45, seconds * 0.25) < seconds;
+          if (short(video.duration) && !cancelRef.current &&
+              (input.size > maxCheckBytes || short(await readDuration(input)))) {
+            throw new Error("Recording has incomplete audio");
+          }
+        }
         if (cancelRef.current) throw new Error("cancel");
       } catch (err) {
         URL.revokeObjectURL(url);
@@ -668,6 +726,8 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
       video.pause();
       video.muted = false;
       video.onended = video.onerror = video.ontimeupdate = null;
+      video.removeAttribute("src");
+      video.load();
       setProgress(null);
     }
   };

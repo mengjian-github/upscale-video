@@ -42,7 +42,7 @@
       "copyContractRef": "copy:693c0f7a1a12ee9a9b0c54338b892b5a7046b6d9abb047aa948133475138c5a8",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-16"
+      "lastModified": "2026-12-30"
     },
     {
       "path": "/pricing/",
@@ -275,7 +275,7 @@
       "description": "We ran a licensed clip through 720p upscaling and export with the network log open. See what left the browser, and how to repeat the check with your own clip.",
       "index": true,
       "navLabel": "Methodology",
-      "lastModified": "2026-12-20",
+      "lastModified": "2026-12-30",
       "canonical": "/methodology/"
     },
     {
@@ -286,7 +286,7 @@
       "description": "What an AI video upscaler actually does, and how a free video upscaler that runs locally compares: resize plus sharpening, realistic 1080p results, and why 4K is not a given.",
       "index": true,
       "navLabel": "AI upscaler",
-      "lastModified": "2026-12-25",
+      "lastModified": "2026-12-30",
       "canonical": "/ai-video-upscaler/"
     },
     {
@@ -297,7 +297,7 @@
       "description": "Enhance video quality in your browser: sharpen and upscale soft low-res clips to 1080p with split-preview edge checks, export without uploading.",
       "index": true,
       "navLabel": "Video Enhancer",
-      "lastModified": "2026-12-27",
+      "lastModified": "2026-12-30",
       "canonical": "/video-enhancer/"
     }
   ],

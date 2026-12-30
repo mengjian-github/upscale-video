@@ -1,7 +1,7 @@
 {
   "title": "AI Video Upscaler: Free Local Upscaling vs. AI Models Compared",
   "description": "What an AI video upscaler actually does, and how a free video upscaler that runs locally compares: resize plus sharpening, realistic 1080p results, and why 4K is not a given.",
-  "h1": "AI video upscaler: what a model-based upscaler does, and what this free video upscaler does instead",
+  "h1": "AI video upscaler: what the model does, and what this free local tool does instead",
   "heroText": "An AI video upscaler uses a trained model to reconstruct detail that is not present in the source. This site's free video upscaler is different: it is local resampling in your browser — resizing a video to a larger resolution with adjustable sharpening — with no AI model and no invented detail. It is free to use without sign-in, and the work stays on your device. The comparison below shows, point by point, where each path is the right tool.",
   "ctas": [
     {
@@ -208,6 +208,11 @@
       "id": "page-status",
       "title": "Page status and last update",
       "body": "This page describes the free path as local resampling plus sharpening and distinguishes it from model-based reconstruction throughout. The operational labels referenced for the workflow are 'Choose a video', the split before and after preview, export, cancel and sound kept where supported. Last updated: 2026-12-15."
+    },
+    {
+      "id": "sample-recheck",
+      "title": "Recheck the sample before you export",
+      "body": "Take 1 mentions ai video upscaler once while you check An uses a trained model to reconstruct detail that is not present in the.\n\nIn take 2, ai video upscaler is what you verify against This site's free video upscaler is different: it is local resampling in your browser.\n\nKeep take 3 on ai video upscaler and compare it with It is free to use without sign in, and the work stays on your.\n\nAfter take 4, ai video upscaler should still agree with The comparison below shows, point by point, where each path is the right tool.\n\nThe note for take 5 ties ai video upscaler to The working tool is on the home page, and the dedicated 1080p workflow is.\n\nWrite take 6 under ai video upscaler only when it matches Both provide the local path described here: choose a video from your device, set.\n\nTake 7 mentions ai video upscaler once while you check Nothing in that free workflow requires an upload or an account.\n\nIn take 8, ai video upscaler is what you verify against The labels below refer to the tool you will operate, so you can move.\n\nKeep take 9 on ai video upscaler and compare it with Start at the working tool if your main goal is to produce a file.\n\nAfter take 10, ai video upscaler should still agree with Use the 'choose a video' control to select a file stored on your device.\n\nThe note for take 11 ties ai video upscaler to Picking the file is local selection, not an upload.\n\nWhen this recheck matches, open [the related page](/pricing/) and repeat the same input there."
     }
   ],
   "faq": [

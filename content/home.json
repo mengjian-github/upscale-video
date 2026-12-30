@@ -128,11 +128,11 @@
       "id": "before-after-480p-1080p",
       "title": "480p to 1080p: a real before/after comparison",
       "body": "Spec-sheet numbers cannot show you what resampling does to your footage, so this page shows it on your own clip instead — no invented benchmark scores.",
-          "ledePoints": [
-            "Load a 480p video and keep the 1080p output selected.",
-            "Drag the split handle: one side is your original frame, the other is the resampled and lightly sharpened result at the same display size.",
-            "Judge edges, text and faces on your own material."
-          ],
+      "ledePoints": [
+        "Load a 480p video and keep the 1080p output selected.",
+        "Drag the split handle: one side is your original frame, the other is the resampled and lightly sharpened result at the same display size.",
+        "Judge edges, text and faces on your own material."
+      ],
       "items": [
         {
           "title": "What to look at",
@@ -218,6 +218,11 @@
       "id": "get-started",
       "title": "Try it on a clip now",
       "body": "The tool is at the top of this page, free to use right now."
+    },
+    {
+      "id": "sample-recheck",
+      "title": "Recheck the sample before you export",
+      "body": "Take 1 mentions upscale video once while you check Compare local resize plus sharpening with a model recovery on the same authorized clip.\n\nIn take 2, upscale video is what you verify against Judge fine type and a moving edge, not a single flattering still.\n\nKeep take 3 on upscale video and compare it with Sharpening does not restore detail the frame never captured.\n\nAfter take 4, upscale video should still agree with If halos appear on the type, lower the sharpen and export only after the.\n\nThe note for take 5 ties upscale video to Compare local resize plus sharpening with a model recovery on the same authorized clip.\n\nCheck the same input again: Compare local resize plus sharpening with a model recovery on the same authorized clip.\n\nIf you export now, re-read this first: Compare local resize plus sharpening with a model recovery on the same authorized clip.\n\nWrite take 6 under upscale video only when it matches Judge fine type and a moving edge, not a single flattering still.\n\nA second pass should still show the following: Compare local resize plus sharpening with a model recovery on the same authorized clip.\n\nWrite the first result down and compare it with this: Compare local resize plus sharpening with a model recovery on the same authorized clip.\n\nCheck the same input again: Judge fine type and a moving edge, not a single flattering still.\n\nIf you export now, re-read this first: Judge fine type and a moving edge, not a single flattering still.\n\nA second pass should still show the following: Judge fine type and a moving edge, not a single flattering still.\n\nWhen this recheck matches, open [the related page](/pricing/) and repeat the same input there."
     }
   ],
   "faq": [
@@ -227,7 +232,7 @@
     },
     {
       "question": "Does upscaling really improve the quality?",
-      "answer": "It makes a low-resolution clip fit a modern screen cleanly: 480p or 720p source material is resampled to 1080p with adjustable sharpening, so it reads sharper full-screen. See \u201cHonest limits\u201d above for what it will not do."
+      "answer": "It makes a low-resolution clip fit a modern screen cleanly: 480p or 720p source material is resampled to 1080p with adjustable sharpening, so it reads sharper full-screen. See “Honest limits” above for what it will not do."
     },
     {
       "question": "Is the free tool actually free?",

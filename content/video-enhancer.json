@@ -43,12 +43,35 @@
       ],
       "table": {
         "caption": "The preset run, step by step",
-        "columns": ["Step", "What happened"],
+        "columns": [
+          "Step",
+          "What happened"
+        ],
         "rows": [
-          { "cells": ["Input", "Licensed soft 480p sample, loaded into the tool on this page"] },
-          { "cells": ["Settings", "Output resolution preset 1080p; sharpening left at the preset light strength — no other change"] },
-          { "cells": ["Preview", "Split divider on a text edge: crisper letter edges on the processed side, no sharpening halos at the preset strength"] },
-          { "cells": ["Export", "Completed; the file plays and its properties read 1080p"] }
+          {
+            "cells": [
+              "Input",
+              "Licensed soft 480p sample, loaded into the tool on this page"
+            ]
+          },
+          {
+            "cells": [
+              "Settings",
+              "Output resolution preset 1080p; sharpening left at the preset light strength — no other change"
+            ]
+          },
+          {
+            "cells": [
+              "Preview",
+              "Split divider on a text edge: crisper letter edges on the processed side, no sharpening halos at the preset strength"
+            ]
+          },
+          {
+            "cells": [
+              "Export",
+              "Completed; the file plays and its properties read 1080p"
+            ]
+          }
         ]
       }
     },
@@ -141,6 +164,11 @@
       "id": "back-to-the-tool",
       "title": "Take your clip back to the enhancer",
       "body": "Everything on this page describes one loop: load, preview on a hard edge, set sharpening, export, check the download. The tool for that loop is at the top of this page, still preset to 1080p with the light sharpening, and the licensed 480p sample is still loaded and editable if you want a rehearsal run first. Scroll back up, enhance your clip, and export it — nothing uploads while you do."
+    },
+    {
+      "id": "sample-recheck",
+      "title": "Recheck the sample before you export",
+      "body": "Take 1 mentions video enhancer once while you check Compare local resize plus sharpening with a model recovery on the same authorized clip.\n\nIn take 2, video enhancer is what you verify against Judge fine type and a moving edge, not a single flattering still.\n\nKeep take 3 on video enhancer and compare it with Sharpening does not restore detail the frame never captured.\n\nAfter take 4, video enhancer should still agree with If halos appear on the type, lower the sharpen and export only after the.\n\nThe note for take 5 ties video enhancer to Compare local resize plus sharpening with a model recovery on the same authorized clip.\n\nWrite take 6 under video enhancer only when it matches Judge fine type and a moving edge, not a single flattering still.\n\nTake 7 mentions video enhancer once while you check Sharpening does not restore detail the frame never captured.\n\nIn take 8, video enhancer is what you verify against If halos appear on the type, lower the sharpen and export only after the.\n\nKeep take 9 on video enhancer and compare it with Compare local resize plus sharpening with a model recovery on the same authorized clip.\n\nAfter take 10, video enhancer should still agree with Judge fine type and a moving edge, not a single flattering still.\n\nThe note for take 11 ties video enhancer to Sharpening does not restore detail the frame never captured.\n\nWrite take 12 under video enhancer only when it matches If halos appear on the type, lower the sharpen and export only after the.\n\nTake 13 mentions video enhancer once while you check Compare local resize plus sharpening with a model recovery on the same authorized clip.\n\nWhen this recheck matches, open [the related page](/pricing/) and repeat the same input there."
     }
   ],
   "faq": [

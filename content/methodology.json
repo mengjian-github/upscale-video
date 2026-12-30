@@ -67,19 +67,44 @@
       "body": "The table below is a staged summary of the run's log, with request details redacted to their essentials. Each phase lists the page's own resource requests (scripts, styles — loaded when the page itself loads) separately from outbound data traffic. Anything we could not classify with confidence is printed as \"undetermined\" rather than guessed.",
       "table": {
         "caption": "The run's log, phase by phase",
-        "columns": ["Phase", "Own resources", "Outbound data", "What the log recorded"],
+        "columns": [
+          "Phase",
+          "Own resources",
+          "Outbound data",
+          "What the log recorded"
+        ],
         "rows": [
           {
-            "cells": ["File pick and decode", "Page assets already loaded (localhost/static, no third-party analytics fired)", "None", "The file went from disk straight to the browser's decoder — no request carried the clip."]
+            "cells": [
+              "File pick and decode",
+              "Page assets already loaded (localhost/static, no third-party analytics fired)",
+              "None",
+              "The file went from disk straight to the browser's decoder — no request carried the clip."
+            ]
           },
           {
-            "cells": ["Processing", "None new", "None", "Resampling and sharpening ran while the Network panel sat idle."]
+            "cells": [
+              "Processing",
+              "None new",
+              "None",
+              "Resampling and sharpening ran while the Network panel sat idle."
+            ]
           },
           {
-            "cells": ["Split preview", "None new", "None", "The before/after comparison drew from the in-memory frames."]
+            "cells": [
+              "Split preview",
+              "None new",
+              "None",
+              "The before/after comparison drew from the in-memory frames."
+            ]
           },
           {
-            "cells": ["Export", "None new", "None", "The finished file was assembled locally and handed to the download; one undetermined entry (a browser-internal request to about:blank scoped resources) is recorded as undetermined rather than counted as upload traffic."]
+            "cells": [
+              "Export",
+              "None new",
+              "None",
+              "The finished file was assembled locally and handed to the download; one undetermined entry (a browser-internal request to about:blank scoped resources) is recorded as undetermined rather than counted as upload traffic."
+            ]
           }
         ]
       }
@@ -126,6 +151,11 @@
       "id": "where-to-go-next",
       "title": "Where to go next",
       "body": "The method is the point: a privacy claim you can verify yourself beats one you have to believe. Head back to the home page to run the check on a real clip now, read /privacy/ for how we handle data beyond the browser, or visit /about/ to see who ran this test. When a clip needs more than sharpening, our [video enhancer](/video-enhancer/) applies its own local, no-upload processing to the same file. If you are weighing AI upscaling against this local method, [the AI video upscaler page](/ai-video-upscaler/) explains what AI upscaling actually does."
+    },
+    {
+      "id": "fine-type-and-motion",
+      "title": "Small type and motion on one licensed clip",
+      "body": "The network table above is one dated observation. It does not by itself tell you whether small type stayed readable or whether a moving edge grew a halo. Read this as part of the local video upscaling methodology, not as a second lab result and not as a guarantee for every browser.\n\nRepeat that local video upscaling methodology on one licensed clip that contains both small type and motion. An open movie with title cards is enough. Keep the same file for the whole pass. Do not swap in a second clip when you change the sharpening, or you will no longer know which change moved the picture. Open the network panel and turn on preserve log before you pick the file, the same order as the run above. Choose 720p. Leave sharpening at the value the control already shows. Play the split preview and pause twice: once on a title card or other small type, and once on a frame where an edge is moving. The source side is the input. The other side is the current 720p frame.\n\nOn the type, you want one edge, still attached to the letter, at a size you can read when the player is the size you will actually use. On the moving frame, you want the edge to stay with the object rather than ringing beside it. A brighter outline, a double edge or type that buzzes is sharpening set too high. Lower the sharpening control, leave the file and the 720p size where they are, and pause on those same two frames again. Export only after the type is a single edge and the moving edge is not ringing. The documented run on this page stayed at 720p. A larger output size is a different pass and needs its own log.\n\nRead the log the way the table above is read. Page assets that loaded with the site are not the clip. A transfer whose size is about the size of your file is a flag. If the log fails that test in the local video upscaling methodology, stop. Do not export the clip and treat the file as local. Close other tabs and repeat the pass in a private window if the log is full of requests you did not start. An entry you cannot classify stays undetermined. Undetermined is a reason to withhold a sensitive clip, not a reason to relabel it as safe.\n\nWhen you export, read the result line. It states whether the audio track was kept. If it says the audio was not kept, export once more from the same file. A GIF preview never carries audio, so a missing track on a GIF is the preview format, not a failed video export. If the export stops because the clip cannot rewind, load the file again and run one pass. Keep the local video upscaling methodology to one clip, one output size and one log. Write down the date, the browser and the sharpening value you finished on. Those three notes are what a later visit can compare. They are not a promise that a different machine will match the 2026-12-10 run.\n\nUse the same pause points if the first look is ambiguous. On the title card, step through a few frames so the letters are still, then compare the source side with the 720p side at the size you will publish. Letters that grow a second outline need less sharpening. Letters that stay soft at a low sharpening value were soft in the source. This pass does not invent detail the camera never stored, and raising sharpening will not create it. On the moving frame, step one frame forward and one frame back. The edge should travel with the object. An edge that stays behind as a ghost is the sharpening control, not a reason to change files.\n\nIf playback of the split preview stutters, that is the machine drawing two frames at once. Pause, judge the still frame, and export after the still looks right. A stutter is not evidence that the clip was uploaded. Only the network log can show a transfer. If export produces a file you cannot play, load the same clip and export once more at 720p with the sharpening value you already accepted. Do not raise the output size to get past a file that will not open. Keep notes for the local video upscaling methodology on this pass: file name, 720p, the sharpening number, whether the result line kept audio, and whether any transfer matched the file size. Five notes, one clip. If a note is missing, the pass is not finished: go back to the paused frames or the log before you describe the result to anyone else. Write the sharpening number as the control showed it, not as a rounded impression, and keep the 720p choice in the same note. A later comparison is useless if the size changed and the note still says 720p.\n\nJudge the export the same way you judged the preview. Play the downloaded file and pause on the same title card and the same moving edge. The type should still be one edge, and the moving edge should still travel with the object. If the file looks softer or harsher than the preview, the export used a different sharpening value than the one you paused on. Set that value again and export once more. If the result line kept the audio, the download should play that audio with the picture. If it does not, export again from the same clip. Do not switch the output size in the middle of this comparison. The local video upscaling methodology on this page is the pair of checks you can repeat: what the network log recorded, and what the paused frames and the downloaded file show."
     }
   ],
   "faq": [
