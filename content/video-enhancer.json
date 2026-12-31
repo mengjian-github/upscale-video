@@ -3,7 +3,7 @@
   "description": "Enhance video quality in your browser: sharpen and upscale soft low-res clips to 1080p with split-preview edge checks, export without uploading.",
   "h1": "Video enhancer: sharpen and upscale soft clips locally",
   "lastCheckedAt": "2026-12-27",
-  "heroText": "Sharpen and upscale soft, low-resolution clips to 1080p right on your device — nothing uploads, no sign-up, and the finished file downloads straight from your browser. The tool below is live and already preset for this job: pick a clip, check the improvement on a hard edge in the split preview, and export. If you want to know exactly what we verified before publishing this preset, the worked run is documented just below the tool.",
+  "heroText": "Use the video enhancer to sharpen a soft clip or resize it for a larger screen. Choose video opens a file on your device. To learn the controls without opening a personal recording, try the four-second test pattern. You can compare the two sides of a frame before saving anything.",
   "ctas": [
     {
       "label": "Enhance your clip",
@@ -15,61 +15,61 @@
     {
       "id": "tool",
       "title": "The enhancer, preset for soft clips",
-      "body": "This is the same tool that runs on the home page, opened here with the settings already chosen for enhancing soft, low-resolution footage: output resolution set to 1080p, with the light sharpening strength the home page recommends for 480p and 720p sources. There are no extra controls on this page — no new sliders, no mode you have to pick before anything works. Load a clip, run the before/after split preview against a hard edge, lower sharpening only if edges look over-crisped, and export. The file input sits in the first screen on phones and desktops, so you can start without scrolling past anything else.",
+      "body": "The video enhancer starts at 1080p with Sharpening at 40%. For a smaller frame, pick 720p. Drag the divider across a letter or the corner of a window. Before is on the left, After on the right. Lower sharpening if the edge develops a bright rim.",
       "items": [
         {
-          "title": "Try it with our sample",
-          "body": "The editable sample clip in the tool is the site's licensed soft 480p clip — the same one we processed for the worked run documented below. Load it, keep or change the settings, re-run the preview, and export it yourself; your first run can be the exact run we describe."
+          "title": "What the sample contains",
+          "body": "Try a sample creates a 640 × 360 animation in your browser. Watch the diagonal lines, small circles and darker grid move across the blue background. A browser without a compatible recorder may ask you to choose your own video instead."
         }
       ]
     },
     {
       "id": "worked-run",
-      "title": "The run we did before publishing this preset",
-      "body": "We don't ask you to trust a preset blind, so before this page went live we ran the site's licensed soft 480p sample through this exact tool at this exact preset, and recorded what happened. Here is the whole run:",
+      "title": "How a portrait clip fits into a wide frame",
+      "body": "A wider frame can make a portrait shot look wrong if the image expands sideways. We checked the video enhancer by exporting two short test clips from the [home editor](/), which uses the same processing controls as this page. Both clips contained a red square and a border. One clip was vertical and the other was horizontal. We ran each test in a narrow browser window and again in a wide one.",
       "items": [
         {
-          "title": "Input and settings",
-          "body": "The input was the licensed soft 480p sample. We loaded it into the tool on this page, left the output resolution at the preset 1080p, and left sharpening at the preset light strength. No other change was made, so what we ran is what you get if you press the same buttons."
+          "title": "Before the resize",
+          "body": "The portrait file measured 360 × 640 pixels. Its red square measured 120 × 120 pixels. We selected 720p and kept sharpening at 40%. You can repeat the comparison in the video enhancer with a phone recording of a clock. Pick a view straight on, since a tilted camera can make a circle look oval in the source."
         },
         {
-          "title": "What the preview showed",
-          "body": "With the split divider dragged onto a text edge in the frame, the processed side showed crisper letter edges against the soft original, and at the preset strength no sharpening halos were visible on that edge. That result is why the preset sits where it sits: the light setting clears the quality bar without overshooting into artifacts."
+          "title": "What the saved frames showed",
+          "body": "All four MP4 files measured 1280 × 720. In the portrait exports the marker measured about 134 × 136 pixels, while the landscape exports showed a 240 × 240 marker. The vertical image kept its narrow shape, with dark space on either side. The landscape image filled the frame."
         },
         {
-          "title": "Output and checks",
-          "body": "The preview completed and the export completed. The exported file plays, and its properties read 1080p. Those are the same three checks you can run on your own export, listed in the download checklist further down this page. The same sample remains in the tool above, editable, if you want to reproduce the run before touching your own footage."
+          "title": "How to read the result",
+          "body": "The output dimensions describe the entire rectangle, including the bars. The video enhancer centers the picture inside that space. If you need a vertical file for a phone feed, keep your original or choose an editor that offers a vertical output size."
         }
       ],
       "table": {
-        "caption": "The preset run, step by step",
+        "caption": "A shape check you can repeat",
         "columns": [
           "Step",
-          "What happened"
+          "What to look for"
         ],
         "rows": [
           {
             "cells": [
               "Input",
-              "Licensed soft 480p sample, loaded into the tool on this page"
+              "Find a circle and a visible object close to each edge."
             ]
           },
           {
             "cells": [
               "Settings",
-              "Output resolution preset 1080p; sharpening left at the preset light strength — no other change"
+              "Use 720p with 40% sharpening for the first comparison."
             ]
           },
           {
             "cells": [
               "Preview",
-              "Split divider on a text edge: crisper letter edges on the processed side, no sharpening halos at the preset strength"
+              "Move the divider across the center of the circle. Check whether the edges line up."
             ]
           },
           {
             "cells": [
-              "Export",
-              "Completed; the file plays and its properties read 1080p"
+              "Download",
+              "Open the MP4 or WebM in a player. Check the frame dimensions and compare the object at each edge."
             ]
           }
         ]
@@ -78,7 +78,7 @@
     {
       "id": "split-preview",
       "title": "Use the split preview to judge the enhancement honestly",
-      "body": "The split preview is what makes this video enhancer trustworthy: you judge the improvement yourself, on your own clip, before you commit to an export. Drag the divider onto a hard edge in your frame — a line of burned-in text, a railing against sky, a strand of hair over a background — and read only that edge. On the processed side you are checking two things, in order. First, that the edge is genuinely crisper than on the original side; if it isn't, the source may be too degraded for sharpening to help. Second, whether sharpening has overshot. Overshoot shows up as halos — a light or dark outline hugging the edge — or as noise that sat quietly in the original suddenly buzzing along it. If you see either, lower the sharpening until the halos and the noise disappear, and let a cleanly crisp edge be your target rather than maximum sharpness. A conservantly enhanced clip looks better full-screen than one sharpened into artifacts. The preview draws from frames already in your browser's memory, so you can drag the divider back and forth as many times as you like, at no cost, before you decide.",
+      "body": "Play the clip in the video enhancer, pause when a familiar edge comes into view and drag the split line slowly across it. Look just outside the edge as well as directly on it. A thin bright band against a dark wall is easy to miss when you look only at the brighter object. Check the wall again with the slider at zero before you decide that extra contrast helps.",
       "items": [
         {
           "title": "Where to place the divider",
@@ -90,14 +90,14 @@
         },
         {
           "title": "What the preview cannot show",
-          "body": "The preview compares frames from your clip only — it does not invent detail that was never captured, and it does not simulate a different tool. What you approve in the split is what the export delivers at the resolution you chose."
+          "body": "The preview helps you choose a setting. The recording step can change motion and audio. When the video enhancer finishes, open the downloaded file in your usual player. A subtitle that looks clean when paused may shimmer during a camera move."
         }
       ]
     },
     {
       "id": "when-it-helps",
       "title": "When this enhancer helps — and when it can't",
-      "body": "Being precise about what this tool does is part of the job. This is local resampling plus sharpening, not AI detail reconstruction. It renders your existing pixels at a larger size and crisps the edges that are already there. That is exactly the right treatment for a soft 480p clip you want watchable full-screen or a slightly soft 720p clip you want to hand a platform's encoder in better shape — it gives the encoder a larger, cleaner source, which usually survives platform compression better than the small original. But it cannot restore detail that was never captured, remove motion blur, remove noise, or reach 4K. A blurry frame stays blurry at any size; a noisy clip stays noisy.",
+      "body": "A video enhancer works best when a line is present but slightly soft. Try a low setting on a game menu or a screen recording. Check whether the space inside a small letter stays open. If two adjacent lines start to merge, compare a lower setting with the original. A clipped highlight or a face hidden by motion blur calls for a different decision.",
       "items": [
         {
           "title": "Good candidates",
@@ -105,33 +105,45 @@
         },
         {
           "title": "Poor candidates",
-          "body": "Motion-blurred frames, heavy compression artifacts, very noisy footage, and anything missing real detail. No amount of resampling puts texture back into a frame that never contained it."
+          "body": "Noise, blocks and banding can become more obvious as contrast increases. If the video enhancer makes a shadow look rough, take the strength down to zero. Compare the original with the resized file. An improvement in the shape of a title may come at the cost of a distracting background."
         },
         {
-          "title": "Where real detail reconstruction lives",
-          "body": "If your clip needs missing detail rebuilt rather than edges sharpened, that is a different job for a different lane: the AI video upscaler page (/ai-video-upscaler/) covers what genuine AI detail reconstruction does, what it costs to run, and when it is worth it. This page's tool stays honest about doing the local job only."
+          "title": "When a resize cannot help",
+          "body": "A model can estimate a missing texture. It can also change the appearance of a small object. Read [how an AI video upscaler differs](/ai-video-upscaler/) before choosing that route. For generated footage, the [Sora 2 guide](/sora-2-video-upscaler/) covers how to compare an existing render with a local export."
+        },
+        {
+          "title": "A recording of an online class",
+          "body": "Pick a slide with a chart legend and a moving pointer. Look at the thinnest colored line, especially if it crosses a gray grid. At high strength a bright outline may make one line look like two. Play the section where the teacher traces that line and check whether you can still see which series the pointer follows. If the slide was shared separately, compare a label against the original slide before deciding that the letters are clearer."
+        },
+        {
+          "title": "A family clip in a dark room",
+          "body": "Use a short section where someone walks from a bright doorway into shadow. Look at a fixed patch of wall beside the door. If that patch appears to crawl as the person moves, start with the strength at zero and add a little at a time. Watch the eyes in the dimmest part of the shot. A setting that makes a jacket seam stand out in the doorway can exaggerate the grain on a face two seconds later."
+        },
+        {
+          "title": "Vertical footage for a shared screen",
+          "body": "A portrait clip may look surprisingly small when a meeting application adds its own border around a widescreen file. Ask a colleague to view a short test in the same meeting layout. If they cannot read the screen recording, try sharing the original vertical window directly. Increasing the output size alone cannot change how much of the shared screen the portrait image occupies."
         }
       ]
     },
     {
       "id": "zero-upload",
       "title": "Zero upload, and what the exported file is",
-      "body": "Decode, resampling, sharpening, preview and export all run on your device, in your browser. There is no server call carrying your video at any step, and there is no silent cloud fallback: if your browser or file can't complete a step locally, the tool tells you so rather than quietly shipping the clip anywhere. We document how we verify that with a network log in our methodology page (/methodology/), including the exact check you can repeat yourself. When you export, you get a finished file downloaded by your browser — the same file you previewed. Before you close the tab, run this short checklist on the download: it plays in your player, sound is present where your browser and source format support an audio track, and the file's properties read the output resolution you chose, 1080p on this page's preset. If all three pass, the export did its job.",
+      "body": "The video enhancer reads the selected file on this device. The browser decodes frames, draws the resized image, applies sharpening and records the result. If the browser cannot read a file, try another copy or a compatible format. For a way to check the data flow yourself, read [the local processing method](/methodology/).",
       "items": [
         {
-          "title": "Formats and audio, stated up front",
-          "body": "The tool itself tells you, per file, which audio tracks and containers it can keep and which it can't — before processing, not after. What it reports there is the authority for your file; this page adds nothing to it."
+          "title": "Listening for a missing track",
+          "body": "Try a recording with a clear spoken phrase or a door closing. The result line reports whether the audio was kept. Play the saved file with the player unmuted before you close the tab. A GIF preview is always silent."
         },
         {
-          "title": "Why local matters for the export",
-          "body": "Because nothing round-trips through a server, the export is assembled from the same frames you judged in the split preview. No re-compression by an intermediary, no waiting in someone else's queue, and no copy of your footage left behind."
+          "title": "When the original is confidential",
+          "body": "Use a short recording of an empty room to test the video enhancer first. If you work on a shared machine, check where the browser saves downloads. A local export can still end up in a folder that another application synchronizes."
         }
       ]
     },
     {
       "id": "troubleshooting",
       "title": "Troubleshooting the enhancement, edge by edge",
-      "body": "Most results that look wrong are settings or sources, not failures. These are the cases we see, and the fix for each:",
+      "body": "Change one setting at a time so that you can identify what made the difference. Start the video enhancer with the original clip each time. A second round of sharpening can exaggerate an outline left by the first export.",
       "items": [
         {
           "title": "The enhanced side looks worse, not better",
@@ -139,11 +151,11 @@
         },
         {
           "title": "The preview looks great but the export doesn't",
-          "body": "Make sure the export resolution matches what you previewed — on this page both are preset to 1080p, so a mismatch means the settings were changed mid-session. Re-run the split on the exported file's own first frames if you want certainty; the checklist in the zero-upload section is the fastest pass."
+          "body": "Match the size of the two player windows and pause on the same movement. If the picture looks similar but the action jumps, compare a shorter clip. In our 52-second test, two 1080p MP4 exports kept an audio track and nearly the original duration, yet both contained gaps in the video timestamps. One gap lasted about a second. Test a scene with a moving hand or cursor before exporting a whole lesson."
         },
         {
           "title": "The tool reports it can't process my file",
-          "body": "Read what it says: codec, container, audio track and memory limits are reported per file, not guessed. A file it can't decode locally is reported as such — that is the no-silent-fallback behavior in action. Converting the file to a common container your browser can decode, or trimming its length, is the usual path forward; the methodology page explains the boundaries in detail."
+          "body": "Start by playing the original in the same browser. If it fails there too, make a short MP4 or WebM copy in an editor that can open the source. Changing the filename extension alone does not change how the video is encoded. If the test pattern works and only your file fails, try a short segment from the middle of the recording to narrow down the problem."
         },
         {
           "title": "My clip needs detail it doesn't have",
@@ -151,24 +163,28 @@
         },
         {
           "title": "Long or large files struggle",
-          "body": "Processing happens in your device's memory, so very long or high-bitrate files are bounded by that memory, and the tool says so rather than failing silently. Working on shorter segments is the practical answer, and it also makes the split-preview check easier: judge one segment, export it, then move on."
+          "body": "The video enhancer shares memory and processing time with other tabs. Close anything you can spare and keep the editor in view. Try 720p with a short excerpt. If the clip must stay synchronized with another camera, check the timing at several cuts and keep the original for the final edit."
+        },
+        {
+          "title": "The exported file is larger than expected",
+          "body": "Check the running time and dimensions in the saved file properties. A recording can grow even when the visible improvement is small. Make a second copy at 720p using the same source and sharpening setting. Compare the file sizes and watch each version in the window where the audience will see it. If the smaller version preserves the text you need, use that one and keep the original separately."
         }
       ]
     },
     {
       "id": "deciding",
       "title": "Deciding your settings in three checks",
-      "body": "If you want a repeatable way to land on settings instead of eyeballing it, three checks are enough for almost any soft clip. One: place the divider on your hardest edge and confirm the processed side is crisper — if not, stop, because sharpening can't help this source. Two: at the preset light sharpening, look for halos and noise along that edge, and lower the slider until both are gone while the edge stays crisp. Three: run the export and check the download — it plays, sound is present where supported, properties read 1080p. Clips that pass all three are done. Clips that fail check one or need heavy denoising are poor candidates for local enhancement, and no amount of slider work on this page will change that — the honest answer for them is on the AI page. This is the same sequence we used for the worked run above, which is one reason we can state what that run showed."
+      "body": "For a recording of a slide deck, compare a small heading, a thin chart line and a moment when the pointer moves. Choose a setting that keeps the chart legible without making the edges flicker. For a person speaking, watch the eyes and mouth while the head moves. If those details look worse, the best use of the video enhancer may be a simple resize with the strength at zero. Save the file under a new name so you can return to the source."
     },
     {
       "id": "back-to-the-tool",
       "title": "Take your clip back to the enhancer",
-      "body": "Everything on this page describes one loop: load, preview on a hard edge, set sharpening, export, check the download. The tool for that loop is at the top of this page, still preset to 1080p with the light sharpening, and the licensed 480p sample is still loaded and editable if you want a rehearsal run first. Scroll back up, enhance your clip, and export it — nothing uploads while you do."
+      "body": "Return to the video enhancer and use Choose another file if a clip is already loaded. Check Output size and Sharpening before processing a different scene. A setting that helped a bright outdoor shot can bring out noise in a dim room."
     },
     {
       "id": "sample-recheck",
-      "title": "Recheck the sample before you export",
-      "body": "Take 1 mentions video enhancer once while you check Compare local resize plus sharpening with a model recovery on the same authorized clip.\n\nIn take 2, video enhancer is what you verify against Judge fine type and a moving edge, not a single flattering still.\n\nKeep take 3 on video enhancer and compare it with Sharpening does not restore detail the frame never captured.\n\nAfter take 4, video enhancer should still agree with If halos appear on the type, lower the sharpen and export only after the.\n\nThe note for take 5 ties video enhancer to Compare local resize plus sharpening with a model recovery on the same authorized clip.\n\nWrite take 6 under video enhancer only when it matches Judge fine type and a moving edge, not a single flattering still.\n\nTake 7 mentions video enhancer once while you check Sharpening does not restore detail the frame never captured.\n\nIn take 8, video enhancer is what you verify against If halos appear on the type, lower the sharpen and export only after the.\n\nKeep take 9 on video enhancer and compare it with Compare local resize plus sharpening with a model recovery on the same authorized clip.\n\nAfter take 10, video enhancer should still agree with Judge fine type and a moving edge, not a single flattering still.\n\nThe note for take 11 ties video enhancer to Sharpening does not restore detail the frame never captured.\n\nWrite take 12 under video enhancer only when it matches If halos appear on the type, lower the sharpen and export only after the.\n\nTake 13 mentions video enhancer once while you check Compare local resize plus sharpening with a model recovery on the same authorized clip.\n\nWhen this recheck matches, open [the related page](/pricing/) and repeat the same input there."
+      "title": "Keep a reference for the next clip",
+      "body": "Save a note with the source name, output size and sharpening value. When several clips belong to the same project, play two adjacent shots in sequence. If the cut makes a title look suddenly heavier, try matching the edge contrast in the video enhancer before redoing the entire sequence."
     }
   ],
   "faq": [
@@ -186,15 +202,15 @@
     },
     {
       "question": "Will this make video clearer online for platforms that re-compress uploads?",
-      "answer": "That is one of its best uses: by giving the platform's encoder a larger, cleaner 1080p source instead of a small soft original, the re-compressed result usually holds up better. Judge your own platform's output after upload — the tool's part is delivering the clean source."
+      "answer": "Make a short test upload using footage you have permission to share. Wait for processing to finish and compare the same scene at the same playback setting. Some platforms soften fine text or add compression artifacts regardless of the input size."
     },
     {
       "question": "Why can't this tool remove motion blur or reach 4K?",
-      "answer": "Blur happens between frames: the sensor never recorded the detail that motion smeared, so no later pass can put it back — the same clip sharpened at 480p and at 1080p still shows the identical smear, only larger. Reaching 4K would mean inventing four times the pixels, which is the paid AI lane described on the AI video upscaler page."
+      "answer": "The local editor offers 720p and 1080p. Sharpening cannot separate two features that blurred into the same streak while the camera moved. Use a clearer source frame when the details matter."
     },
     {
       "question": "How do I make sure the export kept my audio?",
-      "answer": "Play the downloaded file before closing the tab — that is the sound check in the export checklist. The tool states, per file and before processing, which audio tracks and containers it can keep, so a missing track is never a surprise after export."
+      "answer": "Check the audio status in the result and play the download. Audio depends on the source and on the recording support in your browser. The GIF fallback is silent."
     }
   ]
 }

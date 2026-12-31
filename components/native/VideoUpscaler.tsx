@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { GIFEncoder, quantize, applyPalette } from "gifenc";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
 
 type Meta = { width: number; height: number; duration: number; decodable: boolean };
@@ -121,10 +120,39 @@ async function recordSampleBlob(): Promise<File | null> {
   return new File([blob], `sample.${route.ext}`, { type: route.mime.split(";")[0] });
 }
 
+// Both sides of the split and the export must use the same projection.
+function drawFitted(ctx: CanvasRenderingContext2D, video: HTMLVideoElement, w: number, h: number) {
+  const sw = video.videoWidth;
+  const sh = video.videoHeight;
+  if (!sw || !sh) return;
+  const scale = Math.min(w / sw, h / sh);
+  const dw = Math.round(sw * scale);
+  const dh = Math.round(sh * scale);
+  ctx.save();
+  ctx.fillStyle = "#000";
+  ctx.fillRect(0, 0, w, h);
+  ctx.drawImage(video, Math.floor((w - dw) / 2), Math.floor((h - dh) / 2), dw, dh);
+  ctx.restore();
+}
+
+// Same clamped result as the signed unsharp mask, without millions of
+// floating point conversions on the recording thread for each 1080p frame.
+let lastAmount = -1;
+const mix = new Uint8ClampedArray(256 * 256);
+function sharpenTable(amount: number) {
+  if (amount !== lastAmount) {
+    for (let v = 0; v < 256; v++) {
+      for (let b = 0; b < 256; b++) mix[(v << 8) | b] = v + amount * (v - b);
+    }
+    lastAmount = amount;
+  }
+  return mix;
+}
+
 /** Unsharp-mask sharpening: base frame, blurred copy, add the difference back. */
 function drawSharpened(
   target: CanvasRenderingContext2D,
-  source: CanvasImageSource,
+  source: HTMLVideoElement,
   w: number,
   h: number,
   sharpen: number,
@@ -135,7 +163,7 @@ function drawSharpened(
   target.globalCompositeOperation = "source-over";
   target.filter = "none";
   target.clearRect(0, 0, w, h);
-  target.drawImage(source, 0, 0, w, h);
+  drawFitted(target, source, w, h);
   const amount = sharpen / 100;
   if (amount <= 0) return;
   // Use a signed difference. Painting the absolute difference over the
@@ -150,10 +178,11 @@ function drawSharpened(
   const sharp = target.getImageData(0, 0, w, h);
   const base = sharp.data;
   const soft = sctx.getImageData(0, 0, w, h).data;
+  const lut = sharpenTable(amount);
   for (let i = 0; i < base.length; i += 4) {
-    base[i] += amount * (base[i] - soft[i]);
-    base[i+1] += amount * (base[i+1] - soft[i+1]);
-    base[i+2] += amount * (base[i+2] - soft[i+2]);
+    base[i] = lut[(base[i] << 8) | soft[i]];
+    base[i+1] = lut[(base[i+1] << 8) | soft[i+1]];
+    base[i+2] = lut[(base[i+2] << 8) | soft[i+2]];
   }
   target.putImageData(sharp, 0, 0);
 }
@@ -228,7 +257,7 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
     ctx.beginPath();
     ctx.rect(0, 0, cut, ch);
     ctx.clip();
-    ctx.drawImage(video, 0, 0, cw, ch);
+    drawFitted(ctx, video, cw, ch);
     ctx.restore();
     ctx.fillStyle = "rgba(255,255,255,0.9)";
     ctx.fillRect(cut - 1, 0, 2, ch);
@@ -438,7 +467,8 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
     videoRef.current.pause();
     cancelRef.current = false;
     setPhase("working");
-    setResult(null);
+    // The last result stays on the page while this run works and if it fails:
+    // a new export replaces it only when it has finished.
     setProgress(0);
     const route = pickMime();
     if (route && exportCanvasRef.current?.captureStream) {
@@ -488,7 +518,7 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
     // Replaying an ended element can produce a new picture with a dead audio track.
     // Every attempt reads the same local file through a fresh playback element.
     const video = document.createElement("video");
-    const stream = canvas.captureStream(30);
+    let stream = new MediaStream();
     let audio = false;
     let recorder: MediaRecorder | null = null;
     let raf = 0;
@@ -509,6 +539,9 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
         video.src = selected.src;
       });
       if (cancelRef.current) throw new Error("cancel");
+      // Prepare a complete frame before the canvas starts feeding the recorder.
+      drawSharpened(ctx, video, target.w, target.h, sharpen, scratch);
+      stream = canvas.captureStream(30);
       try {
         const source = (video as HTMLVideoElement & { captureStream?: () => MediaStream }).captureStream?.();
         for (const track of source?.getAudioTracks() ?? []) {
@@ -557,7 +590,10 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
       // until the first frame has had a chance to reach the canvas track.
       let lastFrame = -1;
       recording.start(1000);
-      drawFrame();
+      // Signal a fresh paint of the primed canvas without sharpening twice
+      // before starting audio playback.
+      ctx.drawImage(canvas, 0, 0);
+      (stream.getVideoTracks()[0] as CanvasCaptureMediaStreamTrack).requestFrame?.();
       await new Promise<void>((resolve, reject) => {
         let settled = false;
         let timeout = 0;
@@ -605,7 +641,11 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
           if (settled) return;
           if (cancelRef.current || recorderFailed) return fail();
           video.muted = true;
-          video.play().then(tick, fail);
+          video.play().then(() => {
+            if (settled) return;
+            last = lastFrame = 0;
+            raf = requestAnimationFrame(tick);
+          }, fail);
         });
       });
       if (cancelRef.current || recorderFailed) throw new Error("Interrupted");
@@ -739,10 +779,21 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
   const gifExport = async () => {
     cancelRef.current = false;
     setPhase("working");
-    setResult(null);
+    // The last result stays on the page while this run works and if it fails.
     setProgress(0);
     const target = SIZES[size];
     say(t.gifNote);
+    // The GIF encoder is its own module, fetched only on this route. A module
+    // that could not be loaded is reported as such, apart from a processing
+    // failure, and the file and settings stay loaded for a retry in place.
+    let encoder: typeof import("gifenc");
+    try {
+      encoder = await import("gifenc");
+    } catch {
+      setPhase("error");
+      say(t.errEncoderLoad);
+      return;
+    }
     const canvas = exportCanvasRef.current!;
     canvas.width = target.w;
     canvas.height = target.h;
@@ -764,7 +815,7 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
     small.width = gw;
     small.height = gh;
     const smallCtx = small.getContext("2d", { willReadFrequently: true })!;
-    const gif = GIFEncoder();
+    const gif = encoder.GIFEncoder();
     const seek = (time: number) =>
       new Promise<void>((res) => {
         let done = false;
@@ -788,8 +839,8 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
       drawSharpened(ctx, video, target.w, target.h, sharpen, scratch);
       smallCtx.drawImage(canvas, 0, 0, gw, gh);
       const { data } = smallCtx.getImageData(0, 0, gw, gh);
-      const palette = quantize(data, 256);
-      const index = applyPalette(data, palette);
+      const palette = encoder.quantize(data, 256);
+      const index = encoder.applyPalette(data, palette);
       gif.writeFrame(index, gw, gh, { palette, delay: Math.round(1000 / GIF_FPS) });
       setProgress(Math.min(0.99, (i + 1) / frames));
       await new Promise((r) => setTimeout(r, 0));
