@@ -279,6 +279,12 @@
   .ss-body[data-aside] { display: flex; flex-wrap: wrap; align-items: flex-start; }
   .ss-body[data-aside] > :first-child { flex-basis: 0; flex-grow: 999; min-inline-size: 55%; }
   .ss-body[data-aside] > :last-child { flex-basis: 20rem; flex-grow: 1; }
+  /* A standalone comparison needs the full row. Keep notes, key-value pairs
+     and tables inside other components in the regular side column. */
+  .ss-body[data-aside] > :last-child:where(aside.ss-flow:has(
+    > table:only-child > :is(thead, tbody) > tr:not([hidden]) > :nth-child(3 of :is(th, td):not([hidden])),
+    > .ss-scroll:only-child > table:only-child > :is(thead, tbody) > tr:not([hidden]) > :nth-child(3 of :is(th, td):not([hidden]))
+  )) { flex-basis: 100%; overflow-x: auto; }
   /* A lone availability note belongs under the heading. A component can
      render nothing even when its React child was present in Section. */
   .ss-body[data-aside] > .ss-flow:empty { display: none; }

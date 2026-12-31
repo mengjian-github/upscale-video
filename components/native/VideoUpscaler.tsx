@@ -522,6 +522,7 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
     let audio = false;
     let recorder: MediaRecorder | null = null;
     let raf = 0;
+    let onVisibility: (() => void) | null = null;
     try {
       await new Promise<void>((resolve, reject) => {
         const finish = (ready: boolean) => {
@@ -598,10 +599,17 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
         let settled = false;
         let timeout = 0;
         let last = -1;
+        // Playback is only paused/resumed once the source clock has started,
+        // so the initial play() promise is never aborted by a pause.
+        let started = false;
         const finish = (ok: boolean) => {
           if (settled) return;
           settled = true;
           window.clearTimeout(timeout);
+          if (onVisibility) {
+            document.removeEventListener("visibilitychange", onVisibility);
+            onVisibility = null;
+          }
           cancelAnimationFrame(raf);
           stopRef.current = null;
           video.onerror = video.onended = video.ontimeupdate = null;
@@ -610,11 +618,28 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
           else reject(new Error("Video recording interrupted"));
         };
         const fail = () => finish(false);
+        // While the page is hidden (phone screen off, tab backgrounded) the
+        // browser throttles rAF, so no frame can be painted. That wait is not
+        // a stall: do not count it against the 20s limit and do not fail.
         const progress = () => {
-          if (settled) return;
+          if (settled || document.hidden) return;
           window.clearTimeout(timeout);
-          timeout = window.setTimeout(fail, 20000);
+          timeout = window.setTimeout(() => { if (!document.hidden) fail(); }, 20000);
         };
+        // Keep sound and picture in step: pause the source while hidden and
+        // resume it, with a fresh watchdog, when the page is visible again.
+        onVisibility = () => {
+          if (settled || cancelRef.current || recorderFailed) return;
+          if (document.hidden) {
+            window.clearTimeout(timeout);
+            timeout = 0;
+            if (started && !video.paused && !video.ended) video.pause();
+            return;
+          }
+          progress();
+          if (started && video.paused && !video.ended) video.play().then(() => {}, () => {});
+        };
+        document.addEventListener("visibilitychange", onVisibility);
         recording.onstop = fail;
         abortRecording = fail;
         video.onerror = fail;
@@ -643,6 +668,7 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
           video.muted = true;
           video.play().then(() => {
             if (settled) return;
+            started = true;
             last = lastFrame = 0;
             raf = requestAnimationFrame(tick);
           }, fail);
@@ -760,6 +786,10 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
       return false;
     } finally {
       cancelAnimationFrame(raf);
+      if (onVisibility) {
+        document.removeEventListener("visibilitychange", onVisibility);
+        onVisibility = null;
+      }
       stopRef.current = null;
       if (recorder?.state === "recording") recorder.stop();
       stream.getTracks().forEach(track => track.stop());
