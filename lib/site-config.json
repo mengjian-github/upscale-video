@@ -310,6 +310,17 @@
       "navLabel": "Sora 2 Upscaler",
       "lastModified": "2026-12-30",
       "canonical": "/sora-2-video-upscaler/"
+    },
+    {
+      "path": "/new-page/",
+      "contentKey": "new-page",
+      "role": "tool_adjacent",
+      "title": "Free Video Upscaler, No Watermark on Export | Upscale Video",
+      "description": "Upscale video with no watermark: export an MP4 or WebM at 720p or 1080p in your browser for free, and check every corner of the export yourself.",
+      "index": true,
+      "navLabel": "No Watermark",
+      "lastModified": "2026-12-31",
+      "canonical": "/new-page/"
     }
   ],
   "nav": [
@@ -332,6 +343,10 @@
     {
       "label": "Video Enhancer",
       "href": "/video-enhancer/"
+    },
+    {
+      "label": "No Watermark Export",
+      "href": "/new-page/"
     },
     {
       "label": "Sora 2 Upscaler",
@@ -1518,6 +1533,10 @@
         {
           "label": "Video Enhancer",
           "href": "/video-enhancer/"
+        },
+        {
+          "label": "No Watermark Export",
+          "href": "/new-page/"
         }
       ]
     },

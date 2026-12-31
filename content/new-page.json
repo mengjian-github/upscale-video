@@ -1,0 +1,195 @@
+{
+  "title": "Free Video Upscaler, No Watermark on Export | Upscale Video",
+  "description": "Upscale video with no watermark: export an MP4 or WebM at 720p or 1080p in your browser for free, and check every corner of the export yourself.",
+  "h1": "Free video upscaler with no watermark on export",
+  "heroText": "Pick an MP4 or WebM, upscale it to 720p or 1080p in this browser, and export a file with no logo or text on it.",
+  "lastCheckedAt": "2026-12-31",
+  "ctas": [
+    {
+      "label": "Choose video",
+      "href": "/new-page/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "local-tool",
+      "title": "Upscale to 720p or 1080p on this device",
+      "body": "Choose a video, set the output size and sharpening, then export. The frames are resampled and sharpened on your own machine, and the file is never uploaded."
+    },
+    {
+      "id": "watermark-check",
+      "title": "Does the export have a watermark? Check it frame by frame",
+      "body": "A watermark is easy to miss at full speed, because tools put it at the edges or on the first and last seconds. Step through the export instead of trusting one screenshot. This is the method we used on the sample below, and you can repeat it on your own file.\n\nPause the exported file in a player that advances one frame at a time (most desktop players step with the comma and period keys, or the arrow keys) and look at the same places every time.",
+      "items": [
+        {
+          "title": "Four corners",
+          "body": "Look at the top-left, top-right, bottom-left and bottom-right of a paused frame. A logo, a site name or a small badge sits in one of them, usually with a dark or light outline so it stays readable over any picture. Check the centre as well: that is where a large diagonal stamp goes."
+        },
+        {
+          "title": "First two seconds",
+          "body": "Play the opening slowly. Some tools add their mark to the start of the file only, so a thumbnail or a quick scrub past the opening never shows it."
+        },
+        {
+          "title": "Middle of the clip",
+          "body": "Jump to the halfway point and step a few frames. A watermark that covers the whole file stays in exactly the same place and looks the same over a dark and over a bright part of the picture; a mark that drifts or fades is an animation the tool added."
+        },
+        {
+          "title": "Last frames",
+          "body": "Go to the end. A logo over the final seconds, or a trailing card after the picture ends, is a common way to brand a free export and is invisible until the clip finishes."
+        },
+        {
+          "title": "Compare with the source",
+          "body": "Open your original at the same timestamp beside the export. Anything in the export's corner that is not in your source was added by the tool."
+        }
+      ]
+    },
+    {
+      "id": "export-steps",
+      "title": "How to export without a watermark",
+      "body": "The export carries only the frames of your file, so there is nothing to remove afterwards. These are the steps from a source clip to a saved file.",
+      "steps": [
+        {
+          "title": "Choose your video",
+          "body": "Press Choose video or drop an MP4 or WebM on the panel. The tool reads the first frame to confirm this browser can decode the file, and says so if it cannot."
+        },
+        {
+          "title": "Pick 720p or 1080p",
+          "body": "720p is 1280 × 720 and 1080p is 1920 × 1080. Use 720p for short or phone-shot clips and 1080p when the result will be shown on a large screen."
+        },
+        {
+          "title": "Set the sharpening",
+          "body": "The slider runs from 0 to 100 percent and starts at 40. Drag the split handle on the preview to compare the original and the sharpened frame, and lower the value if edges look harsh or noise stands out."
+        },
+        {
+          "title": "Upscale and export",
+          "body": "Press Upscale my video. The tool plays the clip and records the resampled frames, so the export takes about as long as the clip itself. Keep this tab in front and the screen awake until the progress bar finishes."
+        },
+        {
+          "title": "Save the result",
+          "body": "The finished file appears under the tool with its size, length and format, and Export result saves it to your device. A previous result stays on the page until a new export replaces it."
+        }
+      ]
+    },
+    {
+      "id": "sample-test",
+      "title": "Tested sample: a 360p clip exported at 1080p",
+      "body": "The sample built into the tool is a 640 × 360 test pattern, four seconds long, with moving diagonal lines, small circles and a soft gradient: the kind of picture a watermark hides behind and a sharpening pass exaggerates. We exported it at 1080p with the default 40 percent sharpening and inspected the file with the five checks above. You can run the same test in a minute: press Try a sample, export, and step through the frames.",
+      "table": {
+        "caption": "Frame-by-frame check of the 1080p export of the 360p sample",
+        "columns": [
+          "Where",
+          "How it was checked",
+          "What the export showed"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Four corners",
+              "Frames at 0 s, 1 s, 2 s, 3 s and the last frame",
+              "No logo, text or badge in any corner on any of them"
+            ]
+          },
+          {
+            "cells": [
+              "Opening frames",
+              "The first second, one frame at a time",
+              "No title card and no mark over the picture"
+            ]
+          },
+          {
+            "cells": [
+              "Middle of the clip",
+              "Frames around 2 s",
+              "No diagonal stamp across the centre"
+            ]
+          },
+          {
+            "cells": [
+              "Last frame",
+              "The end of the file",
+              "The clip ends on its own last frame, with no trailing card"
+            ]
+          },
+          {
+            "cells": [
+              "File size",
+              "The dimensions reported by the player",
+              "1920 × 1080, the size that was chosen"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "free-tools-comparison",
+      "title": "What differs from free tools that watermark the export",
+      "body": "Free tiers of many online upscalers brand the file rather than the page: the picture in the editor is clean and the download carries a logo, a site name or an end card. Some remove it on a paid plan and some keep it on every export. Prices change, so we do not quote any here; a tool's own plan page says what it removes.\n\nA free video upscaler without watermark is not a promise you have to take on trust. This one has no mark to remove, for three structural reasons.",
+      "items": [
+        {
+          "title": "The export is drawn, not stamped",
+          "body": "Every exported frame is a decoded frame of your file, resampled to the output size and sharpened. Nothing else is drawn on it: no logo, no text, no badge, no border."
+        },
+        {
+          "title": "No upload, so no server copy to brand",
+          "body": "The file is opened and recorded in this browser tab. There is no copy on a server that a free tier would mark before download."
+        },
+        {
+          "title": "The preview labels stay out of the file",
+          "body": "The split line and the Before and After labels belong to the preview. The export is recorded on a separate canvas that carries the picture alone."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "Limits: it upscales and sharpens, it does not restore detail",
+      "body": "A 360p frame has 640 × 360 pixels and a 1080p frame has 1920 × 1080, six times as many. The extra pixels are filled by interpolation, which makes edges smoother and the picture larger, not more detailed. Text that was unreadable at 360p is still unreadable at 1080p.\n\nThe export is a live recording, so a long clip keeps this tab busy for its whole length. The file is MP4 where the browser can record MP4 and WebM otherwise; a browser that cannot record video at all gets a short GIF preview instead of a full-length file.",
+      "items": [
+        {
+          "title": "Sharpening can make flaws louder",
+          "body": "Noise, compression blocks and banding become easier to see when edges are sharpened. Use a lower setting on noisy or heavily compressed sources."
+        },
+        {
+          "title": "Nothing is redrawn",
+          "body": "Unlike an AI upscaler, this tool does not invent faces, hair or textures, and it does not remove a logo that is already in your source: a watermark burned into the original stays in the export."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Common questions: format, sound, failed exports",
+      "body": ""
+    },
+    {
+      "id": "final-cta",
+      "title": "Try a clip of your own",
+      "body": "Load a short MP4 or WebM, export it at 1080p, and run the same five checks on the result."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Which format does the export give me?",
+      "answer": "MP4 where the browser can record MP4, which current Chrome and Edge do, and WebM otherwise. The result line under the tool names the format and the size before you save the file."
+    },
+    {
+      "question": "Does the exported file keep the sound?",
+      "answer": "Yes, when the source has an audio track and the browser records it: the result line says Original audio kept. A silent source stays silent and is labelled No audio track. The short GIF preview, which only browsers that cannot record video receive, has no sound."
+    },
+    {
+      "question": "What happens if the export fails?",
+      "answer": "Your file and settings stay loaded and a Try again button appears with the message. The tool retries on its own up to three times first; if it still fails, keep the tab in front and the screen awake while it works. The last successful export stays on the page until a new one replaces it."
+    },
+    {
+      "question": "Is there a watermark on the free export?",
+      "answer": "No. The export contains only the frames of your file, and the checks above show how to confirm that on your own clip."
+    },
+    {
+      "question": "Can this remove a watermark that is already in my video?",
+      "answer": "No. It upscales and sharpens the picture as it is. Use it on footage you have the right to edit."
+    },
+    {
+      "question": "Does the tool upload my video?",
+      "answer": "No. It opens the file in this browser tab and records the result on the same device."
+    }
+  ]
+}

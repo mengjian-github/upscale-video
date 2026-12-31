@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { GIFEncoder, quantize, applyPalette } from "gifenc";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
 
 type Meta = { width: number; height: number; duration: number; decodable: boolean };
@@ -468,7 +467,8 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
     videoRef.current.pause();
     cancelRef.current = false;
     setPhase("working");
-    setResult(null);
+    // The last result stays on the page while this run works and if it fails:
+    // a new export replaces it only when it has finished.
     setProgress(0);
     const route = pickMime();
     if (route && exportCanvasRef.current?.captureStream) {
@@ -779,10 +779,21 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
   const gifExport = async () => {
     cancelRef.current = false;
     setPhase("working");
-    setResult(null);
+    // The last result stays on the page while this run works and if it fails.
     setProgress(0);
     const target = SIZES[size];
     say(t.gifNote);
+    // The GIF encoder is its own module, fetched only on this route. A module
+    // that could not be loaded is reported as such, apart from a processing
+    // failure, and the file and settings stay loaded for a retry in place.
+    let encoder: typeof import("gifenc");
+    try {
+      encoder = await import("gifenc");
+    } catch {
+      setPhase("error");
+      say(t.errEncoderLoad);
+      return;
+    }
     const canvas = exportCanvasRef.current!;
     canvas.width = target.w;
     canvas.height = target.h;
@@ -804,7 +815,7 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
     small.width = gw;
     small.height = gh;
     const smallCtx = small.getContext("2d", { willReadFrequently: true })!;
-    const gif = GIFEncoder();
+    const gif = encoder.GIFEncoder();
     const seek = (time: number) =>
       new Promise<void>((res) => {
         let done = false;
@@ -828,8 +839,8 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
       drawSharpened(ctx, video, target.w, target.h, sharpen, scratch);
       smallCtx.drawImage(canvas, 0, 0, gw, gh);
       const { data } = smallCtx.getImageData(0, 0, gw, gh);
-      const palette = quantize(data, 256);
-      const index = applyPalette(data, palette);
+      const palette = encoder.quantize(data, 256);
+      const index = encoder.applyPalette(data, palette);
       gif.writeFrame(index, gw, gh, { palette, delay: Math.round(1000 / GIF_FPS) });
       setProgress(Math.min(0.99, (i + 1) / frames));
       await new Promise((r) => setTimeout(r, 0));
