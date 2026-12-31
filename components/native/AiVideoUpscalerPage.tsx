@@ -49,7 +49,9 @@ export default function AiVideoUpscalerPage({ route, content, config }: Props) {
         <p className="related-note">
           If your clip is soft rather than simply small — it needs sharper edges more than a bigger
           frame — the <a href="/video-enhancer/">video enhancer preset</a> walks the same local tool
-          through a sharpen-first setup.
+          through a sharpen-first setup. If your clip came from Sora 2, the{" "}
+          <a href="/sora-2-video-upscaler/">sora 2 video upscaler</a> guide takes a clip you have
+          already exported from that generator through the same local tool.
         </p>
 
         {content.faq?.length ? (
