@@ -173,9 +173,9 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
                       <tr><th scope="col">Export route</th><th scope="col">When your browser picks it</th><th scope="col">Sound in the file</th></tr>
                     </thead>
                     <tbody>
-                      <tr><th scope="row">MP4</th><td>First choice wherever the browser can write it</td><td>Original audio kept</td></tr>
-                      <tr><th scope="row">WebM</th><td>Where MP4 is not supported</td><td>Original audio kept</td></tr>
-                      <tr><th scope="row">GIF</th><td>Last-resort fallback</td><td>None — the tool says so when it applies</td></tr>
+                      <tr><th scope="row">MP4</th><td>First choice wherever the browser can write it</td><td>Where supported, check the saved file</td></tr>
+                      <tr><th scope="row">WebM</th><td>Where MP4 is not supported</td><td>Where supported, check the saved file</td></tr>
+                      <tr><th scope="row">GIF</th><td>Short preview, up to 8 seconds</td><td>None — the tool says so when it applies</td></tr>
                     </tbody>
                   </table>
                   </div>
@@ -184,14 +184,14 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
               )}
               {id === "before-after-480p-1080p" && (
                 <div className="ss-flow">
-                  <h3>Does a 4:3 video keep its shape at 1080p?</h3>
-                  <p>No. When we used Upscale Video to convert 480p to 1080p, it stretched our 4:3 picture to fill a 16:9 frame. The width tripled, but the height grew by only 2.25 times. The export kept all four edges without cropping the picture or adding bars.</p>
-                  <h3>Check the edges and a round object in the same frame</h3>
+                  <h3>How the current tool fits a narrow picture</h3>
+                  <p>Upscale Video centered our 640 × 480 test clip in a 1920 × 1080 frame. The picture occupied 1440 × 1080 pixels, with 240 pixels of black on each side. A red square stayed square in both exports.</p>
+                  <h3>Older version: how stretching changed the Apollo image</h3>
                   <figure className="ss-stack">
                     <div className="ss-grid">
                       {[480, 1080].map((height) => (
                         <div key={height}>
-                          <strong>{height === 480 ? "Original · 640 × 480" : "Tool export · 1920 × 1080"}</strong>
+                          <strong>{height === 480 ? "Original · 640 × 480" : "Earlier export · 1920 × 1080"}</strong>
                           <div style={{ position: "relative" }}>
                             <img src={`/images/apollo-${height}.webp`} loading="lazy"
                               width={height === 480 ? 640 : 1920} height={height}
@@ -207,7 +207,7 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
                         </div>
                       ))}
                     </div>
-                    <figcaption>White brackets mark the frame edges. The dark margins were already in the clip. Follow the yellow arrows to the round outline: it measures about 366 × 369 pixels in the original and 1,099 × 829 in the export.</figcaption>
+                    <figcaption>These stills show the earlier behavior. White brackets mark the frame edges. The dark margins were already in the clip. Follow the yellow arrows to the round outline: it measures about 366 × 369 pixels in the original and 1,099 × 829 in the export.</figcaption>
                   </figure>
                   <p className="uv-sectionlede">Source: <a href="https://images.nasa.gov/details/KSC-19940705-MH-NAS01-0001-Apollo_11_25th_Historical_Footage_and_Broll-B_0905">NASA Kennedy Space Center, Apollo 11 historical footage</a>. Before loading the clip, we trimmed eight pixels from each side of the 720 × 480 recording and converted the active picture to 640 × 480 square pixels. Both stills show the same moment, exported with the light sharpening the preset uses.</p>
                   <p className="uv-sectionlede">To upscale video to 1080p on your device, <a href="#tool">choose your own 4:3 clip</a>. Set <strong>Output size</strong> to 1080p and use <strong>Play preview</strong> to find a wheel or clock. Select <strong>Upscale my video</strong>, then <strong>Export result</strong>. Pause both files at the same moment. Are the same details visible at each edge? Is the wheel or clock still round?</p>
@@ -244,7 +244,7 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
                     <p className="uv-sectionlede">Choose 1080p for a Full HD TV or a 1920 × 1080 editing project. Going from 480p to 1080p gives you a larger frame, but it won’t bring back missing detail.</p>
                   </section>
                   <section className="ss-flow">
-                    <h3>Compare the same frame at the same display size</h3>
+                    <h3>Earlier 720p and 1080p exports at the same display size</h3>
                     <figure className="ss-stack">
                       <div className="ss-grid">
                         {[720, 1080].map(height => (
@@ -257,7 +257,7 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
                           </div>
                         ))}
                       </div>
-                      <figcaption>We held the Apollo frame above in a 640 × 480 clip and exported it twice, changing only Output size. Both MP4s show the same oval at 0:00.5. Choosing 1080p doesn’t correct the 4:3 stretch.</figcaption>
+                      <figcaption>Historical comparison: both images came from the older tool. It stretched a 640 × 480 picture at both sizes. The oval shows what to watch for when you compare shapes in your own export.</figcaption>
                     </figure>
                     <ol className="uv-steps">
                       <li><a href="#tool">Choose a local video</a>, select 720p and leave Sharpening at its starting value. Play the preview and pause on a detail like a subtitle.</li>

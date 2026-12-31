@@ -2,7 +2,7 @@
   "title": "AI Video Upscaler: Free Local Upscaling vs. AI Models Compared",
   "description": "What an AI video upscaler actually does, and how a free video upscaler that runs locally compares: resize plus sharpening, realistic 1080p results, and why 4K is not a given.",
   "h1": "AI video upscaler: what the model does, and what this free local tool does instead",
-  "heroText": "An AI video upscaler uses a trained model to reconstruct detail that is not present in the source. This site's free video upscaler is different: it is local resampling in your browser — resizing a video to a larger resolution with adjustable sharpening — with no AI model and no invented detail. It is free to use without sign-in, and the work stays on your device. The comparison below shows, point by point, where each path is the right tool.",
+  "heroText": "An AI video upscaler estimates detail from patterns learned during training. A face can look clearer even when a new eyelash or a line on the skin came from the model. The free tool here takes a different approach. It resizes the frames in your browser and sharpens edges already in the recording. Try the local version first if you need to preserve the appearance of the original.",
   "ctas": [
     {
       "label": "Open the free local tool",
@@ -10,19 +10,19 @@
       "primary": true
     },
     {
-      "label": "See the 1080p workflow",
-      "href": "/"
+      "label": "Read the local test method",
+      "href": "/methodology/"
     }
   ],
   "sections": [
     {
       "id": "tool-first",
       "title": "Use the local upscaler now",
-      "body": "The working tool is on the home page, and the dedicated 1080p workflow is on the linked 1080p page. Both provide the local path described here: choose a video from your device, set a target resolution and sharpening, compare the result, then export. Nothing in that free workflow requires an upload or an account. The labels below refer to the tool you will operate, so you can move between this explanation and the control without translating marketing language into steps. Start at the working tool if your main goal is to produce a file now; return to the worked example below if you want to know what to check before you export.",
+      "body": "Open the [free browser tool](/) to make a reference copy. Set Output size to 1080p and leave Sharpening at 40% for the first run. If you are comparing an AI video upscaler with this reference, give both tools the same original clip. Feeding one result into the other makes it hard to tell which step introduced an artifact.",
       "items": [
         {
           "title": "Choose a video",
-          "body": "Use the 'Choose a video' control to select a file stored on your device. Picking the file is local selection, not an upload. The browser reads and decodes the video on your machine, so the practical result still depends on whether your browser can decode that file and whether your device has enough memory for the job."
+          "body": "Select Choose video and pick a file you can play locally. Include a moving subject as well as a still background. The built-in 360p pattern is useful for learning the controls, but a clip from the actual project makes a better comparison."
         },
         {
           "title": "Set 1080p and sharpening",
@@ -34,7 +34,7 @@
         },
         {
           "title": "Export, with sound kept where supported",
-          "body": "Run export and download the finished file. Audio is kept where supported by the source and browser combination, so check the downloaded video rather than treating export as proof of an intact soundtrack. If you want to stop an in-progress job, use cancel. Stopping a job is part of the workflow; it is not a reason to send the clip somewhere else."
+          "body": "Select Upscale my video and keep the tab in view. Save the file with Export result. Check the result line for audio status, then listen to the saved copy. If a speaker pauses before a cut, make sure the last syllable ends in the same place."
         }
       ]
     },
@@ -45,7 +45,7 @@
       "items": [
         {
           "title": "Model-based reconstruction",
-          "body": "The important difference is not simply a higher resolution number. A conventional resize can also make 1080p files. AI processing is distinguished by a model making predictions about image content while it enlarges. Those predictions can alter fine structures, which is useful when a viewer prefers a reconstructed appearance and undesirable when the exact source appearance must remain untouched."
+          "body": "Think about a distant shop sign. An AI video upscaler may turn a fuzzy stroke into a letter with a distinct shape. Check that letter against a closer shot. A clean outline alone cannot tell you whether the original said B or R."
         },
         {
           "title": "Compute and setup",
@@ -60,26 +60,26 @@
     {
       "id": "local-difference",
       "title": "The difference: local resampling, clearly labelled",
-      "body": "This site's free tool is not an AI upscaler. It performs in-browser local resampling: decoding your video on your device, resizing it to a larger resolution and applying adjustable sharpening before local export. There is no model predicting new content and no invented detail. Every reference on this page to the free path uses “local” deliberately, because “AI” would promise a different mechanism. Resampling interpolates between the pixels available in the source. That can make the image fill a larger frame cleanly, but interpolation cannot know what an indistinct letter, eyelash or brick texture originally contained. Sharpening then emphasizes transitions that are already present, which can make edges easier to see at normal viewing distance while also emphasizing noise or compression artifacts if you push it too far.",
+      "body": "The free tool samples nearby pixels to calculate the color at each new position. Sharpening increases contrast near an edge. An AI video upscaler can also use a learned pattern to suggest what the surface between those edges might look like. Look inside the brickwork or fabric as well as along its outline.",
       "items": [
         {
           "title": "Local resize",
-          "body": "The output frame is larger and contains more pixels, but those extra pixels are derived from the source image. More pixels do not automatically mean more scene information. This is the core reason a local 1080p file can be genuinely useful without being detail reconstruction."
+          "body": "When you enlarge a lower-resolution clip, the extra pixels come from the source image. A 1920 × 1080 clip exported at 1080p still has 1920 × 1080 pixels per frame. More pixels do not automatically mean more scene information. This is the core reason a local 1080p file can be genuinely useful without being detail reconstruction."
         },
         {
           "title": "Adjustable sharpening",
           "body": "Sharpening is a visible trade-off rather than a repair button. Modest sharpening can make resized edges feel firmer. Excess sharpening can create bright or dark outlines beside edges and make already noisy areas look busier. The before and after split preview is where you check that trade-off on your own footage."
         },
         {
-          "title": "Labelled local throughout",
-          "body": "The honest label is also a useful expectation-setting tool: you know before processing that the result will be a resized and sharpened version of your clip, not a generated reconstruction. If that is not the job you need done, the comparison near the end of this page points you toward the paid path instead of encouraging you to force the free tool."
+          "title": "Watch two or three seconds in motion",
+          "body": "Pause on the clearest frame, then play the clip. If a shirt pocket changes shape as the wearer walks, inspect neighboring frames. A convincing still image can hide an unstable texture."
         }
       ]
     },
     {
       "id": "what-local-delivers",
       "title": "What local upscaling delivers today — and what it does not",
-      "body": "A good local result gives you a larger, playable video whose existing edges look more defined on a modern screen. It can also give a platform encoder a 1080p input rather than a smaller file that has to be enlarged later. Those are practical gains, and they are enough for many soft clips viewed at ordinary sizes. Smooth playback, however, depends on more than the output dimensions. The source's own motion, your browser's decoding, your device's performance and the player's handling of the exported file all matter. A larger frame can also demand more memory and more processing work, so local 1080p is not a promise of effortless playback on every device.",
+      "body": "When you enlarge a low-resolution clip, the local tool can make existing edges look clearer on a modern screen. It can also give a platform encoder a 1080p input rather than a smaller file that has to be enlarged later. Those are practical gains, and they are enough for many soft clips viewed at ordinary sizes. Smooth playback, however, depends on more than the output dimensions. The source's own motion, your browser's decoding, your device's performance and the player's handling of the exported file all matter. A larger frame can also demand more memory and more processing work, so local 1080p is not a promise of effortless playback on every device.",
       "items": [
         {
           "title": "What you can reasonably expect",
@@ -91,14 +91,14 @@
         },
         {
           "title": "Not denoising, deblurring or restoration",
-          "body": "The free path does not remove sensor noise, repair motion blur, fix focus problems or perform archival restoration. It also makes no 4K or 8K promise. Treat those as outside its scope rather than results you can reach by increasing sharpening or repeating the process."
+          "body": "Upscaling a dark scene can make grain easier to see. If the original contains camera noise, compare a low sharpening setting with zero. For an AI video upscaler that offers noise reduction, test that control on its own before judging the resize."
         }
       ]
     },
     {
       "id": "worked-example",
       "title": "Worked example: a soft 480p clip to 1080p",
-      "body": "Use this as an editable setup for your own clip rather than as a promised result for every file. Source: a soft 480p MP4 clip with existing edge definition but some compression softness. Goal: a 1080p file for viewing and sharing on a modern display, without generating texture or sending footage away. Settings: 1080p output and modest sharpening, checked in the split before and after preview before export. Verification: inspect both a still frame and playback, then check the exported file's dimensions, playback and audio. If the source contains important fine text or faces whose features must be faithfully recovered, stop after the comparison — local processing is not the right method for that requirement. Because device, browser, codec and source-condition differences affect output, treat the split preview as the check on visible improvement and the exported file as the check on deliverability.",
+      "body": "Choose a 480p MP4 from your own recordings. This is a suggested test, separate from the built-in pattern. Find a scene with fine lettering, a textured surface and something crossing in front of it. Make a 1080p export in the browser, then compare it with the original at the same playback size. If you have access to an AI video upscaler, use a second copy of the original to see what it adds.",
       "items": [
         {
           "title": "Input check before processing",
@@ -106,7 +106,7 @@
         },
         {
           "title": "Input-to-output difference to look for",
-          "body": "After resizing, the output frame is larger and the boundaries of objects can occupy more pixels. With sensible sharpening, selected edges can look firmer. What should not change is the underlying content: no new freckles, fabric weave or letter shapes should appear. With local resampling, a new texture that was absent from the source would be a reason to question your observation — for example, preview compression or viewing the frames at different zoom levels — not evidence of recovery."
+          "body": "When you enlarge a smaller frame, the edges of objects can occupy more pixels. With sensible sharpening, selected edges can look firmer. What should not change is the underlying content: no new freckles, fabric weave or letter shapes should appear. With local resampling, a new texture that was absent from the source would be a reason to question your observation — for example, preview compression or viewing the frames at different zoom levels — not evidence of recovery."
         },
         {
           "title": "Split-preview verification",
@@ -114,7 +114,7 @@
         },
         {
           "title": "Export verification",
-          "body": "After export, open the downloaded file outside the preview rather than trusting only the on-page result. Confirm that it plays through the passage you checked, that its picture matches the approved processing and that the audio behaves as expected. The workflow states sound kept where supported; it does not guarantee an audio track for every codec and browser combination. If the picture is acceptable but sound is missing or behaves incorrectly, treat the export as not yet deliverable and check format compatibility rather than assuming local processing failed visually."
+          "body": "Look at the properties of the downloaded file. Confirm the dimensions and duration, then check movement around a cut. A 52.2-second test clip we exported in this browser tool kept its approximate running time, but the gaps between some video frames grew much longer. Play the export before deciding whether it works for your project."
         },
         {
           "title": "Limitations you will see in this example",
@@ -137,7 +137,7 @@
       "items": [
         {
           "title": "No upload",
-          "body": "Your selected video remains a local file read by the browser. The enlarged result is created locally and offered as a download. There is no stage in the free workflow that requires placing the source on a remote processing queue."
+          "body": "The free resize runs on your device. Before using an AI video upscaler for client work, find out where the model runs, whether a copy leaves your computer and when a provider deletes uploaded material. Use a non-sensitive test clip if the answer is unclear."
         },
         {
           "title": "No sign-in",
@@ -156,7 +156,7 @@
     {
       "id": "links-for-next-step",
       "title": "Check the method or run the tool",
-      "body": "For the complete data-flow explanation and the repeat-your-own-check procedure, go to [the methodology page](/methodology/). For the working local controls described above, go to / or open the dedicated /upscale-video-to-1080p/ page. If you are still deciding between local processing and model-based reconstruction, use the comparison in the next section before choosing a workflow."
+      "body": "The [methodology](/methodology/) explains how to check the local workflow. Choose [the browser editor](/) for 720p or 1080p, or see the [Sora 2 video upscaler](/sora-2-video-upscaler/) for a generated clip. If you already have a model output, compare it with a fresh export from the original."
     },
     {
       "id": "local-vs-ai-checklist",
@@ -172,16 +172,16 @@
           "body": "This site's free path: no upload at any step — the file never leaves your device. Typical AI upscalers: your video is uploaded to a server (or heavy GPU work is delegated) because the model cannot run comfortably in a browser tab; that means waiting on a queue and trusting the service with your footage."
         },
         {
-          "title": "Sign-in for this site's free path",
-          "body": "None. You can select, process, compare and export without an account on the free local path. Sign-in on this site exists for the paid AI plan's saved jobs and allowances — it is never a gate on the free resizer."
+          "title": "Access and cost",
+          "body": "You can run the local editor without an account. When comparing an AI video upscaler subscription with a one-off job, check the length limit, cost per minute and whether a trial lets you download the same quality you previewed."
         },
         {
           "title": "Realistic 1080p result",
-          "body": "From a clean 480p or 720p source, local upscaling to 1080p gives a larger, crisper frame that plays smoothly on a big screen — with source limits intact: soft texture stays soft, compression blocks can show. An AI upscaler can add plausible micro-detail at 1080p, at the cost of upload, queue time and a risk of artifacts. For presentation-size jobs, the local result is often all you need."
+          "body": "Compare two 1080p files at the same scale. On a stationary shot the sharper one may win. During a slow pan you might prefer the version with steadier detail. Watch the same window frame or fence post as it travels across the screen."
         },
         {
           "title": "4K expectations",
-          "body": "Do not assume \"video upscaler 4k\" from any tool. Doubling pixels multiplies the work and the memory: local 4K from a small source usually exceeds what a browser tab can decode, resize and encode in one pass, and this tool does not promise it. AI 4K claims describe the output resolution, not recovered quality — a 480p source enlarged to 4K is still 480p information, however it is interpolated. Treat every 4K video upscaler claim as a frame-size statement and judge the source, not the label."
+          "body": "The local editor offers 720p and 1080p. If an AI video upscaler offers 4K, check whether your screen and editing project can use those extra pixels. A 3840 × 2160 frame has four times as many pixel positions as a 1920 × 1080 frame. It does not tell you how many features were captured by the camera."
         }
       ]
     },
@@ -200,25 +200,25 @@
         },
         {
           "title": "When detail reconstruction is the job",
-          "body": "For model-based detail reconstruction, Upscale Video's paid AI plan on /pricing/ is the route to consider. That is a different processing path from the free local tool and its purpose is the capability local resampling does not provide. Review the plan's own terms and current limits on the pricing page before deciding; they are intentionally not repeated or paraphrased here."
+          "body": "Consider an AI video upscaler for a creative restoration where a plausible surface matters more than a precise record. Review faces with someone who knows the subject. Keep an unchanged source copy and mark any reconstructed version clearly when sharing it."
         }
       ]
     },
     {
       "id": "page-status",
-      "title": "Page status and last update",
-      "body": "This page describes the free path as local resampling plus sharpening and distinguishes it from model-based reconstruction throughout. The operational labels referenced for the workflow are 'Choose a video', the split before and after preview, export, cancel and sound kept where supported. Last updated: 2026-12-15."
+      "title": "Keep a record of your settings",
+      "body": "Save the source, the local reference and the model output under different names. Write down the sharpening value and the model preset. If a later export looks strange, you can go back to the exact pair of settings you compared."
     },
     {
       "id": "sample-recheck",
-      "title": "Recheck the sample before you export",
-      "body": "Take 1 mentions ai video upscaler once while you check An uses a trained model to reconstruct detail that is not present in the.\n\nIn take 2, ai video upscaler is what you verify against This site's free video upscaler is different: it is local resampling in your browser.\n\nKeep take 3 on ai video upscaler and compare it with It is free to use without sign in, and the work stays on your.\n\nAfter take 4, ai video upscaler should still agree with The comparison below shows, point by point, where each path is the right tool.\n\nThe note for take 5 ties ai video upscaler to The working tool is on the home page, and the dedicated 1080p workflow is.\n\nWrite take 6 under ai video upscaler only when it matches Both provide the local path described here: choose a video from your device, set.\n\nTake 7 mentions ai video upscaler once while you check Nothing in that free workflow requires an upload or an account.\n\nIn take 8, ai video upscaler is what you verify against The labels below refer to the tool you will operate, so you can move.\n\nKeep take 9 on ai video upscaler and compare it with Start at the working tool if your main goal is to produce a file.\n\nAfter take 10, ai video upscaler should still agree with Use the 'choose a video' control to select a file stored on your device.\n\nThe note for take 11 ties ai video upscaler to Picking the file is local selection, not an upload.\n\nWhen this recheck matches, open [the related page](/pricing/) and repeat the same input there."
+      "title": "A final check before delivery",
+      "body": "Ask someone to watch both versions without seeing the file names. Have them point to the moment that looks better or worse. If the AI video upscaler changed a detail you need to trust, keep the original shot for that sequence."
     }
   ],
   "faq": [
     {
-      "question": "Is Upscale Video an AI upscaler?",
-      "answer": "No. Its free tool is local resampling in your browser — resizing plus adjustable sharpening — labelled as local processing. It does not run a model to reconstruct or invent detail."
+      "question": "Does the free browser tool use AI?",
+      "answer": "No. The free tool resizes frames and sharpens edges in your browser. It does not use a model to reconstruct detail. The pricing page lists cloud AI enhancement separately under paid plans."
     },
     {
       "question": "Does anything get uploaded?",
@@ -234,7 +234,7 @@
     },
     {
       "question": "What does a paid AI upscaler add?",
-      "answer": "A paid AI upscaler adds model-based detail reconstruction: it predicts plausible new image detail rather than only resizing and sharpening existing pixels. See /pricing/ for Upscale Video's paid AI plan."
+      "answer": "A model can estimate fine detail in a soft scene. Before paying, check a short export at the resolution you plan to deliver and look for features that shift between frames."
     }
   ]
 }

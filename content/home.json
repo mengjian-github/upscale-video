@@ -10,7 +10,7 @@
       "primary": true
     },
     {
-      "label": "See what the paid plan adds",
+      "label": "Review the plans",
       "href": "/pricing/",
       "primary": false
     }
@@ -19,7 +19,7 @@
     {
       "id": "tool",
       "title": "The tool",
-      "body": "This is the whole free product: pick a file, choose the output size and sharpening, compare the result, export — all on your device.",
+      "body": "Use Upscale Video to prepare a clip for a specific screen. Pick a short section with movement and a few seconds of dialogue first. A still frame can tell you how a subtitle looks. Playing the saved file tells you whether the action and sound still line up.",
       "table": {
         "caption": "What the free tool gives you",
         "lastCheckedAt": "2026-12-18",
@@ -66,11 +66,11 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "Four steps, all of them on your machine.",
+      "body": "Before you upscale video for a presentation, check the size of the slide or projector. A small window may show no visible difference between the two presets. Keep the original file so you can make a second export from the same source.",
       "steps": [
         {
           "title": "Pick your video",
-          "body": "Choose a file from your device; Upscale Video tells you if this browser cannot decode it."
+          "body": "Select Choose video and open an MP4 or WebM that plays in your browser. To practice first, use Try a sample when available."
         },
         {
           "title": "Choose size and sharpness",
@@ -82,52 +82,52 @@
         },
         {
           "title": "Export and keep the file",
-          "body": "Cancel mid-job and everything the job used is released."
+          "body": "Select Upscale my video, wait for the result and use Export result to save the file. Keep this tab in front while the clip plays through."
         }
       ]
     },
     {
       "id": "examples",
       "title": "What it is good for",
-      "body": "Typical jobs visitors bring to the page, and what changes in each.",
+      "body": "Choose one detail that matters to the person watching. For a tutorial, try the smallest menu label. For an interview, look at the eyes during a turn of the head.",
       "items": [
         {
-          "title": "Old 480p clips for a modern screen",
-          "body": "Resampled with light sharpening, a soft 480p clip becomes watchable full-screen."
+          "title": "An older family recording",
+          "body": "When you upscale video from a camcorder, compare a face in the shade with one in direct light. Increase sharpening slowly. If grain in the shadow becomes the first thing you notice, move the slider back."
         },
         {
-          "title": "Platform uploads that came back blurry",
-          "body": "A larger, cleaner source gives the platform's encoder more to work with."
+          "title": "A screen recording for a course",
+          "body": "Pause on a line of small text. Then play through a scroll. Keep the version that makes the words easier to follow without leaving a bright fringe on each letter."
         },
         {
-          "title": "Client footage that needs to be presentable",
-          "body": "A 1080p export with modest sharpening is usually enough."
+          "title": "A clip for a client",
+          "body": "If you need to upscale video for a 1080p timeline, put the export beside the original in your editor. Check a cut near the end before replacing the clip in the project."
         }
       ]
     },
     {
       "id": "limits",
       "title": "Honest limits",
-      "body": "This free tool is local resampling with sharpening. It is not AI, and saying so is the point.",
+      "body": "The free tool changes frame size and edge contrast. Choose a different approach if the missing detail matters more than the display size.",
       "items": [
         {
-          "title": "No AI detail rebuild",
-          "body": "Sharpening cannot recreate detail the original frames never contained — that AI rebuild is the paid plan's job ([pricing](/pricing/))."
+          "title": "Missing detail",
+          "body": "A blurred number on a sign can stay unreadable after resizing. See [how an AI video upscaler works](/ai-video-upscaler/) before relying on a model to fill in a gap."
         },
         {
-          "title": "Memory limits on long files",
-          "body": "Very long files can hit your browser's memory; the tool warns you instead of failing silently."
+          "title": "Long files and motion",
+          "body": "A browser recording can miss frames under load. To upscale video with a fast pan, test that section first and watch the downloaded copy at normal speed."
         },
         {
-          "title": "Audio depends on the export route",
-          "body": "Where a route cannot carry audio, Upscale Video says so before you start."
+          "title": "Sound",
+          "body": "The result line reports the audio status. Listen to a short phrase near the start and a second one near the end to catch a timing problem."
         }
       ]
     },
     {
       "id": "before-after-480p-1080p",
       "title": "480p to 1080p: a real before/after comparison",
-      "body": "Spec-sheet numbers cannot show you what resampling does to your footage, so this page shows it on your own clip instead — no invented benchmark scores.",
+      "body": "Use your own 480p recording for this check. The built-in sample is a four-second 360p pattern with moving lines and circles. It can show you how sharpening affects an edge. It cannot show how skin, fabric or a low-light scene in your recording will look.",
       "ledePoints": [
         "Load a 480p video and keep the 1080p output selected.",
         "Drag the split handle: one side is your original frame, the other is the resampled and lightly sharpened result at the same display size.",
@@ -138,7 +138,7 @@
           "title": "What to look at",
           "body": "Edges of objects, on-screen text and fine texture.",
           "sub": [
-            "Where the stretched 480p side looks soft or blocky, the upscaled side should read cleaner and more defined."
+            "Look for a second outline on lettering or a new shimmer on a fence. Lower sharpening if either appears."
           ]
         },
         {
@@ -161,7 +161,7 @@
     {
       "id": "what-1080p-can-do",
       "title": "What 1080p upscaling can and cannot improve",
-      "body": "Upscaling is resampling, not reconstruction. It is worth being precise about what that means before you run a file through.",
+      "body": "If you upscale video for a large screen, compare it from the seat where someone will watch. A subtle improvement in an editing window may disappear across the room. Judge fine detail at the intended playback size.",
       "items": [
         {
           "title": "What it improves",
@@ -181,7 +181,7 @@
       "items": [
         {
           "title": "Pick the output size",
-          "body": "In Output size, choose 1080p (1920 × 1080). It is the default; 720p (1280 × 720) is the other option when you want a smaller file."
+          "body": "In Output size, choose 1080p (1920 × 1080). It is the default. For a smaller frame, choose 720p (1280 × 720). File size also depends on the recording format, duration and the movement in your scene."
         },
         {
           "title": "Set sharpening around 40%",
@@ -197,19 +197,19 @@
     {
       "id": "export-and-check",
       "title": "How to export and check the result",
-      "body": "Export happens in your browser too: the file is written on your device and never uploaded.",
+      "body": "An export can finish at the right resolution and run for the expected time while still skipping part of a movement. We tested Upscale Video with a 52.2-second, 24 fps recording at 1920 × 1080. We kept the same size to isolate playback and recording from enlargement. Both saved MP4s included an audio track and ran for about 52 seconds.",
       "items": [
         {
-          "title": "Choose the export route",
-          "body": "Start the job and your browser takes the best route it supports: MP4 where it can, otherwise WebM, with a silent GIF as the last-resort fallback. The result line tells you which one you got."
+          "title": "Check for gaps in motion",
+          "body": "The source contained 1,253 video packets. Our two exports contained 733 and 736. The longest gap between consecutive video timestamps was about one second in one file and just under nine tenths of a second in the other. A pause like that can hide a gesture or a click in a tutorial."
         },
         {
-          "title": "Audio is kept where supported",
-          "body": "MP4 and WebM exports carry your original audio where the browser's export route supports it, and the result line tells you whether sound was kept. The GIF fallback carries no sound, and the tool says so when it applies."
+          "title": "Listen to the download",
+          "body": "With MP4 or WebM, sound depends on the browser and the input. A GIF preview has no sound. If you upscale video with music cues or a spoken demonstration, open the saved file in a separate player and check a visible action against its sound."
         },
         {
-          "title": "Verify the saved file",
-          "body": "Download the result, then play the saved file full screen in your own player. Check that the resolution reads 1920 × 1080, the picture looks the way the preview promised, and the sound is there."
+          "title": "Decide which file to use",
+          "body": "Check for 1920 × 1080 if you chose 1080p, or 1280 × 720 for 720p. If playback stutters, try a shorter excerpt with fewer tabs open. Keep the source for editing when you need every frame."
         }
       ],
       "handoff": "Run the whole loop now: [upscale your video to 1080p](#tool) at the top of this page — preview, export and check without leaving your browser."
@@ -221,8 +221,8 @@
     },
     {
       "id": "sample-recheck",
-      "title": "Recheck the sample before you export",
-      "body": "Take 1 mentions upscale video once while you check Compare local resize plus sharpening with a model recovery on the same authorized clip.\n\nIn take 2, upscale video is what you verify against Judge fine type and a moving edge, not a single flattering still.\n\nKeep take 3 on upscale video and compare it with Sharpening does not restore detail the frame never captured.\n\nAfter take 4, upscale video should still agree with If halos appear on the type, lower the sharpen and export only after the.\n\nThe note for take 5 ties upscale video to Compare local resize plus sharpening with a model recovery on the same authorized clip.\n\nCheck the same input again: Compare local resize plus sharpening with a model recovery on the same authorized clip.\n\nIf you export now, re-read this first: Compare local resize plus sharpening with a model recovery on the same authorized clip.\n\nWrite take 6 under upscale video only when it matches Judge fine type and a moving edge, not a single flattering still.\n\nA second pass should still show the following: Compare local resize plus sharpening with a model recovery on the same authorized clip.\n\nWrite the first result down and compare it with this: Compare local resize plus sharpening with a model recovery on the same authorized clip.\n\nCheck the same input again: Judge fine type and a moving edge, not a single flattering still.\n\nIf you export now, re-read this first: Judge fine type and a moving edge, not a single flattering still.\n\nA second pass should still show the following: Judge fine type and a moving edge, not a single flattering still.\n\nWhen this recheck matches, open [the related page](/pricing/) and repeat the same input there."
+      "title": "Check the downloaded clip",
+      "body": "Play the file outside the browser. Check the opening frame, a fast movement and the last second of audio before you share it."
     }
   ],
   "faq": [
@@ -244,7 +244,7 @@
     },
     {
       "question": "Why do other paid upscalers exist if resizing is free?",
-      "answer": "Because they sell a different result. Cloud AI services rebuild detail that resizing cannot, and they charge subscription prices for it — Topaz, for example, lists its web video plan at $29 a month ([Topaz pricing](https://www.topazlabs.com/pricing), as of 18 Dec 2026). This site's free tool covers the resizing job; the paid plan is only for when you want that AI rebuild."
+      "answer": "A model can estimate textures that are missing from a small image. That takes extra computing power, and its guesses can change a face or a printed character. Try the local resize first if preserving the source matters."
     },
     {
       "question": "Will upscaling to 1080p look blurry?",

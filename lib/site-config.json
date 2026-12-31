@@ -42,7 +42,7 @@
       "copyContractRef": "copy:693c0f7a1a12ee9a9b0c54338b892b5a7046b6d9abb047aa948133475138c5a8",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-30"
+      "lastModified": "2026-12-31"
     },
     {
       "path": "/pricing/",
@@ -286,7 +286,7 @@
       "description": "What an AI video upscaler actually does, and how a free video upscaler that runs locally compares: resize plus sharpening, realistic 1080p results, and why 4K is not a given.",
       "index": true,
       "navLabel": "AI upscaler",
-      "lastModified": "2026-12-30",
+      "lastModified": "2026-12-31",
       "canonical": "/ai-video-upscaler/"
     },
     {
@@ -297,8 +297,19 @@
       "description": "Enhance video quality in your browser: sharpen and upscale soft low-res clips to 1080p with split-preview edge checks, export without uploading.",
       "index": true,
       "navLabel": "Video Enhancer",
-      "lastModified": "2026-12-30",
+      "lastModified": "2026-12-31",
       "canonical": "/video-enhancer/"
+    },
+    {
+      "path": "/sora-2-video-upscaler/",
+      "contentKey": "sora-2-video-upscaler",
+      "role": "tool_adjacent",
+      "title": "Sora 2 Video Upscaler: 1080p Local Browser Guide",
+      "description": "Upscale a Sora 2 clip to 720p or 1080p in your browser. Export it first, then resize and sharpen locally with no upload and honest quality limits.",
+      "index": true,
+      "navLabel": "Sora 2 Upscaler",
+      "lastModified": "2026-12-30",
+      "canonical": "/sora-2-video-upscaler/"
     }
   ],
   "nav": [
@@ -321,6 +332,10 @@
     {
       "label": "Video Enhancer",
       "href": "/video-enhancer/"
+    },
+    {
+      "label": "Sora 2 Upscaler",
+      "href": "/sora-2-video-upscaler/"
     }
   ],
   "navGroups": [],

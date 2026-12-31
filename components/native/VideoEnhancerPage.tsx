@@ -107,6 +107,7 @@ export default function VideoEnhancerPage({ route, content, config }: Props) {
         <nav className="related-links" aria-label="Related pages">
           <ul>
             <li><a href="/ai-video-upscaler/">AI video upscaler: what it really does</a></li>
+            <li><a href="/sora-2-video-upscaler/">Sora 2 Video Upscaler</a></li>
             <li><a href="/methodology/">How the local upscaling works and what it checks</a></li>
             <li><a href="/">The free local upscaler</a></li>
           </ul>

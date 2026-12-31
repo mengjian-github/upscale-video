@@ -16,6 +16,7 @@ import TermsPage from "./TermsPage";
 import MethodologyPage from "./MethodologyPage";
 import AiVideoUpscalerPage from "./AiVideoUpscalerPage";
 import VideoEnhancerPage from "./VideoEnhancerPage";
+import Sora2VideoUpscalerPage from "./Sora2VideoUpscalerPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -40,5 +41,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/methodology/": MethodologyPage,
   "/ai-video-upscaler/": AiVideoUpscalerPage,
   "/video-enhancer/": VideoEnhancerPage,
+  "/sora-2-video-upscaler/": Sora2VideoUpscalerPage,
 };
 
