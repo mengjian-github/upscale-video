@@ -603,3 +603,38 @@ main .uv-tool[data-state="success"] .uv-start:hover { background:#eef3ff; }
 .skip-link:focus {
   transform: none;
 }
+
+@media (max-width: 520px) {
+  #cloud-plans .ss-table-wrap > .ss-table {
+    display: table;
+    min-width: 21rem;
+    width: 100%;
+    table-layout: fixed;
+    overflow-wrap: normal;
+  }
+  #cloud-plans .ss-table-wrap > .ss-table :is(th, td) {
+    min-width: 0;
+    font-size: .9375rem;
+    padding: .625rem .375rem;
+    vertical-align: top;
+  }
+}
+/* Keep all navigation links available when the account label takes more room. */
+@media (760px < width <= 1024px) {
+  .site-header .site-header-inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    row-gap: 0;
+    padding-top: 10px;
+  }
+  .site-header .site-brand { justify-self: start; }
+  .site-header .site-nav {
+    grid-area: 2 / 1 / 3 / -1;
+    margin-left: 0;
+    justify-content: space-between;
+    gap: 12px;
+  }
+}
+
+.uv-points.ss-grid { --min: 13rem; }
+.uv-points .uv-subpoints > li::before { content: none; }

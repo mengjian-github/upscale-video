@@ -47,6 +47,8 @@
   /* A long source can widen its enclosing grid track. Keep navigation,
      tool results and tabular values under their own wrapping rules. */
   :where(main :is(p, article li > a[href]):not(nav *, table *, .ss-tool *, [data-operation] *)) { overflow-wrap: anywhere; }
+  /* Leave room for the focus ring when Tab scrolls a footer link into view. */
+  :where(.ss-footer a[href]:focus-visible) { scroll-margin-block: var(--space-2xs); }
 }
 
 @media (max-width: 480px) {
