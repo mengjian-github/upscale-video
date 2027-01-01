@@ -18,6 +18,50 @@ function fmtDuration(sec: number): string {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 }
 
+type WakeLockSentinelLike = { release: () => Promise<void> };
+
+// Keep the phone screen awake while an export runs: a screen that turns off
+// or a backgrounded tab throttles the browser and interrupts recording.
+// Returns null where the browser has no Screen Wake Lock API.
+async function requestScreenWakeLock(): Promise<WakeLockSentinelLike | null> {
+  try {
+    const api = (navigator as Navigator & {
+      wakeLock?: { request?: (type: "screen") => Promise<WakeLockSentinelLike> };
+    }).wakeLock;
+    return (await api?.request?.("screen")) ?? null;
+  } catch {
+    return null;
+  }
+}
+
+// A timeout that never fires while the page is hidden: a phone screen that
+// turns off pauses the browser's timers and rAF, so time spent hidden is not
+// a stall. The full wait restarts once the page is visible again.
+function guardedTimeout(ms: number, onTimeout: () => void): () => void {
+  let id = 0;
+  let stopped = false;
+  const arm = () => {
+    window.clearTimeout(id);
+    id = 0;
+    if (!stopped && !document.hidden) id = window.setTimeout(onTimeout, ms);
+  };
+  const onVisibility = () => {
+    if (document.hidden) {
+      window.clearTimeout(id);
+      id = 0;
+    } else {
+      arm();
+    }
+  };
+  document.addEventListener("visibilitychange", onVisibility);
+  arm();
+  return () => {
+    stopped = true;
+    window.clearTimeout(id);
+    document.removeEventListener("visibilitychange", onVisibility);
+  };
+}
+
 function pickMime(): { mime: string; ext: string; label: string } | null {
   // Prefer MP4 (H.264/AAC) when the browser can record it — Chrome 130+
   // does, and it keeps "export keeps the original audio" honest in the same
@@ -471,31 +515,50 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
     // a new export replaces it only when it has finished.
     setProgress(0);
     const route = pickMime();
-    if (route && exportCanvasRef.current?.captureStream) {
-      const ATTEMPTS = 3;
-      let ok = false;
-      for (let attempt = 1; attempt <= ATTEMPTS && !ok; attempt++) {
-        if (attempt > 1) {
+    // Hold a screen wake lock for the whole export and release it however the
+    // run ends (success, failure or cancel).
+    let wakeLock: WakeLockSentinelLike | null = null;
+    let wakeFinished = false;
+    const releaseWakeLock = () => {
+      wakeFinished = true;
+      const held = wakeLock;
+      wakeLock = null;
+      if (held) void held.release().catch(() => {});
+    };
+    void requestScreenWakeLock().then(held => {
+      if (!held) return;
+      if (wakeFinished) void held.release().catch(() => {});
+      else wakeLock = held;
+    });
+    try {
+      if (route && exportCanvasRef.current?.captureStream) {
+        const ATTEMPTS = 3;
+        let ok = false;
+        for (let attempt = 1; attempt <= ATTEMPTS && !ok; attempt++) {
           if (cancelRef.current) break;
-          // Let a failed attempt settle and reset the source before trying again.
-          say(formatMessage(t.statusRetrying, { attempt, total: ATTEMPTS }));
-          await new Promise(r => setTimeout(r, 800 * Math.pow(2, attempt - 2)));
-          if (cancelRef.current) break;
+          if (attempt > 1) {
+            // Let a failed attempt settle and reset the source before trying again.
+            say(formatMessage(t.statusRetrying, { attempt, total: ATTEMPTS }));
+            await new Promise(r => setTimeout(r, 800 * Math.pow(2, attempt - 2)));
+            if (cancelRef.current) break;
+          }
+          ok = await mediaExport(route).catch(() => false);
         }
-        ok = await mediaExport(route).catch(() => false);
+        if (!ok && !cancelRef.current) {
+          setPhase("error");
+          say(t.errFailed);
+        }
+        return;
       }
-      if (!ok && !cancelRef.current) {
+      // Only browsers without video recording use the labelled GIF preview.
+      try {
+        await gifExport();
+      } catch {
         setPhase("error");
         say(t.errFailed);
       }
-      return;
-    }
-    // Only browsers without video recording use the labelled GIF preview.
-    try {
-      await gifExport();
-    } catch {
-      setPhase("error");
-      say(t.errFailed);
+    } finally {
+      releaseWakeLock();
     }
   };
 
@@ -525,14 +588,15 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
     let onVisibility: (() => void) | null = null;
     try {
       await new Promise<void>((resolve, reject) => {
+        let stopGuard = () => {};
         const finish = (ready: boolean) => {
-          window.clearTimeout(timer);
+          stopGuard();
           video.onloadeddata = video.onerror = null;
           stopRef.current = null;
           if (ready) resolve();
           else reject(new Error("Cannot open source"));
         };
-        const timer = window.setTimeout(() => finish(false), 6000);
+        stopGuard = guardedTimeout(6000, () => finish(false));
         stopRef.current = video.onerror = () => finish(false);
         video.onloadeddata = () => finish(video.videoWidth > 0);
         video.playsInline = true;
@@ -677,10 +741,11 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
       if (cancelRef.current || recorderFailed) throw new Error("Interrupted");
       say(t.statusExporting);
       await new Promise<void>((resolve, reject) => {
+        let stopGuard = () => {};
         const bail = () => settle(false);
-        const timeout = window.setTimeout(bail, 10000);
+        stopGuard = guardedTimeout(10000, bail);
         function settle(ok: boolean) {
-          window.clearTimeout(timeout);
+          stopGuard();
           releaseRecorder = stopRef.current = null;
           recording.onstop = null;
           if (ok) resolve();
@@ -702,12 +767,13 @@ export default function VideoUpscaler({ strings: t }: { strings: UiStrings }) {
           const test = document.createElement("video");
           let pendingFrame: number | undefined;
           let checked = false;
-          const timeout = window.setTimeout(() => finish(false), 9000);
+          let stopGuard = () => {};
+          stopGuard = guardedTimeout(9000, () => finish(false));
           function finish(ok: boolean) {
             if (checked) return;
             checked = true;
             if (pendingFrame !== undefined) test.cancelVideoFrameCallback(pendingFrame);
-            window.clearTimeout(timeout);
+            stopGuard();
             stopRef.current = null;
             test.onerror = test.onloadeddata = null;
             test.removeAttribute("src");
