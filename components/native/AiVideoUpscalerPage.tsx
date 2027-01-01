@@ -1,4 +1,4 @@
-import type { Route, SiteConfig, PageContent } from "@/lib/content";
+import { formatCheckedDate, type Route, type SiteConfig, type PageContent } from "@/lib/content";
 import { Section, Closing, inline } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import PageActions from "@/components/site/PageActions";
@@ -20,6 +20,11 @@ export default function AiVideoUpscalerPage({ route, content, config }: Props) {
           <h1 id="page-title">{inline(content.h1)}</h1>
           <p className="page-lede">{inline(content.heroText)}</p>
           <PageActions ctas={content.ctas} />
+          {content.lastCheckedAt ? (
+            <p className="uv-tabledate">
+              Last updated: <time dateTime={content.lastCheckedAt}>{formatCheckedDate(content.lastCheckedAt)}</time>
+            </p>
+          ) : null}
         </section>
 
         {body.map((section) => (

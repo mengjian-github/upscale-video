@@ -638,3 +638,13 @@ main .uv-tool[data-state="success"] .uv-start:hover { background:#eef3ff; }
 
 .uv-points.ss-grid { --min: 13rem; }
 .uv-points .uv-subpoints > li::before { content: none; }
+
+/* One vertical rhythm: every content section opens with the same room above
+   its content — home sections, inner-page sections (including those the kit
+   collapses to 0 after another section), FAQ and related links. The page
+   head is the one deliberate exception, with its own larger top space. */
+main > .uv-section.uv-content,
+main .ss-section,
+main .ss-section:not(.ss-band) + .ss-section:not(.ss-band),
+main .page-faq,
+main .related-links { padding-block: clamp(26px, 3.1vw, 44px); }

@@ -1,6 +1,7 @@
 {
   "title": "AI Video Upscaler: Free Local Upscaling vs. AI Models Compared",
   "description": "What an AI video upscaler actually does, and how a free video upscaler that runs locally compares: resize plus sharpening, realistic 1080p results, and why 4K is not a given.",
+  "lastCheckedAt": "2026-12-31",
   "h1": "AI video upscaler: what the model does, and what this free local tool does instead",
   "heroText": "An AI video upscaler estimates detail from patterns learned during training. A face can look clearer even when a new eyelash or a line on the skin came from the model. The free tool here takes a different approach. It resizes the frames in your browser and sharpens edges already in the recording. Try the local version first if you need to preserve the appearance of the original.",
   "ctas": [

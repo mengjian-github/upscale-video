@@ -29,44 +29,50 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
         {tool && (
           <section className="uv-section uv-content" id="local-tool" aria-labelledby="h-tool">
             <h2 id="h-tool">{inline(tool.title)}</h2>
-            <p className="uv-sectionlede">{inline(c.heroText)}</p>
-            <p className="uv-sectionlede">{inline(tool.body)}</p>
-            <ul className="uv-points">
-              {(tool.items ?? []).map((it) => (
-                <li key={it.title}>
-                  <strong>{inline(it.title)}</strong>
-                  <span>{inline(it.body)}</span>
-                </li>
-              ))}
-            </ul>
-            {tool.table && (
-              <figure className="uv-tablewrap">
-                <table className="uv-table">
-                  <caption>{tool.table.caption}</caption>
-                  <thead>
-                    <tr>
-                      {tool.table.columns.map((col) => (
-                        <th key={col} scope="col">{col}</th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {tool.table.rows.map((r) => (
-                      <tr key={r.recordKey ?? r.cells[0]}>
-                        {r.cells.map((cell, i) => (
-                          <td key={i}>{cell}</td>
+            <div className="uv-section-split">
+              <div className="uv-split-main">
+                <p className="uv-sectionlede">{inline(c.heroText)}</p>
+                <p className="uv-sectionlede">{inline(tool.body)}</p>
+                <ul className="uv-points">
+                  {(tool.items ?? []).map((it) => (
+                    <li key={it.title}>
+                      <strong>{inline(it.title)}</strong>
+                      <span>{inline(it.body)}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              {tool.table && (
+                <div className="uv-split-aside">
+                  <figure className="uv-tablewrap">
+                    <table className="uv-table">
+                      <caption>{tool.table.caption}</caption>
+                      <thead>
+                        <tr>
+                          {tool.table.columns.map((col) => (
+                            <th key={col} scope="col">{col}</th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {tool.table.rows.map((r) => (
+                          <tr key={r.recordKey ?? r.cells[0]}>
+                            {r.cells.map((cell, i) => (
+                              <td key={i}>{cell}</td>
+                            ))}
+                          </tr>
                         ))}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </figure>
-            )}
-            {tool.table?.lastCheckedAt && (
-              <p className="uv-tabledate">
-                Last updated: <time dateTime={tool.table.lastCheckedAt}>{formatCheckedDate(tool.table.lastCheckedAt)}</time>
-              </p>
-            )}
+                      </tbody>
+                    </table>
+                  </figure>
+                  {tool.table.lastCheckedAt && (
+                    <p className="uv-tabledate">
+                      Last updated: <time dateTime={tool.table.lastCheckedAt}>{formatCheckedDate(tool.table.lastCheckedAt)}</time>
+                    </p>
+                  )}
+                </div>
+              )}
+            </div>
           </section>
         )}
 
@@ -128,6 +134,13 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
                     <li key={it.title}>
                       <strong>{inline(it.title)}</strong>
                       <span>{inline(it.body)}</span>
+                      {it.sub?.length ? (
+                        <ul className="uv-subpoints">
+                          {it.sub.map((line) => (
+                            <li key={line}>{inline(line)}</li>
+                          ))}
+                        </ul>
+                      ) : null}
                     </li>
                   ))}
                 </ul>
