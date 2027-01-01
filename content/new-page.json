@@ -189,7 +189,7 @@
     },
     {
       "question": "Does the tool upload my video?",
-      "answer": "No. It opens the file in this browser tab and records the result on the same device."
+      "answer": "No. When the export finishes, the file is saved wherever your browser puts downloads."
     }
   ]
 }

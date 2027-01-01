@@ -112,18 +112,24 @@
       "items": [
         {
           "title": "Missing detail",
-          "body": "A blurred number on a sign can stay unreadable after resizing.",
-          "sub": ["See [how an AI video upscaler works](/ai-video-upscaler/) before relying on a model to fill in a gap."]
+          "body": "Blurred text on a sign can stay unreadable.",
+          "sub": [
+            "See [how an AI video upscaler works](/ai-video-upscaler/) first."
+          ]
         },
         {
           "title": "Long files and motion",
           "body": "A browser recording can miss frames under load.",
-          "sub": ["To upscale video with a fast pan, test that section first and watch the downloaded copy at normal speed."]
+          "sub": [
+            "Test a fast pan at normal speed."
+          ]
         },
         {
           "title": "Sound",
           "body": "The result line reports the audio status.",
-          "sub": ["Listen to a short phrase near the start and a second one near the end to catch a timing problem."]
+          "sub": [
+            "Listen at the start and near the end for timing drift."
+          ]
         }
       ]
     },
