@@ -174,7 +174,7 @@
       "items": [
         {
           "title": "What it improves",
-          "body": "A 480p or 720p clip resampled to 1920 × 1080 fits a Full-HD screen or timeline cleanly, and the sharpening pass makes edges read crisper at full screen. Titles, screen recordings and clean camera footage benefit most."
+          "body": "A 480p or 720p clip resampled to 1920 × 1080 fits a Full-HD screen or timeline cleanly, and the sharpening pass makes edges read crisper at full screen. Titles, screen recordings and clean camera footage benefit most. When a clip is soft rather than small, the [video enhancer](/video-enhancer/) page walks through the sharpening pass on the same local tool."
         },
         {
           "title": "What it cannot do",
