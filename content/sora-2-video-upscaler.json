@@ -4,6 +4,7 @@
   "h1": "Sora 2 Video Upscaler: 720p and 1080p in Your Browser",
   "heroText": "The working Sora 2 video upscaler above turns a Sora 2 clip you have already exported into a 720p or 1080p video. Choose the file, pick either output size, adjust sharpening, inspect the split before/after preview and export. Decoding, resizing, sharpening, preview and export all happen locally in your browser, with no video upload. This independent Sora 2 video upscaler is not affiliated with OpenAI.",
   "ctas": [],
+  "lastCheckedAt": "2026-12-31",
   "sections": [
     {
       "id": "worked-example",
